@@ -1,0 +1,75 @@
+= phc-sti-vds | Vaginal discharge | STI | 12.1
+~ VDS; candidiasis; bacterial vaginosis; cervicitis | discharge; itch
+> Treatment depends on recent sexual activity; move to the pain chart if tender.
+x persistent-discharge
+A@12.1.1 Not sexually active in 3 months: red or curd-like discharge means candida, otherwise bacterial vaginosis.
+M@12.1.1 Candida: clotrimazole pessary 500 mg once at night, or vaginal cream 12 hourly for 7 days.
+M@12.1.1 Not sexually active, no candida signs: metronidazole 2 g once.
+M@12.1.2 Sexually active, including pregnancy: ceftriaxone 250 mg IM, azithromycin 1 g and metronidazole 2 g, all once.
+M@12.1.2 Severe penicillin allergy: omit ceftriaxone, azithromycin 2 g once.
+F@12.1.2 Persisting: metronidazole 400 mg 12 hourly for 7 days; refer if no response in 7 days.
+A@12.1.2 Speculum examination in all; suspected STI in a child goes to hospital.
+
+= phc-sti-lap | Lower abdominal pain, sexually active woman | STI | 12.2
+~ PID; pelvic inflammatory disease; LAP | pelvic pain
+> Exclude surgical and pregnancy causes, then treat for pelvic infection.
+x pelvic-inflammatory-disease
+A! Refer: pregnancy, missed period, recent delivery or miscarriage, guarding, abnormal bleeding, mass, fever over 38.
+M! Severely ill: IV line, treat shock, ceftriaxone 1 g IV (not with lidocaine) and metronidazole 400 mg.
+M Otherwise: ceftriaxone 250 mg IM once, azithromycin 1 g once, metronidazole 400 mg 12 hourly for 7 days.
+M Ibuprofen 400 mg 8 hourly with food.
+E Refer urgently if pain not better in 48 to 72 hours.
+
+= phc-sti-male | Urethral discharge and scrotal swelling | STI | 12.3
+~ MUS; urethritis; epididymo-orchitis | dysuria; discharge; painful testis
+> Ceftriaxone and azithromycin; exclude torsion.
+x persistent-discharge
+A! Testis rotated or raised, trauma or non-tender swelling: refer, urgently if torsion.
+M Ceftriaxone 250 mg IM once and azithromycin 1 g once.
+M Partner has vaginal discharge: add metronidazole 2 g once.
+M@12.4 Scrotal pain: ibuprofen 400 mg 8 hourly with food.
+E Discharge persisting 7 days after ceftriaxone: refer.
+F Trace partners; offer HIV testing.
+
+= phc-sti-ulcer | Genital ulcer and bubo | STI | 12.5
+~ GUS; herpes; chancre | genital sore; swollen groin
+> Treat syphilis and, if HIV positive or unknown, herpes.
+x persistent-ulcer-bubo
+M Sexually active: doxycycline 100 mg 12 hourly for 14 days.
+M Pregnant: benzathine benzylpenicillin 2.4 MU IM once instead.
+M HIV positive or unknown: add aciclovir 400 mg 8 hourly for 7 days.
+F Review in 1 week; if not improving azithromycin 1 g; refer if no response.
+M@12.6 Bubo: azithromycin 1 g now, then 1 g weekly for 2 weeks; aspirate if fluctuant.
+E Ulcer in the third trimester: refer.
+
+= phc-sti-balanitis | Balanitis, warts, molluscum and pubic lice | STI | 12.7
+~ condylomata | sore glans; genital warts; itching
+> Local treatment, HIV testing and circumcision offer.
+M Balanitis: wash with water, clotrimazole cream 12 hourly for 7 days; test urine for glucose.
+E Foreskin cannot be retracted, or treatment fails.
+A@12.12 Wet or atypical warts: RPR to exclude syphilis.
+E@12.12 Warts over 10 mm, numerous or inaccessible.
+M@12.11 Molluscum: tincture of iodine to the core.
+M@12.13 Pubic lice: benzyl benzoate 25% for 24 hours, repeat in 7 days.
+E@12.13 Children with pubic or eyelash lice: exclude abuse.
+
+= phc-syphilis | Syphilis | STI | 12.8
+~ RPR; TPHA; benzathine penicillin | positive syphilis test
+> Confirm with a treponemal test; one dose for early, three for late.
+A Early primary syphilis may have a negative RPR.
+A Cure or response: at least a fourfold fall in RPR; serofast titres are 1:8 or lower.
+M Early: benzathine benzylpenicillin 2.4 MU IM once (in 6 mL lidocaine 1%).
+M Late latent: the same weekly for 3 weeks.
+M Penicillin allergy: doxycycline 100 mg 12 hourly, 14 days early or 30 days late.
+M Pregnant and allergic: refer for desensitisation.
+M Pregnant, penicillin unavailable: amoxicillin 1 g 8 hourly with probenecid 250 mg 8 hourly, 14 or 28 days (doctor).
+E Neurological, cardiovascular, gummatous or congenital syphilis.
+
+= phc-sti-partners | More than one STI syndrome and partner treatment | STI | 12.9
+~ contact tracing; combined syndromes | partner of a person with an STI
+> Combine regimens; treat partners even without symptoms.
+M Discharge in either sex: partner gets ceftriaxone 250 mg IM and azithromycin 1 g.
+M@12.10 Partner of vaginal discharge or pelvic pain: add metronidazole 2 g once.
+M@12.10 Partner of ulcer: doxycycline 100 mg 12 hourly for 14 days (pregnant: benzathine penicillin 2.4 MU).
+M@12.10 Partner of bubo: azithromycin 1 g once.
+M Add aciclovir for combined ulcer syndromes only if HIV positive or unknown.

@@ -1,0 +1,57 @@
+= phc-allergic-rhinitis | Allergic rhinitis and common cold | Ear, nose and throat | 19.1
+~ hay fever; viral rhinitis | blocked nose; sneezing; cold
+> Nasal steroid for allergy; no antibiotics for colds.
+x rhinitis-vertigo
+M Over 6 and adults: fluticasone 1 spray (100 mcg) each nostril 12 hourly.
+M Short term: chlorphenamine 4 mg 6–8 hourly; then cetirizine 10 mg daily if needed.
+M Night blockage: oxymetazoline 0.05% for at most 5 days.
+E Persistent or severe, or on a protease inhibitor and needing nasal steroid.
+M@19.2 Cold: fluids, saline drops for infants, paracetamol; no antibiotics.
+F@19.2 Return for earache, sinus pain or symptoms over 14 days.
+
+= phc-otitis-externa | Otitis externa | Ear, nose and throat | 19.4.1
+~ ear canal infection | painful ear; itchy ear
+> Clean and dry; antibiotic only for a boil.
+M Dry mop; acetic acid 2% in alcohol 3–4 drops 6 hourly for 5 days.
+M Boil in the canal: cefalexin or flucloxacillin 500 mg 6 hourly for 5 days (child by weight).
+E No response.
+
+= phc-otitis-media | Acute otitis media | Ear, nose and throat | 19.4.2
+~ middle ear infection | earache; fever in child
+> High-dose amoxicillin and pain relief.
+x otitis-media
+M Child: amoxicillin 45 mg/kg 12 hourly for 5 days. Adult: 1500 mg 12 hourly.
+M Amoxicillin in the last 30 days or failed: amoxicillin/clavulanate for 5–10 days.
+M Severe penicillin allergy: azithromycin daily for 3 days.
+M Nothing in the ear; paracetamol.
+E Not better in 72 hours (24 if drum not seen), recurrent, swelling behind ear, meningitis.
+
+= phc-otitis-chronic | Chronic suppurative otitis media | Ear, nose and throat | 19.4.3
+~ CSOM | discharging ear over 2 weeks
+> Dry mopping is the treatment; oral antibiotics do not work.
+x complicated-sinusitis-mastoiditis
+A Perforation with pus over 2 weeks; consider TB; test for HIV.
+M Teach wicking until dry; keep water out.
+E Still discharging at 4 weeks, swelling behind ear, sick child, attic perforation, hearing loss.
+E Perforation not improving by 3 months or not closed by 6.
+
+= phc-sinusitis | Acute bacterial sinusitis | Ear, nose and throat | 19.5
+~ sinus infection | face pain; purulent nasal discharge
+> Amoxicillin if a cold worsens after 5–7 days with sinus features.
+x complicated-sinusitis-mastoiditis
+M Adults and over 3: amoxicillin 500 mg 8 hourly for 5 days (3 and under: 45 mg/kg 12 hourly).
+M Severe penicillin allergy: azithromycin 500 mg daily for 3 days.
+M Oxymetazoline for at most 5 days, saline drops, paracetamol.
+E Fever over 48 hours, no response in 5 days, periorbital swelling, meningism, recurrent.
+
+= phc-sore-throat | Tonsillitis and pharyngitis | Ear, nose and throat | 19.6
+~ strep throat | sore throat
+> Antibiotics for those at rheumatic fever risk with typical features.
+x epiglottitis-quinsy rheumatic-heart-disease
+A Age 3–21 with big tonsils plus exudate, no cough or no runny nose: treat.
+M Benzathine penicillin 1.2 MU IM once (under 30 kg: 600 000 IU).
+M Or amoxicillin 1000 mg 12 hourly for 10 days (child 50 mg/kg daily).
+M Or phenoxymethylpenicillin 500 mg 12 hourly for 10 days.
+M Severe penicillin allergy: azithromycin 500 mg daily for 3 days.
+M Salt gargle, fluids, paracetamol.
+E Abscess, trismus, 6 or more episodes a year, rheumatic fever, nephritis, new murmur.

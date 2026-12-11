@@ -1,0 +1,204 @@
+// Guided flows for further emergency topics. DRAFT, not clinically reviewed. Same engine as AF.
+// Clinical steps are copied from the topic itself (looked up by their opening words), so a flow
+// cannot drift from its topic. Every step is from the guideline and cited.
+import { BLOOD_TOPICS } from './topics-blood.js';
+import { CARDIO_TOPICS } from './topics-cardio.js';
+import { EMERGENCY_TOPICS } from './topics-emergency.js';
+import { ENDO_TOPICS } from './topics-endo.js';
+import { OBS_TOPICS } from './topics-obs.js';
+import { RENAL_TOPICS } from './topics-renal.js';
+import { TOX_TOPICS } from './topics-tox.js';
+const TOPICS = [...BLOOD_TOPICS, ...CARDIO_TOPICS, ...EMERGENCY_TOPICS, ...ENDO_TOPICS, ...OBS_TOPICS, ...RENAL_TOPICS, ...TOX_TOPICS];
+
+const C = (title, prompt, opts) => ({ type: 'choice', title, prompt, options: opts.map(([id, label, next]) => ({ id, label, next })) });
+const N = (title, prompt, unit, min, max, branches, els, unk) => ({ type: 'number', title, prompt, unit, min, max, branches, else: els, unknown: unk });
+const YNU = (y, n, u) => [['yes', 'Yes', y], ['no', 'No', n], ['unsure', 'Unsure / cannot assess yet', u]];
+
+// Outcome builder for one topic: each step is the opening words of a topic step, or a step with its own source.
+const p = (topicId) => {
+  const all = Object.values(TOPICS.find((x) => x.id === topicId).sections).flat();
+  const find = (s) => {
+    if (typeof s !== 'string') return s;
+    const hit = all.filter((x) => x.t.startsWith(s));
+    if (hit.length !== 1) throw new Error(`${topicId}: ${hit.length} steps start "${s}"`);
+    return hit[0];
+  };
+  return (urgent, title, lead, ...steps) => ({ type: 'outcome', urgent, title, lead, blocks: [{ steps: steps.map(find) }] });
+};
+const F = (id, topic, title, start, build) => ({ id, topic, title, start, nodes: build(p(topic)) });
+
+const list = [
+  F('svt', 'svt-atrial-flutter', 'Narrow tachycardia: guided flow', 'stable', (O) => ({
+    stable: C('Stability', 'Hypotension, heart failure or severe symptoms?', YNU('sv_unstable', 'rhythm', 'sv_unstable')),
+    rhythm: C('ECG', 'What does the 12-lead ECG show?', [
+      ['junctional', 'Regular narrow, P waves not visible', 'sv_junctional'],
+      ['flutter', 'Atrial flutter', 'onset'],
+      ['broad', 'Broad QRS', 'sv_broad'],
+      ['unsure', 'Unsure / no clear trace', 'sv_unsure'],
+    ]),
+    onset: C('Duration of flutter', 'Present for more than 48 hours?', [['yes', 'Yes', 'sv_flutter_late_or_unknown'], ['no', 'No', 'sv_flutter'], ['unsure', 'Unsure', 'sv_flutter_late_or_unknown']]),
+    sv_unstable: O(true, 'Unstable: consider cardioversion', 'Synchronised DC cardioversion.', 'Hypotensive, or adenosine'),
+    sv_junctional: O(true, 'Junctional re-entry', 'Vagal manoeuvres, then adenosine.', 'Junctional re-entry: vagal', 'If vagal manoeuvres fail', 'Adenosine reaching the heart', 'Hypotensive, or adenosine'),
+    sv_flutter: O(true, 'Atrial flutter, under 48 hours', 'Cardioversion works best. No adenosine or verapamil.', 'Atrial flutter: DC cardioversion', 'Flutter rate control'),
+    sv_flutter_late_or_unknown: O(false, 'Atrial flutter, over 48 hours or unknown', 'Delay cardioversion unless severe.', 'Flutter present for more than 48 hours', 'Flutter rate control'),
+    sv_broad: O(true, 'Broad complex: use the wide QRS flow', 'Do not treat as narrow tachycardia.', { t: 'Never give IV verapamil or adenosine for a wide QRS tachycardia; DC cardioversion is preferred.', urgent: true, src: 'wide' }),
+    sv_unsure: O(true, 'Rhythm unclear', 'Doubt about the rhythm.', { t: 'Wide QRS and doubt about the rhythm, or haemodynamic compromise: DC cardioversion under IV sedation is safest.', urgent: true, src: 'wide' }, 'Hypotensive, or adenosine'),
+  })),
+  F('wct', 'wide-complex-tachycardia', 'Wide QRS tachycardia: guided flow', 'pulse', (O) => ({
+    pulse: C('Pulse', 'Is there a pulse?', [['yes', 'Yes', 'stable'], ['no', 'No: cardiac arrest', 'w_arrest'], ['unsure', 'Not sure', 'w_arrest']]),
+    stable: C('Stability', 'Haemodynamic compromise, or doubt about the rhythm?', YNU('w_unstable', 'rhythm', 'w_unstable')),
+    rhythm: C('Rhythm', 'What is the rhythm?', [
+      ['regular', 'Regular, sustained', 'w_regular'],
+      ['torsades', 'Torsades de pointes', 'w_torsades'],
+      ['irregular', 'Irregular, sustained', 'w_irregular'],
+      ['runs', 'Non-sustained runs', 'w_runs'],
+      ['unsure', 'Unsure', 'w_unstable'],
+    ]),
+    w_arrest: O(true, 'No pulse: resuscitate', 'CPR and defibrillation.', 'Cardiac arrest: CPR'),
+    w_unstable: O(true, 'Compromised or unsure: cardiovert', 'Safest option is DC cardioversion.', 'Haemodynamic compromise', 'Never give verapamil', 'Refer all wide QRS'),
+    w_regular: O(true, 'Regular wide QRS tachycardia', 'DC cardioversion.', 'Regular, not in arrest', 'Never give verapamil', 'Regular VT recurring', 'Refer all wide QRS'),
+    w_torsades: O(true, 'Torsades de pointes', 'Magnesium; stop QT-prolonging medicines.', 'Torsades de pointes', 'Torsades with bradycardia', 'Refer all wide QRS'),
+    w_irregular: O(true, 'Sustained irregular wide QRS', 'Check rate and shape of complexes.', 'Sustained irregular', 'Never give verapamil', 'Refer all wide QRS'),
+    w_runs: O(false, 'Non-sustained runs', 'Correct potassium; amiodarone.', 'Check serum potassium', 'Non-sustained irregular: amiodarone', 'Alternative for non-sustained', 'Never give verapamil'),
+  })),
+  F('brady', 'bradycardia-heart-block', 'Bradycardia: guided flow', 'arrest', (O) => ({
+    arrest: C('Pulse', 'Cardiac arrest?', [['yes', 'Yes', 'b_arrest'], ['no', 'No, pulse present', 'sympt'], ['unsure', 'Not sure', 'b_arrest']]),
+    sympt: C('Effect', 'Symptoms or hypotension?', YNU('block', 'rate', 'block')),
+    block: C('ECG', 'AV nodal block with a narrow QRS escape rhythm?', [['yes', 'Yes, narrow QRS', 'b_atropine'], ['no', 'No: other rhythm or broad QRS', 'b_pace'], ['unsure', 'Unsure', 'b_pace']]),
+    rate: N('Heart rate', 'Heart rate', 'bpm', 10, 60, [{ lt: 40, bucket: 'slow', next: 'b_refer' }], { bucket: 'ok', next: 'degree' }, { bucket: 'unknown', next: 'b_refer' }),
+    degree: C('Block', 'Second or third degree block, or sinus arrest?', YNU('b_refer', 'b_cause', 'b_refer')),
+    b_arrest: O(true, 'Arrest', 'CPR first.', 'Cardiopulmonary resuscitation', 'Asystole, with CPR'),
+    b_atropine: O(true, 'Narrow QRS block with symptoms', 'Atropine as a bridge; refer for pacing.', 'AV nodal block with a narrow', 'External pacing', 'Refer after stabilisation'),
+    b_pace: O(true, 'Symptomatic bradycardia', 'Pacing; find the cause; refer.', 'External pacing', 'Sinus bradycardia under 50', 'Sinus bradycardia: treat', 'Refer after stabilisation', 'Sinus arrest'),
+    b_refer: O(true, 'Needs referral', 'Refer even without symptoms.', 'Refer after stabilisation', 'Sinus arrest', 'Heart block may also'),
+    b_cause: O(false, 'No symptoms, 40 or more, no high-grade block', 'Treat the cause.', 'Sinus bradycardia needs treatment', 'Heart block may also'),
+  })),
+  F('arrest', 'cardiac-arrest', 'Cardiac arrest: guided flow', 'pulse', (O) => ({
+    pulse: C('Pulse check (about 5 seconds)', 'Is there a carotid pulse?', [['no', 'No pulse', 'rhythm'], ['yes', 'Pulse present', 'a_rosc'], ['unsure', 'Not sure', 'rhythm']]),
+    rhythm: C('Rhythm', 'Start compressions. What does the monitor show?', [
+      ['shock', 'VF or pulseless VT', 'a_shock'], ['nonshock', 'PEA or asystole', 'a_pea'], ['unknown', 'No monitor yet', 'a_start'],
+    ]),
+    a_start: O(true, 'Start CPR now', 'Compressions; get a defibrillator or AED.', 'Make the scene safe', 'Compressions at 100', '30 compressions'),
+    a_shock: O(true, 'Shockable rhythm', 'Shock, then 2 minutes of CPR.', 'Shockable rhythm', 'Compressions at 100', '30 compressions', 'Adrenaline 1:1000', 'VF or pulseless VT not responding', 'Look for reversible causes'),
+    a_pea: O(true, 'Non-shockable rhythm', 'CPR and adrenaline at once.', 'Non-shockable', 'Adrenaline 1:1000', 'Compressions at 100', '30 compressions', 'Look for reversible causes', 'Consider stopping'),
+    a_rosc: O(true, 'Pulse present', 'Not in arrest.', 'Return of circulation'),
+  })),
+  F('pet', 'preeclampsia', 'Pre-eclampsia: guided flow', 'fit', (O) => ({
+    fit: C('Seizure', 'Has there been a seizure?', YNU('pe_fit', 'bp', 'bp')),
+    bp: C('Blood pressure', 'BP 160/110 or more?', YNU('oral', 'features', 'oral')),
+    oral: C('Oral route', 'Can the patient swallow tablets?', [['yes', 'Yes', 'pe_nif'], ['no', 'No, or oral treatment not enough', 'pe_lab'], ['unsure', 'Unsure', 'pe_lab']]),
+    features: C('Severe features', 'Low platelets, raised liver enzymes or creatinine, upper abdominal pain, headache, visual symptoms or pulmonary oedema?', YNU('pe_severe', 'pe_std', 'pe_severe')),
+    pe_fit: O(true, 'Eclampsia', 'Use the eclampsia flow.', 'Severe features: magnesium'),
+    pe_nif: O(true, 'Severe hypertension', 'Nifedipine, magnesium, specialist.', 'Severe BP: high care', 'Severe features: magnesium', 'After delivery oxytocin', 'Severe features: specialist'),
+    pe_lab: O(true, 'Severe hypertension, IV treatment', 'Labetalol infusion, magnesium, specialist.', 'Oral not possible', 'Severe features: magnesium', 'After delivery oxytocin', 'Severe features: specialist'),
+    pe_severe: O(true, 'Severe features', 'Magnesium and specialist care.', 'Severe features: magnesium', 'Severe features: specialist', 'Monitor BP', 'After delivery oxytocin'),
+    pe_std: O(false, 'No severe features', 'Oral treatment and monitoring.', 'Oral: methyldopa', 'Monitor BP', 'Chronic hypertension', 'Prevention if high risk'),
+  })),
+  F('ecl', 'eclampsia', 'Eclampsia: guided flow', 'loaded', (O) => ({
+    loaded: C('Magnesium', 'Has the magnesium loading dose been given?', [['no', 'No', 'e_load'], ['yes', 'Yes', 'tox'], ['unsure', 'Unsure: check the chart', 'tox']]),
+    tox: C('Toxicity', 'Knee reflexes absent, urine below 100 mL in 4 hours, or respiratory rate below 16?', YNU('e_tox', 'refit', 'e_tox')),
+    refit: C('Further fit', 'Another seizure?', YNU('e_refit', 'e_maint', 'e_refit')),
+    e_load: O(true, 'Start treatment', 'Magnesium sulfate now.', 'Left lateral', 'Magnesium sulfate 4 g', 'Then 5 g IM', 'STOP if', 'Refer all to high'),
+    e_tox: O(true, 'Possible magnesium toxicity', 'Stop magnesium.', 'STOP if', 'Respiratory depression', 'Refer all to high'),
+    e_refit: O(true, 'Another seizure', 'Extra magnesium, then benzodiazepine.', 'Another fit', 'Left lateral', 'STOP if', 'Refer all to high'),
+    e_maint: O(true, 'Maintenance', 'Continue magnesium and monitor.', 'Then 5 g IM', 'STOP if', 'Keep checking reflexes', 'Refer all to high'),
+  })),
+  F('pph', 'postpartum-haemorrhage', 'Postpartum haemorrhage: guided flow', 'loss', (O) => ({
+    loss: C('Blood loss', 'Over 500 mL, or any loss with tachycardia or low BP?', YNU('stage', 'p_watch', 'stage')),
+    stage: C('Stage', 'Still bleeding after oxytocin and tranexamic acid?', [['no', 'Not yet given', 'p_first'], ['yes', 'Yes, still bleeding', 'htn'], ['unsure', 'Unsure what was given', 'p_first']]),
+    htn: C('Ergometrine safety', 'Hypertension or heart disease?', YNU('p_noergo', 'p_ergo', 'p_noergo')),
+    p_first: O(true, 'First-line treatment', 'Fluids, compression, oxytocin, tranexamic acid.', 'Over 500 mL', 'Two IV lines', 'Oxytocin 20 units', 'Tranexamic acid', 'Balloon tamponade'),
+    p_ergo: O(true, 'Ongoing bleeding', 'Ergometrine and escalate.', 'Still atonic', 'If no prophylactic oxytocin', 'Balloon tamponade'),
+    p_noergo: O(true, 'Ongoing bleeding, ergometrine to be avoided', 'Specialist advice and escalate.', 'Still atonic', 'If no prophylactic oxytocin', 'Balloon tamponade'),
+    p_watch: O(false, 'Below threshold: watch closely', 'Keep checking loss and tone.', 'Prevention: oxytocin'),
+  })),
+  F('snake', 'snakebite', 'Snakebite: guided flow', 'neuro', (O) => ({
+    neuro: C('Neurotoxicity', 'Ptosis, drooling, difficulty swallowing, weakness or breathing difficulty?', YNU('s_neuro', 'haem', 's_neuro')),
+    haem: C('Bleeding', 'Bleeding or abnormal clotting (including a failed 20-minute clotting test)?', YNU('s_haem', 'cyto', 's_check')),
+    cyto: C('Swelling', 'Severe or rapidly progressing cytotoxicity?', YNU('s_cyto', 's_watch', 's_check')),
+    s_neuro: O(true, 'Neurotoxic (or not yet excluded)', 'Airway first; polyvalent antivenom for any neurotoxicity.', 'Ventilate for neurotoxic', 'Polyvalent antivenom for any', 'First adrenaline', 'Dose in 200 mL', 'Antivenom from South African'),
+    s_haem: O(true, 'Haemotoxic', 'Boomslang needs monovalent antivenom.', 'Suspected boomslang', 'Boomslang with haemotoxicity', 'Ventilate for neurotoxic', 'Antivenom from South African'),
+    s_cyto: O(true, 'Severe cytotoxicity', 'Polyvalent antivenom.', 'Severe cytotoxicity', 'Polyvalent antivenom for any', 'First adrenaline', 'Dose in 200 mL', 'Paracetamol; morphine', 'Antivenom from South African'),
+    s_check: O(true, 'Not yet clear', 'Investigate and reassess often.', 'Severe cytotoxicity', 'Suspected boomslang', 'Monitor every bite', 'Antivenom from South African'),
+    s_watch: O(false, 'No criteria for antivenom now', 'Observe for 24 hours.', 'Monitor every bite', 'Cytotoxic: pain', 'Clean with chlorhexidine', 'Paracetamol; morphine'),
+  })),
+  F('poison', 'poisoning-approach', 'Poisoning: charcoal decision', 'agent', (O) => ({
+    agent: C('Substance', 'Alcohol, hydrocarbon, iron, lithium, metal, acid or alkali?', YNU('po_none', 'airway', 'po_hold')),
+    airway: C('Airway', 'Awake and cooperative, or intubated?', YNU('po_charcoal', 'po_hold', 'po_hold')),
+    po_none: O(true, 'No charcoal', 'Supportive care; other methods for some agents.', 'Airway, breathing', 'No charcoal', 'Whole bowel irrigation', 'Urine or serum alkalinisation', 'Poisons Information'),
+    po_hold: O(true, 'Hold charcoal', 'Protect the airway and identify the substance.', 'Airway, breathing', 'Establish that a toxic dose', 'No charcoal', 'Poisons Information'),
+    po_charcoal: O(true, 'Charcoal can be given', 'Best within 1 hour.', 'Airway, breathing', 'Establish that a toxic dose', 'Activated charcoal', 'Poisons Information'),
+  })),
+  F('op', 'organophosphate-pesticide', 'Pesticide poisoning: guided flow', 'type', (O) => ({
+    type: C('Likely agent', 'Which fits best?', [
+      ['op', 'Organophosphate (secretions, small pupils, weakness)', 'o_op'],
+      ['amitraz', 'Amitraz (drowsy, no sweating or salivation)', 'o_amitraz'],
+      ['paraquat', 'Paraquat', 'o_paraquat'],
+      ['unsure', 'Unsure', 'o_unsure'],
+    ]),
+    o_op: O(true, 'Organophosphate', 'Atropine until secretions dry.', 'Staff protection', 'Atropine 2 mg', 'Then infuse', 'Agitation', 'Refer if ventilation'),
+    o_amitraz: O(true, 'Amitraz', 'Supportive care.', 'Staff protection', 'Amitraz: supportive', 'Refer if ventilation'),
+    o_paraquat: O(true, 'Paraquat', 'Limit oxygen.', 'Staff protection', 'Paraquat: oxygen', 'Refer if ventilation'),
+    o_unsure: O(true, 'Agent unclear', 'Protect staff, support, call the helpline.', 'Staff protection', 'Organophosphate: bronchorrhoea', 'Amitraz: coma'),
+  })),
+  F('fn', 'febrile-neutropenia', 'Febrile neutropenia: guided flow', 'crit', (O) => ({
+    crit: C('Definition', 'Neutrophils below 0.5 with fever, or a septic neutropenic patient?', YNU('hours', 'f_other', 'hours')),
+    hours: N('Time in hospital', 'Hours since admission when fever started', 'h', 0, 2000, [{ lte: 48, bucket: 'early', next: 'f_early' }], { bucket: 'late', next: 'f_late' }, { bucket: 'unknown', next: 'f_late' }),
+    f_early: O(true, 'Onset within 48 hours of admission', 'Cultures, then ceftriaxone plus gentamicin.', 'Take cultures', 'Within 48 hours', 'Line or skin', 'No response after', 'Consult haematology'),
+    f_late: O(true, 'Onset after 48 hours or unknown', 'Cultures, then hospital-acquired cover.', 'Take cultures', 'After 48 hours', 'Line or skin', 'No response after', 'Consult haematology'),
+    f_other: O(false, 'Does not meet the definition', 'Definition not met.', 'Neutrophils below 0.5'),
+  })),
+  F('delir', 'delirium', 'Delirium: guided flow', 'agit', (O) => ({
+    agit: C('Behaviour', 'Agitated or acutely disturbed?', YNU('withdraw', 'dl_std', 'dl_work')),
+    withdraw: C('Cautions', 'Substance withdrawal, Parkinson disease or antipsychotic intolerance?', YNU('dl_benzo', 'swallow', 'dl_benzo')),
+    swallow: C('Oral route', 'Willing and able to swallow?', YNU('dl_oral', 'dl_im', 'dl_im')),
+    dl_std: O(false, 'Not agitated', 'Find the cause; non-drug care.', 'Find the cause', 'Calm consistent', 'Review all medicines'),
+    dl_work: O(false, 'Behaviour unclear', 'Find the cause and observe.', 'Find the cause', 'Check for dehydration', 'Calm consistent'),
+    dl_benzo: O(true, 'Use a benzodiazepine', 'Withdrawal, Parkinson disease or intolerance.', 'Find the cause', 'Suspected alcohol withdrawal', 'Substance withdrawal', 'Benzodiazepines can depress'),
+    dl_oral: O(true, 'Oral haloperidol', 'Small doses; find the cause.', 'Find the cause', 'Agitated or acutely disturbed', 'Use small regular doses', 'Calm consistent'),
+    dl_im: O(true, 'IM treatment', 'Small doses; find the cause.', 'Find the cause', 'Cannot or will not swallow', 'No IM haloperidol', 'Use small regular doses', 'Physical restraint'),
+  })),
+  F('hypona', 'hyponatraemia', 'Low sodium: guided flow', 'na', (O) => ({
+    na: N('Sodium', 'Serum sodium', 'mmol/L', 90, 134, [{ lt: 120, bucket: 'low', next: 'sev' }], { bucket: 'mild', next: 'volume' }, { bucket: 'unknown', next: 'hn_unknown' }),
+    sev: C('Symptoms', 'Which fits best?', [
+      ['severe', 'Seizures, reduced consciousness, respiratory arrest or acute water intoxication', 'hn_severe'],
+      ['mild', 'Mild to moderate symptoms, or chronic', 'hn_moderate'],
+      ['unsure', 'Unsure', 'hn_unsure'],
+    ]),
+    volume: C('Hydration', 'What is the fluid state?', [['dry', 'Dehydrated', 'hn_dry'], ['over', 'Overloaded', 'hn_over'], ['normal', 'Normal', 'hn_workup'], ['unsure', 'Unsure', 'hn_workup']]),
+    hn_severe: O(true, 'Severe symptoms', '5% saline 60 mL; limit the rise.', 'Below 120 with severe', 'Total rise no more', 'Consult a specialist before', 'Monitor sodium'),
+    hn_moderate: O(true, 'Below 120, less severe', '5% saline 30 mL; limit the rise.', 'Below 120 with mild', 'Total rise no more', 'Consult a specialist before', 'Monitor sodium'),
+    hn_unsure: O(true, 'Severity unclear', 'Get senior advice now.', 'Severe symptoms', 'Consult a specialist before', 'Total rise no more'),
+    hn_unknown: O(true, 'Sodium not known', 'Measure sodium before treating.', 'Severe symptoms'),
+    hn_dry: O(false, 'Dehydrated, 120 or more', '0.9% saline.', 'Above 120, dehydrated', 'Total rise no more', 'Monitor sodium'),
+    hn_over: O(false, 'Overloaded, 120 or more', 'Furosemide and restriction.', 'Fluid overload', 'Monitor sodium'),
+    hn_workup: O(false, 'Work up the cause', 'Urine sodium and history.', 'Sodium below 135', 'Assess hydration', 'Consult a specialist before', 'Monitor sodium'),
+  })),
+  F('hypok', 'hypokalaemia', 'Low potassium: guided flow', 'sympt', (O) => ({
+    sympt: C('Severity', 'Paralysis, rhabdomyolysis, arrhythmia, weak breathing, ECG change or other symptoms?', YNU('k_iv', 'kval', 'k_iv')),
+    kval: N('Potassium', 'Serum potassium', 'mmol/L', 1, 5, [{ lt: 3, bucket: 'low', next: 'k_senior' }, { lt: 3.5, bucket: 'mild', next: 'vomit' }], { bucket: 'normal', next: 'k_normal' }, { bucket: 'unknown', next: 'k_unknown' }),
+    vomit: C('Oral route', 'Vomiting?', YNU('k_senior', 'k_oral', 'k_senior')),
+    k_iv: O(true, 'Severe or symptomatic', 'IV potassium, diluted.', 'Severe or symptomatic', 'Ampoules must always', 'Check potassium after'),
+    k_senior: O(true, 'Below 3, or tablets not suitable', 'Intravenous replacement if severe or symptomatic.', 'Severe or symptomatic', 'Ampoules must always', 'Check potassium after'),
+    k_oral: O(false, 'Mild to moderate', 'Oral replacement.', 'Mild to moderate', 'Continue until', 'Find the cause'),
+    k_normal: O(false, 'Not low', '3.5 or more.', 'Potassium below 3.5'),
+    k_unknown: O(true, 'Potassium not known', 'Definition and ECG changes.', 'Potassium below 3.5'),
+  })),
+  F('bleed', 'shock-hypovolaemic', 'Bleeding shock: guided flow', 'trauma', (O) => ({
+    trauma: C('Cause', 'Trauma related?', YNU('hours', 'h_medical', 'hours')),
+    hours: N('Time since injury', 'Hours since injury', 'h', 0, 72, [{ lte: 3, bucket: 'early', next: 'h_early' }], { bucket: 'late', next: 'h_late' }, { bucket: 'unknown', next: 'h_unknown' }),
+    h_early: O(true, 'Trauma, within 3 hours', 'Control bleeding; tranexamic acid.', 'Direct pressure', 'Trauma: oxygen', 'Exsanguinating limb', 'Tranexamic acid', 'Emergency blood', 'Massive transfusion pack', 'No blood bank'),
+    h_late: O(true, 'Trauma, over 3 hours', 'Control bleeding; tranexamic acid may harm now.', 'Direct pressure', 'Trauma: oxygen', 'Exsanguinating limb', { t: 'Tranexamic acid started more than 3 hours after the trauma may be harmful.', urgent: true, src: 'trauma' }, 'Emergency blood', 'Massive transfusion pack', 'No blood bank'),
+    h_unknown: O(true, 'Time of injury unknown', 'Control bleeding; late tranexamic acid may harm.', 'Direct pressure', 'Trauma: oxygen', 'Exsanguinating limb', { t: 'Tranexamic acid started more than 3 hours after the trauma may be harmful.', urgent: true, src: 'trauma' }, 'Emergency blood', 'Massive transfusion pack'),
+    h_medical: O(true, 'Not trauma related', 'Fluid, blood, find the source.', 'Direct pressure', 'Not trauma related', 'Emergency blood', 'No response or later'),
+  })),
+  F('adrenal', 'adrenal-insufficiency', 'Adrenal insufficiency: guided flow', 'crisis', (O) => ({
+    crisis: C('Crisis or severe stress', 'Hypotension, hypoglycaemia, acute severe illness, surgery or trauma?', YNU('ad_crisis', 'minor', 'ad_crisis')),
+    minor: C('Known on replacement', 'Known adrenal insufficiency with a minor illness?', [['yes', 'Yes', 'ad_minor'], ['no', 'No', 'ad_workup'], ['unsure', 'Unsure', 'ad_workup']]),
+    ad_crisis: O(true, 'Treat now', 'Hydrocortisone without delay.', 'Take blood for cortisol', 'Hydrocortisone 100 mg', 'Sodium chloride 0.9% guided'),
+    ad_minor: O(false, 'Minor illness', 'Double the dose.', 'Minor illness'),
+    ad_workup: O(false, 'Stable: investigate', 'Test, then refer.', 'Think of it', '08:00 cortisol', 'Refer all suspected'),
+  })),
+];
+
+export const STG_FLOWS = Object.fromEntries(list.map((f) => [f.id, f]));

@@ -1,0 +1,57 @@
+= phc-iud | Intrauterine devices | Family planning | 7.1
+~ IUCD; copper T; LNG-IUD | long-acting contraception
+> Copper or levonorgestrel device once pregnancy is excluded; HIV is not a bar.
+A Not with active pelvic infection, purulent cervicitis, unexplained bleeding or genital cancer.
+M Copper T380A, any day of the cycle; the usual choice with enzyme-inducing medicines.
+M@7.2.2 Levonorgestrel 52 mg device: also reduces heavy bleeding and cramps.
+M Ibuprofen 400 mg 8 hourly for up to 3 days after insertion.
+F Check strings monthly; review after insertion.
+E Severe pain or bleeding, infection within 7 days, heavy bleeding over 3 months.
+
+= phc-implant | Contraceptive implant | Family planning | 7.2.1
+~ etonogestrel; levonorgestrel rods | long-acting contraception
+> Insert once pregnancy is excluded; weakened by enzyme inducers.
+A Counsel about irregular bleeding before insertion.
+M Inner upper non-dominant arm, subdermal, by a trained person.
+M Rifampicin, efavirenz, phenytoin, carbamazepine or phenobarbital: add a non-hormonal method. Dolutegravir is fine.
+F Remove etonogestrel at 3 years, levonorgestrel at 5 years.
+E Cannot feel the implant, infection not settling, or heavy bleeding despite treatment.
+
+= phc-injectable | Injectable contraception | Family planning | 7.2.3
+~ DMPA; NET-EN; depo | injection contraceptive
+> Medroxyprogesterone every 12 weeks; rules for late injections.
+M Medroxyprogesterone 150 mg IM or 104 mg SC every 12 weeks.
+M IM after day 7 of the cycle: condoms for 7 days.
+M Late: DMPA up to 4 weeks and NET-EN up to 2 weeks can still be given.
+M Later than that: give only if pregnancy risk is covered, with backup for 7 days; consider emergency contraception.
+F Beyond 2 years, discuss other methods; stop if meningioma.
+
+= phc-oral-contraception | Oral contraceptive pills and missed pills | Family planning | 7.2.4
+~ COC; POP; missed pill | contraceptive pill
+> Daily at the same time; act on missed pills and interactions.
+A Combined pill: not for smokers over 35 (15 or more a day), thromboembolism, heart or liver disease.
+M Progestin only: levonorgestrel 30 mcg daily. Combined: ethinylestradiol 30 mcg with levonorgestrel 150 mcg.
+M Rifampicin or enzyme inducers: copper device, or add condoms.
+M Breastfeeding: delay the combined pill until weaning or 6 months.
+M@7.2.5 Progestin pill over 3 hours late: take it, backup 7 days; emergency contraception if sex in the last 5 days.
+M@7.2.5 Combined, one missed: take it. Two or more in the first week after sex: emergency contraception.
+M@7.2.5 Two or more missed in the last week: skip the inactive pills and start the next pack.
+
+= phc-emergency-contraception | Emergency contraception | Family planning | 7.4
+~ morning-after pill | unprotected sex; broken condom; assault
+> Copper IUD or levonorgestrel within 5 days.
+A Pregnancy test first.
+M! Copper IUD within 5 days, or levonorgestrel 1.5 mg once, preferably within 72 hours.
+M! Vomits within 2 hours: repeat.
+M! Enzyme inducers, over 80 kg or BMI 30 or more: copper IUD, or 2 tablets of levonorgestrel 1.5 mg.
+E! Offer HIV testing and post-exposure prophylaxis.
+F Pregnancy test if the period is more than 7 days late.
+
+= phc-breakthrough-bleeding | Breakthrough bleeding and sterilisation | Family planning | 7.6
+~ spotting; tubal ligation; vasectomy | irregular bleeding on contraception
+> Exclude pregnancy, infection and interactions, then a short hormone course.
+A Exclude pregnancy; check interactions, cervical screening and STI risk.
+M Injectable: combined pill with 30 mcg ethinylestradiol for 14 days.
+M Implant: ethinylestradiol/levonorgestrel 30/150 mcg daily for 20 days.
+E Bleeding with an intrauterine device.
+E@7.5 Sterilisation: counsel and refer; condoms still needed against STIs.

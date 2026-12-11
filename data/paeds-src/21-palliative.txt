@@ -1,0 +1,53 @@
+= paed-pall-gut | Palliative care: mouth, nausea and bowel | Palliative care | 21.1.1.2
+~ antiemetic; mucositis; constipation | vomiting; sore mouth
+> Treat the cause; target the antiemetic.
+x palliative-gi phc-palliative-gut
+M@21.1.1.1 Sore mouth: chlorhexidine 0.2% rinses; paracetamol, morphine if severe.
+M Ondansetron oral 0.1–0.2 mg/kg 12 hourly.
+M Metoclopramide 1–18 years: 100–150 mcg/kg 8 hourly (max 10 mg).
+M@21.1.1.3 Intractable diarrhoea: loperamide 0.1 mg/kg 6 hourly.
+M@21.1.1.4 Lactulose for opioid constipation; no rectal route if neutropenic or low platelets.
+
+= paed-pall-breathing | Palliative care: breathlessness, cough and secretions | Palliative care | 21.1.2.1
+~ dyspnoea; death rattle | breathless; cough
+> Low dose morphine, fan, position.
+x palliative-breathlessness phc-palliative-breath
+M Morphine over 12 months: 100–200 mcg/kg oral 4 hourly.
+M Already on morphine: raise dose 30–50%.
+M Secretions: atropine 1% eye drops, 1 drop under tongue 6 hourly.
+M@21.1.2.2 Disturbing cough: morphine at dyspnoea dose; no codeine.
+
+= paed-pall-neuro | Palliative care: anxiety, spasms and seizures | Palliative care | 21.1.3.1
+~ dystonia; depression; terminal sedation | anxious; stiff; seizures
+> Exclude pain first.
+x palliative-mood-wounds palliative-agitation phc-palliative-mind
+M Generalised anxiety: fluoxetine 0.5 mg/kg daily.
+M@21.1.3.2 Depression: citalopram 0.4 mg/kg daily with counselling.
+M@21.1.3.3 Spasm: diazepam; under 12 months 250 mcg/kg twice daily.
+M@21.1.3.4 End-of-life seizures: midazolam infusion 1–3 mg/kg over 24 hours.
+E@21.1.3.3 Difficult dystonia: neurology.
+
+= paed-pall-skin | Palliative care: itch and fungating wounds | Palliative care | 21.1.4.1
+~ pruritus; malodour | itching; smelly wound
+> Treat by cause.
+M Emollients, short nails; cause directs medicine.
+M Opioid itch: switch opioid or ondansetron.
+M@21.1.4.2 Odour: topical metronidazole, charcoal dressing.
+
+= paed-pall-emergencies | Palliative emergencies | Emergency | 21.2.1 | em
+~ cord compression; massive bleed; respiratory panic | bleeding; leg weakness
+> Anticipate and prepare the family.
+A Dark towels; plan sedation for distressing bleeds.
+M Small mucosal bleed: tranexamic acid on gauze.
+M!@21.2.2 Cord compression: dexamethasone 1–2 mg/kg, then 0.25–0.5 mg/kg 6 hourly.
+M!@21.2.3 Panic without IV: buccal midazolam 500 mcg/kg and morphine 100 mcg/kg.
+E@21.2.2 Radiotherapy.
+
+= paed-end-of-life | End of life care | Palliative care | 21.3
+~ terminal care; advance care plan | dying child
+> Comfort only; plan ahead.
+x palliative-agitation
+A Document resuscitation status and limits.
+M@21.3.1 Feed for comfort only; fluids may prolong dying.
+M@21.3.1 Stop medicines not giving comfort.
+M@21.3.1 Agitation: exclude pain and retention; midazolam 10–60 mcg/kg/hour.

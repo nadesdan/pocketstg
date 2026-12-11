@@ -1,0 +1,35 @@
+= phc-acute-pain | Acute pain | Pain and palliative | 20.2
+~ analgesia ladder | pain after injury
+> Step up from paracetamol to NSAID, tramadol, then morphine.
+x acute-medical-pain
+A@20.1 Score pain: 0–10 scale, faces scale, or R-FLACC for children unable to say.
+M Mild: paracetamol (child 15 mg/kg 6 hourly); ibuprofen 400 mg 8 hourly if inflamed.
+M Moderate: add tramadol 50–100 mg 6 hourly, max 400 mg a day (doctor prescribed).
+M Severe: oral morphine 5 mg (max 0.2 mg/kg) 4 hourly; elderly 2.5–5 mg.
+M Or morphine IV 3–5 mg then 1–2 mg a minute to a total of 10 mg.
+M Child severe: oral morphine 0.2–0.4 mg/kg 4–6 hourly from 12 months.
+M GFR 10–50: 75% of morphine dose; below 10: 50%.
+M No morphine in severe head injury, acute asthma or uncontrolled hypothyroidism.
+E All children with severe pain, unknown cause, or no response.
+
+= phc-chronic-pain | Chronic non-cancer pain | Pain and palliative | 20.3
+~ neuropathic pain; neuralgia | pain over 3 months
+> Regular stepwise analgesia plus amitriptyline for nerve pain.
+x chronic-pain neuropathic-pain
+A Screen for depression and anxiety.
+M Paracetamol and/or ibuprofen given regularly; physiotherapy.
+M Moderate: add tramadol 50–100 mg 6 hourly (doctor prescribed).
+M Amitriptyline 10 mg at night, up to 75 mg (doctor initiated).
+E Strong opioids needed, difficult conditions, all children.
+
+= phc-cancer-pain | Cancer pain and breakthrough pain | Pain and palliative | 20.4
+~ palliative analgesia; morphine | severe persistent pain
+> Regular analgesia up the ladder; move up if uncontrolled in 2 days.
+x cancer-pain
+M Step 1 paracetamol and/or ibuprofen; step 2 add tramadol.
+M Step 3: replace tramadol with oral morphine 5–10 mg 4 hourly; elderly 2.5–5 mg.
+M Once stable: long-acting morphine 10–20 mg 12 hourly. No maximum dose; titrate.
+M@20.5 Breakthrough: extra dose equal to the 4-hourly dose; add a sixth of the day's extras to each dose.
+M Lactulose 10–20 mL daily for constipation; metoclopramide 10 mg 8 hourly for nausea.
+M Amitriptyline 10–75 mg at night as adjuvant.
+E@20.5 Uncontrolled pain or severe distress.

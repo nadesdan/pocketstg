@@ -1,0 +1,47 @@
+= phc-arthralgia | Joint pain | Joints | 14.1
+~ arthralgia | aching joints
+> Short course of analgesia; look for fever or systemic illness.
+A No swelling or heat; in children with flitting pain think rheumatic fever.
+M Heat, exercise once better, weight loss.
+M Paracetamol (child 10–15 mg/kg 6 hourly), methyl salicylate ointment.
+E Child with pain 1 week, adult over 2 weeks, severe, recurrent, fever or several joints.
+
+= phc-rheumatoid | Rheumatoid arthritis | Joints | 14.2
+~ RA | morning stiffness; swollen hands
+> Refer early for disease-modifying treatment.
+x rheumatoid-arthritis
+A Stiffness over 30 minutes, joint swelling, tender squeeze of hands or feet.
+M While waiting (doctor initiated): ibuprofen 400 mg 8 hourly.
+M NSAIDs contraindicated: prednisone 7.5 mg daily for up to 2 weeks.
+M Over 65, ulcer history, warfarin, aspirin or steroids: add lansoprazole 30 mg.
+E Refer all; urgently for severe disease outside the joints.
+
+= phc-septic-arthritis | Septic arthritis | Emergency | 14.3 | em
+~ joint infection | hot swollen joint; fever
+> Refer urgently for drainage.
+x septic-arthritis
+A! Hot, swollen, very painful joint with restricted movement.
+M! Infant 2 months or under with serious infection signs: ceftriaxone 80 mg/kg IM.
+M! Child: treat septic shock while waiting.
+E! All patients.
+
+= phc-gout | Gout | Joints | 14.4.1
+~ uric acid; podagra | painful big toe
+> NSAID early; allopurinol once the attack settles if indicated.
+x gout
+M Ibuprofen 400 mg 8 hourly for the attack; avoid aspirin.
+M NSAID unsuitable: prednisone 40 mg daily for 5 days (doctor prescribed).
+M@14.4.2 Urate lowering if 2 or more attacks a year, tophi, urate stones or nephropathy.
+M@14.4.2 After about 3 weeks: allopurinol 100 mg daily, up 100 mg monthly to urate below 0.35.
+M@14.4.2 Elderly or renal impairment: start 50 mg.
+E Kidney disease, doubt, secondary gout or no response.
+
+= phc-osteoarthritis | Osteoarthritis | Joints | 14.5
+~ osteoarthrosis | knee pain; stiffness after rest
+> Weight loss, exercise, paracetamol; short NSAID course if inflamed.
+x osteoarthritis-spondylo
+M Weight loss, exercise, walking stick, physiotherapy.
+M Paracetamol; once responding 500 mg 6–8 hourly.
+M Inflamed: ibuprofen 400 mg 8 hourly for 7 days (aspirin first, 30 minutes before).
+M High risk: add lansoprazole 30 mg.
+E Uncertain, intractable, suspected infection, or for joint replacement.

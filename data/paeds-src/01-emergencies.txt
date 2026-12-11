@@ -1,0 +1,105 @@
+= paed-triage | Triage and resuscitation approach | Emergency | 1.1.1 | em
+~ ETAT; sick child assessment | very ill child
+> Find emergency signs first, treat, then reassess.
+A! Emergency: not breathing, obstructed, cyanosed or severe distress; coma or convulsing.
+A! Shock: cold hands, capillary refill 3 seconds or more, weak fast pulse.
+A! Severe dehydration: fluid loss with two of lethargy, sunken eyes, very slow skin pinch.
+M! Emergency sign: treat at once, call for help, take emergency bloods.
+A Priority: under 3 months, temperature over 38 or under 36.4, trauma, poisoning, severe pain or pallor, major burns.
+M!@1.1.2 Oxygen 15 L a minute by reservoir mask; consider respiratory support if saturation stays under 92%.
+
+= paed-anaphylaxis | Anaphylaxis | Emergency | 1.1.3 | em
+~ severe allergy | stridor; wheeze; swelling; collapse
+> IM adrenaline first.
+x phc-anaphylaxis anaphylaxis
+M! Adrenaline 1:1000 IM 0.01 mL/kg (max 0.5 mL), every 5 minutes if needed.
+M! Lie flat; secure airway; oxygen, 15 L a minute if severe.
+M! Sodium chloride 0.9% or Ringer's 20 mL/kg rapidly, up to 60 mL/kg.
+M! No response to several IM doses: adrenaline infusion 0.02 mcg/kg/minute.
+M Stridor: nebulise adrenaline 1 mL in 1 mL saline every 15–30 minutes.
+M Bronchospasm: nebulised salbutamol 1 mL in 3 mL saline at 20-minute intervals.
+M Adjuncts: hydrocortisone 5 mg/kg 4–6 hourly; promethazine 0.25–0.5 mg/kg (not under 2 years).
+M Then chlorphenamine 0.1 mg/kg 6 hourly for 24–48 hours.
+F Observe 24 hours for a second phase.
+E Refer only once stable; bee sting anaphylaxis for desensitisation.
+
+= paed-cardiac-arrest | Cardiorespiratory arrest | Emergency | 1.1.4 | em
+~ CPR; asystole; VF; PEA | unresponsive; not breathing
+> Ventilate well; most arrests are respiratory or circulatory.
+x phc-cardiac-arrest-child cardiac-arrest
+M! Call for help; open airway; bag with oxygen 15 L a minute.
+M! Compressions 100–120 a minute; 30:2 alone, 15:2 with two rescuers (not neonates).
+M! IV or intra-osseous access.
+M! Asystole or PEA: adrenaline 1:10 000 0.1 mL/kg, every 4 minutes.
+M! VF or pulseless VT: shock 4 J/kg, CPR 2 minutes, recheck rhythm.
+M! After the third shock: adrenaline 0.1 mL/kg of 1:10 000, then after every second shock.
+M! Preceding shock: 20 mL/kg bolus.
+A Correct hypoxia, hypovolaemia, potassium, calcium, hypothermia, pneumothorax, tamponade, toxins, thrombosis.
+M No routine bicarbonate, calcium or high-dose adrenaline.
+E To intensive care after return of circulation.
+M@1.1.5 After return: normal oxygen and CO2, systolic BP at or above 5th centile, avoid fever, watch glucose.
+M@1.1.5.1 Consider stopping if incurable disease or asystole over 20 minutes; longer in drowning, hypothermia, poisoning, envenomation.
+
+= paed-foreign-body | Choking and inhaled foreign body | Emergency | 1.1.7 | em
+~ aspiration | sudden choking; one-sided wheeze; stridor
+> No blind finger sweeps; all need airway visualisation.
+x phc-choking-child
+A Think of it in unilateral wheeze or pneumonia that does not respond.
+M! Coughing and breathing well: oxygen, urgent referral with a skilled escort.
+M! Cannot cough or breathe: 5 back slaps then 5 chest compressions (infant) or 5 Heimlich (child).
+M! Unresponsive: CPR.
+E All cases for visualisation and removal.
+
+= paed-shock | Shock | Emergency | 1.1.8 | em
+~ septic shock; hypovolaemic; cardiogenic | cold hands; slow capillary refill
+> Bolus, reassess every 15 minutes, watch for overload.
+x phc-shock icu-shock
+A! Cold peripheries, weak pulse, capillary refill 3 seconds or more; low BP is late.
+M! Oxygen; IV or intra-osseous access; urine aim 1 mL/kg/hour.
+M! Hypovolaemic: saline or Ringer's 20 mL/kg rapidly; up to 40 mL/kg, then ICU and inotropes.
+M! Septic: 10 mL/kg boluses, reassess; consider inotropes after 40 mL/kg.
+M! Severe malnutrition: sodium chloride 0.9% 10 mL/kg over 20 minutes.
+M! Blood loss: packed cells or whole blood 10–20 mL/kg.
+M! Cardiogenic: dobutamine 5–15 mcg/kg/minute; add adrenaline 0.05–1 mcg/kg/minute if needed.
+M! Septic, still poor: adrenaline 0.05–1 mcg/kg/minute, add dobutamine.
+M Septic shock not responding to inotropes: hydrocortisone 1–2 mg/kg 6 hourly.
+M! Cultures, then antibiotics at once; drain pus.
+A Overload: rising respiratory rate, crackles, larger liver, raised JVP.
+E Resuscitate and stabilise before referral.
+
+= paed-massive-transfusion | Massive haemorrhage | Emergency | 1.1.9 | em
+~ MTP | major bleeding; trauma
+> Activate the massive transfusion protocol early.
+x massive-transfusion
+A Massive: 40 mL/kg of blood in 3–4 hours, or over one blood volume in 24 hours.
+M! No blood bank: lyophilised plasma 1 unit per unit of emergency blood; transfer urgently.
+M! Red cells, plasma and platelets in a 1:1:1 ratio.
+F Haemoglobin hourly; watch potassium, calcium, coagulation, lung injury and overload.
+E All.
+
+= paed-intraosseous | Intra-osseous access | Emergency | 1.1.10 | em
+~ IO needle | no IV access
+> Use if no IV within 5 minutes.
+M! Tibia: flat medial surface about 2 cm below the tuberosity, needle at 90 degrees.
+M Stop when resistance gives; flush and watch the calf for swelling.
+M Over 40 kg: proximal humerus can be used.
+M Painful infusion: lignocaine 0.5 mg/kg slowly.
+
+= paed-burns | Burns | Emergency | 1.2.1 | em
+~ scald; inhalation injury | burn
+> Cool, assess area and airway, 4 mL/kg/% fluid plus maintenance.
+x phc-burns burns
+M! Cool with cold water for no more than 20 minutes; remove clothing and rings.
+M! Over 10% or smoke: oxygen 15 L a minute; intubate early for soot, hoarseness or stridor.
+A Major: partial over 10%, full thickness over 3%, face, hands, feet, perineum, inhalation, circumferential, electrical, neonate.
+A Palm is 1%. Under 1 year: head and neck 18%, each leg 14%.
+M Under 10%: oral fluids.
+M! Over 10% (treat shock first): saline or Ringer's 4 mL x kg x % burn in 24 hours; half in the first 8 hours from the burn.
+M Add maintenance: 100 mL/kg for first 10 kg, 50 for next 10, 20 above; 120 mL/kg if 1 year or under.
+M Urine 1–2 mL/kg/hour; if low, raise fluids 50% for the next hour.
+M Second 24 hours: 1.5 mL/kg/% burn plus maintenance.
+M Over 10%: nasogastric tube; start enteral feeds within 6 hours; warm room 26 degrees.
+M Povidone-iodine 0.5% under 20% burns; silver sulfadiazine 1% over 20%.
+M Tetanus toxoid 0.5 mL if none in 5 years; immunoglobulin 500 IU if deep and status unknown.
+M Antibiotics only for signs of infection, not for wound culture alone.
+E All major burns; cover with clean dressings before transfer.

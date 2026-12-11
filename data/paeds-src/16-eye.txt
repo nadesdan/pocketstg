@@ -1,0 +1,93 @@
+= paed-eye-infection | Severe eye infection and herpes keratitis | Eye | 16.1
+~ keratitis; corneal ulcer | painful red eye
+> Know the urgent signs; aciclovir for herpes.
+x phc-red-eye
+A Vesicles near the eye suggest herpes.
+M Bacterial: tobramycin or chloramphenicol drops 4–6 hourly, ointment at night.
+M@16.3 Herpes: aciclovir eye ointment 5 times a day 10 days, or oral 20 mg/kg 5 times a day.
+E! Within 24 hours: reduced vision, cloudy cornea, irregular pupil, proptosis, severe pain.
+E@16.4 CMV retinitis: all to ophthalmology.
+
+= paed-eye-injury | Chemical burn and eye injury | Emergency | 16.5 | em
+~ penetrating injury; foreign body | chemical in eye; trauma
+> Irrigate chemicals at once; shield penetrating injuries.
+x phc-eye-injury
+M! Chemical: irrigate with at least 2 L; longer for alkali.
+M!@16.6 Penetrating: shield without pressure, no ointment, refer urgently.
+M@16.7 Corneal injury: chloramphenicol ointment 8 hourly 5–10 days.
+M@16.7 Hyphaema: bed rest 5 days; atropine and dexamethasone drops.
+E! Epithelial loss, cloudy cornea or blanching.
+
+= paed-rop-visual | White pupil, squint, glaucoma, vision loss and ROP screening | Eye | 16.10
+~ leukocoria; retinoblastoma; strabismus; retinopathy of prematurity | white reflex; crossed eyes
+> Urgent referral for white pupil or sudden loss of vision.
+x phc-vision
+E! White pupil: urgent.
+E!@16.9 Large cloudy eye or photophobia in infancy: urgent.
+E!@16.11 New squint: urgent.
+E!@16.12 Sudden visual loss: urgent.
+A@16.8 Screen: under 1250 g, 30 weeks or less, or 1250–1500 g at high risk.
+A@16.8 Screen at 4–6 weeks old or 31–33 weeks corrected, whichever later.
+
+= paed-orbital-cellulitis | Preseptal and orbital cellulitis | Emergency | 16.13 | em
+~ periorbital swelling | swollen eyelid; proptosis
+> Admit and give IV antibiotic if orbit may be involved.
+x phc-eye-injury
+M! Ceftriaxone 50 mg/kg daily; 1 month or younger cefotaxime 50 mg/kg.
+M Preseptal only: amoxicillin/clavulanic acid 45 mg/kg 12 hourly.
+E! Central signs, proptosis, reduced movement or vision, no improvement in 24 hours.
+
+= paed-retropharyngeal | Retropharyngeal and peritonsillar abscess | Emergency | 17.1 | em
+~ quinsy | drooling; neck stiffness; trismus
+> Protect airway, antibiotics now, drain.
+x phc-sore-throat
+M! Amoxicillin/clavulanic acid IV 25 mg/kg.
+M Then oral 45 mg/kg 12 hourly, 14 days (retropharyngeal).
+M@17.3 Peritonsillar: oral course 10 days.
+A Think of TB.
+E All retropharyngeal.
+
+= paed-tracheitis | Bacterial tracheitis | Emergency | 17.3.1 | em
+~ airway infection | toxic child with stridor
+> Secure airway, ceftriaxone.
+x paed-croup
+M! Intubate if severe obstruction.
+M! Ceftriaxone 80 mg/kg daily; 1 month or younger cefotaxime 50 mg/kg.
+M Dexamethasone 0.15 mg/kg 8 hourly, 3 doses before extubation.
+
+= paed-epistaxis | Nose bleed | ENT | 17.4
+~ epistaxis | bleeding nose
+> Sit forward and pinch for 10 minutes.
+x phc-epistaxis
+M Squeeze the soft nose 10 minutes.
+M Then oxymetazoline 0.025% drops; then anterior pack.
+M Hb under 8 and bleeding: red cells 10–15 mL/kg.
+E Uncontrolled or recurrent.
+
+= paed-mastoiditis | Mastoiditis | Emergency | 17.5 | em
+~ mastoid infection | swelling behind ear; ear pushed forward
+> Ceftriaxone and ENT urgently.
+x phc-otitis-media
+M! Ceftriaxone 100 mg/kg daily.
+M Then amoxicillin/clavulanic acid; at least 14 days total.
+A CT if neurological signs.
+E! Urgent ENT.
+
+= paed-otitis | Otitis media and externa | ENT | 17.7
+~ ear infection; glue ear; discharge | earache; runny ear
+> Amoxicillin for acute; no antibiotic for effusion.
+x phc-otitis-media phc-otitis-externa
+M Acute: amoxicillin 45 mg/kg 12 hourly 10 days (max 1.5 g).
+M@17.8 Effusion: no antibiotic; review at 12 weeks.
+M@17.9 Chronic discharge: dry mop, then ciprofloxacin drops 8 hourly.
+E@17.8 Effusion over 3 months or speech delay.
+E!@17.9 Suspected intracranial spread.
+
+= paed-rhinosinusitis | Allergic rhinitis and sinusitis | ENT | 17.10
+~ hay fever; sinus infection | blocked or runny nose
+> Nasal steroid for allergy; amoxicillin for bacterial sinusitis.
+x phc-allergic-rhinitis phc-sinusitis
+M Allergy: fluticasone 1 spray each nostril daily.
+M@17.11 Bacterial: amoxicillin 45 mg/kg 12 hourly 10 days.
+M!@17.12 Complicated: ceftriaxone 100 mg/kg daily, 14 days total.
+E!@17.12 Spread to orbit or brain.

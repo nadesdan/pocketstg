@@ -1,0 +1,57 @@
+= phc-cardiac-arrest-adult | Cardiac arrest, adult | Emergency | 21.1.1 | em
+~ CPR; resuscitation; arrest | collapse; no pulse; not breathing
+> Check pulse and breathing for no longer than 10 seconds, start CPR 30:2, defibrillate early, adrenaline.
+x cardiac-arrest
+A! No response: check carotid pulse and breathing for no longer than 10 seconds. Call for skilled help and a defibrillator.
+M! Chest compressions 100–120 a minute, about 5 cm deep, full recoil, minimal interruption. 30 compressions to 2 breaths.
+M! Open the airway with head tilt and chin lift; jaw thrust only if neck injury suspected. Bag-valve-mask with 100% oxygen.
+M! Shockable rhythm (VF or pulseless VT): 1 shock, then resume CPR at once for 2 minutes before rechecking.
+M! Adrenaline 1:1000 1 mL (1 mg) IV or intra-osseous, flush with 5–10 mL, repeat every 3–5 minutes.
+M IV or intra-osseous access with sodium chloride 0.9% 1000 mL. Check glucose and treat hypoglycaemia. Seek a reversible cause.
+E! All patients: transfer with supportive care and an accompanying skilled worker.
+F Consider stopping if incurable underlying disease or asystole over 20 minutes. Continue longer in hypothermia, drowning, poisoning or neurotoxic envenomation.
+
+= phc-cardiac-arrest-child | Cardiac arrest, child | Emergency | 21.1.2 | em
+~ paediatric CPR; child resuscitation | child not breathing; no pulse
+> No pulse or pulse below 60 with no signs of life: CPR 15:2 with two rescuers, adrenaline by weight.
+A! Check signs of life and a central pulse for 5 to 10 seconds. Bradycardia in a child is pre-terminal.
+M! No pulse, or pulse below 60 with no signs of life: compressions at 100 to 120 a minute, one third of chest depth.
+M! Two effective breaths, then 15:2 with two rescuers or 30:2 alone. Review after 2 minutes. No blind finger sweeps.
+M! Still no pulse: adrenaline 1:10000, 0.1 mL/kg IV or intra-osseous. Make 1:10000 by diluting 1 mL of 1:1000 with 9 mL sodium chloride 0.9%.
+M! Hypoglycaemia: dextrose 10% 2–5 mL/kg IV, then 5–10% infusion at 3–5 mL/kg/hour. Recheck after 15 minutes.
+A Weight if no tape: (age in years + 4) × 2.
+E! All patients: transfer with supportive care and an accompanying skilled worker.
+F No signs of life after 30 minutes: consider stopping, only after a doctor has been consulted.
+
+= phc-bradycardia | Bradycardia | Emergency | 21.1.3 | em
+~ slow pulse; heart block | slow heart rate; dizziness; collapse
+> Adult pulse below 50, child below 60. Treat if unstable.
+x bradycardia-heart-block
+A! Unstable: hypotension, altered mental state, chest pain, heart failure or shock. Attach monitor, get IV access, do a 12-lead ECG.
+M! Oxygen to saturation 94–98%.
+M! Unstable adult: atropine 0.5 mg IV, repeat every 3–5 minutes, maximum 3 mg.
+M! Unstable child: start CPR; adrenaline 1:10000, 0.1 mL/kg IV every 3–5 minutes (doctor prescribed).
+M Child with heart block or high vagal tone: atropine 0.02 mg/kg IV, maximum single dose 0.5 mg.
+M Treat causes: hypoxia, hypothermia, head injury, heart block, acidosis, hypotension, toxins.
+E! Urgent: all patients, with supportive care and a skilled escort.
+
+= phc-tachydysrhythmia | Fast heart rhythm | Emergency | 21.1.4 | em
+~ tachycardia; SVT; ventricular tachycardia | palpitations; fast pulse
+> Unstable: synchronised cardioversion. Stable: look at QRS width.
+x svt-atrial-flutter wide-complex-tachycardia
+A! Unstable: hypotension, altered mental state, chest pain, heart failure or shock. Monitor, IV access, 12-lead ECG.
+M! Oxygen to saturation 94–98%.
+M! Unstable adult: synchronised cardioversion 100 J; analgesia and sedation if time permits.
+M! Unstable child: synchronised cardioversion 0.5–1 J/kg, maximum 4 J/kg.
+M Stable adult, QRS below 0.12 s: vagal manoeuvres (modified Valsalva, ice water to face). No carotid massage if elderly or cardiac disease.
+M Stable, wide QRS: correct electrolytes and consider toxins or overdose.
+E! Urgent: all patients, with supportive care and a skilled escort.
+
+= phc-choking-child | Choking, child | Emergency | 21.1.5 | em
+~ foreign body aspiration | choking; sudden cough; cannot breathe
+> Coughing: encourage and transfer. Ineffective cough: thrusts and back slaps. Unconscious: CPR.
+M! Able to talk and breathe: encourage coughing and arrange urgent supervised transfer.
+M! Conscious, no effective cough: up to 5 abdominal thrusts, then up to 5 back slaps, reassess and repeat.
+M! Infant under 1 year: 5 back slaps head down, then 5 chest thrusts, not abdominal thrusts.
+M! Unconscious: call for help, open the airway, remove only a visible object, CPR 30:2.
+E! Transfer urgently.

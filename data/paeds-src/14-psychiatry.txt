@@ -1,0 +1,105 @@
+= paed-sedation | Sedating an acutely disturbed child | Emergency | 14.1 | em
+~ agitation; aggression | violent; out of control
+> De-escalate first; oral lorazepam before injections.
+x phc-aggression acute-agitation
+A! Exclude medical causes and intoxication.
+M! Under 6 years: sedate only after specialist advice.
+M! Over 6: lorazepam 0.05–0.1 mg/kg oral or IM.
+M! Not enough: haloperidol IM 0.025–0.05 mg/kg (max 0.15 mg/kg a day).
+M Dystonia: biperiden 0.05–0.1 mg/kg.
+F Restraint briefly; check every 10–20 minutes.
+
+= paed-psychotropics | Psychotropic safety in children | Mental health | 14.1
+~ side effects; monitoring | SSRI; stimulant; antipsychotic
+> Low dose, one change at a time, monitor.
+A SSRIs: watch for suicidal thoughts, mania, serotonin syndrome.
+A Antipsychotics: weight, glucose, lipids, prolactin; stop all if neuroleptic malignant syndrome.
+A Stimulants: BP, pulse, height, weight, tics.
+A! Avoid valproate in girls likely to reach childbearing age without effective contraception.
+
+= paed-enuresis | Enuresis and encopresis | Mental health | 14.2.1
+~ bedwetting; soiling | wets the bed
+> Exclude causes; education and alarm before medicine.
+x phc-enuresis
+A From age 5; check urine, constipation, diabetes.
+M Star chart, no punishment; alarm is most effective long term.
+M After 6 months: desmopressin 200–400 mcg at night for 3 months (specialist).
+M@14.2.2 Soiling: treat constipation; timed toileting with rewards.
+E Over 7 years persisting, or suspected disease.
+
+= paed-adhd | Attention deficit hyperactivity disorder | Mental health | 14.3
+~ ADHD; methylphenidate | restless; poor concentration
+> Behaviour support, methylphenidate over 6 years.
+A Symptoms before 12, over 6 months, in 2 settings.
+A Under 6: refer.
+M Methylphenidate from about 0.5 mg/kg a day, usual 1, max 2 (60 mg).
+M Not with hyperthyroidism, glaucoma or MAO inhibitor.
+F BP, pulse, height, weight monthly for 2 months, then 3 monthly.
+E No response after 8 weeks, comorbidity, HIV.
+
+= paed-depression | Depression in children and adolescents | Mental health | 14.4.1
+~ low mood; suicide risk | irritable; withdrawn
+> Assess suicide risk; therapy first; SSRI with psychiatrist.
+x phc-depression phc-suicide depression
+A! Assess suicide risk every time.
+M Psychological therapy first for mild to moderate.
+M No response 4–6 weeks: fluoxetine 0.5 mg/kg (usual 20 mg).
+M Alternative or HIV: citalopram 0.4 mg/kg.
+A No tricyclics.
+E 12 and under, psychosis, comorbidity, no response.
+
+= paed-bipolar | Bipolar disorder and mood dysregulation | Mental health | 14.4.2
+~ mania; DMDD | elated; no sleep; rages
+> Urgent psychiatry for mania.
+x bipolar phc-bipolar
+E! Mania or suicidal thoughts: refer immediately.
+M Risperidone 5–12 years 0.01 mg/kg a day; 13–17 start 0.5 mg (max 3).
+M Lithium 20 mg/kg a day (12–17 years); level 0.6–0.8.
+A Valproate teratogenic: avoid in girls.
+E@14.4.3 Mood dysregulation with comorbidity: psychiatry.
+
+= paed-anxiety | Anxiety, OCD and PTSD | Mental health | 14.5.1
+~ worry; obsessions; trauma | panic; rituals; nightmares
+> Therapy first; fluoxetine or citalopram.
+x phc-anxiety anxiety-trauma-insomnia
+M Cognitive behavioural therapy.
+M Fluoxetine 0.5 mg/kg a day, or citalopram 0.4 mg/kg.
+M@14.6 OCD: continue 6 months after symptoms resolve.
+A@14.7 No immediate debriefing after trauma.
+E 12 and under, or no response.
+
+= paed-eating-disorders | Eating disorders | Mental health | 14.8
+~ anorexia; bulimia; pica | weight loss; vomiting after meals
+> Medical safety, suicide risk, refer.
+A@14.8.3 FBC, electrolytes, TSH, ECG, suicide risk.
+M@14.8.3 Family-based therapy for adolescents.
+M@14.8.1 Pica: check iron and zinc.
+E@14.8.4 Paediatrician for medical complications, and psychiatry.
+
+= paed-psychosis | Psychosis in children and adolescents | Emergency | 14.9 | em
+~ schizophrenia; delirium | hallucinations; bizarre behaviour
+> Treat as medical emergency; delirium first.
+x phc-psychosis psychosis paed-sedation
+A! Exclude delirium and medical causes before psychiatry.
+M While awaiting admission: risperidone (5–12 years 0.01 mg/kg; 13–17 0.5 mg).
+E All; urgent if young, disturbed or command hallucinations.
+M@14.11 HIV: start low; citalopram rather than fluoxetine.
+
+= paed-tics-autism | Tics, autism and behaviour in intellectual disability | Mental health | 14.10
+~ Tourette; ASD | tics; aggression; self-injury
+> Education and behaviour support first.
+M Disabling tics: risperidone 0.25 mg (under 20 kg) or 0.5 mg a day.
+M@14.12 Autism: no medicine for core symptoms; risperidone 0.01 mg/kg for severe aggression.
+A@14.14 Look for pain, infection, seizures, abuse behind new behaviour.
+E@14.14 Severe aggression or self-injury.
+
+= paed-substance | Substance use and withdrawal | Mental health | 14.13
+~ alcohol; opioids; drugs | withdrawal; intoxication
+> Stabilise medically, then rehabilitation.
+x phc-substance substance-withdrawal
+E! Under 6 years: casualty immediately.
+M@14.13.3 Mild withdrawal: diazepam 2–10 mg a day (6–14 years), taper 3–5 days.
+M@14.13.3.1 Alcohol: thiamine 0.5–1 mg/kg daily 14 days.
+M!@14.13.3.2 Delirium: thiamine before glucose; diazepam IV.
+M@14.13.3.5 Benzodiazepines: reduce diazepam by 2.5 mg every 2 weeks.
+E All for rehabilitation.

@@ -1,0 +1,45 @@
+= paed-local-anaesthesia | Local and regional anaesthesia | Anaesthesia | 22.1.1
+~ lidocaine; bupivacaine; caudal | block; infiltration
+> Stay within maximum dose; lipid emulsion at hand.
+x local-anaesthetic-toxicity
+M Lidocaine max 3 mg/kg plain, 7 mg/kg with adrenaline.
+M Bupivacaine max 2–3 mg/kg; 2 mg/kg under 12 months or liver disease.
+A! No adrenaline in fingers, toes, penis or eyes.
+M Caudal volume 0.5–1 mL/kg sacral, 1–1.25 mL/kg lumbar, 1.25–1.5 mL/kg low thoracic.
+
+= paed-anaesthesia-preparation | Fasting and premedication | Anaesthesia | 22.1.2.1
+~ starvation times; anxiolytic | before theatre
+> Fast, prepare, sedate if needed.
+A Fast: clear fluid 1 hour, breast milk 4, solids and formula 6.
+A No sedative under 6 months, with airway compromise, sleep apnoea or hypotonia.
+M Midazolam oral 0.25–0.5 mg/kg (max 15 mg).
+M Clonidine oral 3–5 mcg/kg for ADHD, autism or sleep apnoea.
+
+= paed-general-anaesthesia | Induction, tubes and maintenance | Anaesthesia | 22.1.2.2
+~ ETT size; reversal; PONV | intubation in theatre
+> Trained practitioner with full monitoring.
+x paed-rsi
+M Propofol up to 3.5 mg/kg, or ketamine 1–2 mg/kg, or etomidate 0.3 mg/kg.
+M Cuffed tube: age/4 + 3.5; uncuffed: age/4 + 4.
+M@22.1.2.3 Reversal: neostigmine 50 mcg/kg with glycopyrrolate 10 mcg/kg.
+M@22.1.2.3 PONV risk: dexamethasone 0.15 mg/kg, add ondansetron 0.15 mg/kg.
+M@22.1.2.3 Hypotension: isotonic fluid 5–10 mL/kg.
+
+= paed-postop-pain | Post-operative analgesia | Anaesthesia | 22.1.3
+~ morphine infusion | pain after surgery
+> Regular, scheduled, by predicted severity.
+x perioperative-pain paed-acute-pain
+M Paracetamol, add ibuprofen, then morphine by severity.
+M Morphine infusion not ventilated: 5–20 mcg/kg/hour.
+M Ketamine 0.2–0.5 mg/kg/hour adjunct.
+F Continuous saturation monitoring on infusions.
+
+= paed-anaesthetic-complications | Anaesthetic emergencies | Emergency | 22.1.4 | em
+~ laryngospasm; malignant hyperthermia; LAST | cannot ventilate; sudden fever; collapse after local
+> Call for help early.
+x local-anaesthetic-toxicity
+M! Laryngospasm: positive pressure; propofol 1–2 mg/kg, then suxamethonium 1–2 mg/kg.
+M! Bronchospasm: salbutamol IV 15 mcg/kg; magnesium 30–50 mg/kg (max 2 g).
+M! Opioid apnoea: naloxone 0.01 mg/kg.
+M! Malignant hyperthermia: stop trigger; dantrolene 2.5 mg/kg, then 1 mg/kg (max total 10 mg/kg).
+M! Local anaesthetic toxicity: lipid emulsion 20% 1.5 mL/kg, repeat after 5 minutes; no lignocaine.

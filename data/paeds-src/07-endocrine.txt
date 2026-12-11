@@ -1,0 +1,143 @@
+= paed-dsd-cah | Ambiguous genitalia and congenital adrenal hyperplasia | Endocrine | 7.2
+~ DSD; CAH | atypical genitalia; salt-losing crisis
+> Check electrolytes and glucose urgently; do not assign sex early.
+x paed-adrenal-crisis
+A!@7.1 Urgent electrolytes, gas and glucose; 17-hydroxyprogesterone after day 3.
+M Hydrocortisone 0.5 mg/kg a day in three doses (specialist).
+M Fludrocortisone 5 mcg/kg daily; salt 1–2 g a day if salt-losing.
+E All; urgent for adrenal hyperplasia.
+
+= paed-adrenal-crisis | Acute adrenal insufficiency | Emergency | 7.3 | em
+~ Addisonian crisis | shock; low glucose; low sodium
+> Take cortisol sample, then fluid, glucose, hydrocortisone.
+x adrenal-insufficiency
+M! Sodium chloride 0.9% 20 mL/kg; 10% dextrose 2–5 mL/kg.
+M! Hydrocortisone 2 mg/kg IV, then 0.5 mg/kg 6 hourly.
+M Illness on steroids: double the dose (fever over 38), treble (over 39).
+E All after stabilising.
+
+= paed-diabetes-insipidus | Diabetes insipidus | Endocrine | 7.4
+~ polyuria | excessive thirst
+> Refer all.
+x pituitary-disorders
+A Serum osmolality over 300 with urine under 300.
+M Central: desmopressin nasal 10 mcg a day, or oral 50–300 mcg a day (specialist).
+M Nephrogenic: hydrochlorothiazide 0.5–1 mg/kg 12 hourly.
+E All.
+
+= paed-diabetes | Type 1 diabetes | Endocrine | 7.5.1
+~ insulin; T1DM | thirst; weight loss; wetting
+> Basal-bolus preferred; 0.5–1 units/kg a day.
+x phc-diabetes-type1-child diabetes-type1
+A Symptoms with glucose 11.1 or more, or fasting 7 or more.
+M Basal-bolus: 40% at night, 20% before each meal.
+M Targets: before meals 4–8, after 5–10; HbA1c 6.5–7.5%.
+F HbA1c 3 monthly; yearly thyroid; eye, kidney and lipid screens.
+E Supervision by experienced paediatrician.
+M@7.5.3 Puberty: 1–1.4 units/kg a day.
+E@7.5.4 Type 2: refer to start treatment.
+
+= paed-sick-day | Diabetes sick days | Endocrine | 7.5.1.1
+~ intercurrent illness | vomiting diabetic child
+> Never omit insulin.
+x paed-dka
+A! Glucose over 14 with ketones: urgent care.
+M No ketones: glucose 14–22 add 5% of daily dose; over 22 add 10%.
+M Check glucose and ketones 2 hourly; glucose under 10 give sugary fluid.
+E Persistent vomiting, rising glucose, confusion or heavy ketones.
+
+= paed-dka | Diabetic ketoacidosis | Emergency | 7.5.2.2 | em
+~ DKA | vomiting; deep breathing; dehydration
+> Slow rehydration over 48 hours, potassium early, insulin infusion.
+x phc-dka diabetic-ketoacidosis
+A Glucose over 11, ketonuria, pH under 7.3 or bicarbonate under 15.
+M! Shock: sodium chloride 0.9% 10–20 mL/kg over 10–30 minutes.
+M! Then maintenance plus deficit over 48 hours (5%: 50 mL/kg; 10%: 100 mL/kg).
+M! Potassium from the start unless anuric: 40 mmol/L.
+M! Insulin 0.05–0.1 units/kg/hour; no bicarbonate without specialist.
+M Add dextrose when glucose reaches 17 or falls over 5 an hour; at 12 or less use 0.45% saline/dextrose.
+M Switch to subcutaneous before a meal; overlap infusion 90 minutes.
+E pH under 7.1, shock, drowsy, under 5 years, or no improvement.
+
+= paed-dka-cerebral-oedema | Cerebral oedema in ketoacidosis | Emergency | 7.5.2.1 | em
+~ brain swelling | headache; confusion during DKA treatment
+> Treat on suspicion; do not wait for CT.
+x paed-raised-icp
+M! ICU; head up; fluids two thirds maintenance, deficit over 72 hours.
+M! Exclude hypoglycaemia; no bicarbonate.
+M!@13.12 Sodium chloride 5% 2 mL/kg, or mannitol 250 mg/kg.
+
+= paed-diabetic-hypo | Hypoglycaemia in diabetes | Emergency | 7.5.2.3 | em
+~ insulin reaction | sweating; confusion; seizure
+> Oral sugar if awake; IV glucose or glucagon if not.
+x phc-diabetic-hypo hypoglycaemia
+M! Awake: glucose 5–15 g; repeat after 10–15 minutes if needed.
+M! Severe: 10% dextrose 2–5 mL/kg.
+M! No IV: glucagon 0.5 mg (under 12) or 1 mg.
+F Check every 15 minutes; keep 6–8.
+
+= paed-diabetes-complications | Diabetic kidney disease and childhood dyslipidaemia | Endocrine | 7.5.2.4
+~ microalbuminuria; cholesterol | screening
+> ACE inhibitor for persistent albuminuria; lifestyle first for lipids.
+x phc-diabetic-nephropathy dyslipidaemia
+M Persistent albuminuria: enalapril 0.1 mg/kg a day.
+A@7.5.2.5 Screen at risk children from 8 years.
+M@7.5.2.5 Statin only from 8 years after 6–12 months of lifestyle change.
+E@7.5.2.5 LDL over 4.9, or over 4.1 with 2 risk factors.
+
+= paed-hypoglycaemia | Hypoglycaemia beyond the newborn period | Emergency | 7.6 | em
+~ low sugar | seizure; drowsy
+> Take a sample first, then 10% dextrose.
+x phc-hypoglycaemia hypoglycaemia
+A Glucose under 2.6.
+M! Dextrose 10% 2–5 mL/kg.
+M Maintain with dextrose-containing saline; up to 10% dextrose.
+M Hyperinsulinism: glucagon, or diazoxide 5 mg/kg a day.
+E Unexplained or persistent.
+
+= paed-growth-puberty | Short stature, puberty disorders and PCOS | Endocrine | 7.7
+~ growth failure; precocious puberty | short child; early or late puberty
+> Plot growth; refer on clear criteria.
+x phc-malnutrition
+E Height Z-score below -3, or well below target height.
+E Growth velocity under 25th percentile.
+E@7.16 Puberty before 8 (girls) or 9 (boys), or late.
+E@7.17 Suspected polycystic ovary syndrome.
+
+= paed-calcium-potassium | Low calcium and low potassium | Endocrine | 7.8
+~ hypocalcaemia; hypokalaemia; tetany | cramps; spasm; weakness
+> Replace with ECG monitoring.
+x hypocalcaemia hypokalaemia
+M! Calcium gluconate 10% 1–2 mL/kg over 5–10 minutes (max 10 mL).
+M Low magnesium: magnesium sulfate 50% 0.2 mL/kg 12–24 hourly.
+M Vitamin D deficiency: 5000 IU a day from 6 months to 12 years.
+M!@7.10 Potassium: IV under 1 mmol/kg/hour, max 40 mmol/L, never a bolus.
+M@7.10 Less urgent: oral potassium chloride 2–6 mmol/kg a day.
+E Chronic hypocalcaemia.
+
+= paed-hypothyroid | Hypothyroidism | Endocrine | 7.12
+~ congenital hypothyroidism | prolonged jaundice; constipation; slow growth
+> Newborns: start within 3 weeks.
+x phc-hypothyroidism-child hypothyroidism
+A Screen all newborns; TSH then free T4.
+M Newborn: levothyroxine 10–15 mcg/kg daily.
+M@7.13 Older: 5–6 mcg/kg (1–5 years), 4–5 (6–12), 2–3 over 12.
+F TSH 6 weeks after a dose change.
+E All, without delaying treatment.
+
+= paed-hyperthyroid | Hyperthyroidism and hypopituitarism | Endocrine | 7.14
+~ Graves | tremor; weight loss; goitre
+> Carbimazole plus beta-blocker; refer.
+x hyperthyroidism
+M Carbimazole 0.5 mg/kg daily.
+M Atenolol 1–2 mg/kg daily; under 10 kg propranolol 0.2–0.5 mg/kg.
+M@7.11 Hypopituitary hypoglycaemia: hydrocortisone 2–3 mg/kg.
+E All.
+
+= paed-obesity | Obesity | Endocrine | 7.15
+~ overweight | high BMI
+> Slow further gain; look for complications.
+x phc-obesity
+A Obesity: BMI Z-score over +2.
+M Over 7 years or complications: lose about 0.5 kg a month.
+E Z-score over +3, severe under 2 years, or serious comorbidity.

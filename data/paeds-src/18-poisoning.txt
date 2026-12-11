@@ -1,0 +1,137 @@
+= paed-poisoning | Poisoning: first approach | Emergency | 18.1 | em
+~ overdose; charcoal; toxidrome | swallowed something
+> Stabilise, decontaminate only if safe, antidote.
+x phc-poisoning
+A Poisons helpline: 0861 555 777.
+M! Charcoal only with a protected airway, best within 1 hour: 1 g/kg (under 6), 20–50 g (over 6).
+A No charcoal for alcohols, paraffin, iron, lithium or caustics.
+A Gastric lavage seldom; never for corrosives or paraffin.
+E Deliberate self-harm: psychiatry.
+
+= paed-anticholinergic-sympathomimetic | Anticholinergic, stimulant and solvent poisoning | Emergency | 18.1.1 | em
+~ malpitte; tik; cocaine; glue | agitation; dilated pupils; hot
+> Cool, monitor the heart, diazepam.
+x paed-poisoning
+M! Agitation: diazepam 0.1–0.2 mg/kg (max 10 mg).
+M!@18.1.16 Same for stimulants.
+M@18.1.5 Solvents: discharge if no respiratory signs after 6–8 hours.
+E Dysrhythmia.
+
+= paed-anticoagulant-poisoning | Rat poison and warfarin ingestion | Emergency | 18.1.2 | em
+~ superwarfarin; rodenticide | bruising; bleeding
+> INR at 36–72 hours; vitamin K only if raised.
+x anticoagulant-poisoning
+A Check INR at 36–72 hours after significant ingestion.
+M INR over 2.5: vitamin K1 1–5 mg.
+M! Significant bleeding: plasma 20 mL/kg.
+A Notifiable if an agricultural product.
+
+= paed-tca-poisoning | Tricyclic antidepressant poisoning | Emergency | 18.1.3 | em
+~ amitriptyline | seizures; wide QRS
+> Monitor 48 hours; bicarbonate for wide QRS.
+M! Hypotension: saline or Ringer's 20 mL/kg.
+M! QRS over 100 ms, dysrhythmia or seizure: sodium bicarbonate 8.4% 1–2 mmol/kg to pH 7.45–7.55.
+A! No phenytoin.
+E Any arrhythmia.
+
+= paed-caustic-paraffin | Caustic and paraffin ingestion | Emergency | 18.1.4 | em
+~ corrosive; paraffin; petrochemical | drooling; cough after swallowing
+> No vomiting, lavage, charcoal or NG tube.
+x phc-poisoning
+A! Stridor means laryngeal injury.
+M! Caustic: nil by mouth; endoscopy if symptomatic.
+M!@18.1.12 Paraffin: no lavage; oxygen; observe 6–8 hours.
+A No prophylactic antibiotics or routine steroids.
+
+= paed-iron-poisoning | Iron poisoning | Emergency | 18.1.7 | em
+~ ferrous tablets | vomiting; shock
+> Assess elemental dose; chelate if significant.
+x salicylate-iron-poisoning
+A Over 20 mg/kg elemental iron needs hospital.
+M! Saline 20 mL/kg.
+M Over 60 mg/kg: whole bowel irrigation and desferrioxamine 15 mg/kg/hour.
+E! Medium and high risk to high care.
+
+= paed-neuroleptic-benzo-ethanol | Dystonia, sedative and alcohol poisoning | Emergency | 18.1.8 | em
+~ haloperidol; benzodiazepine; ethanol | twisted neck; drowsy
+> Biperiden for dystonia; glucose for alcohol; support breathing.
+x paed-poisoning
+M! Dystonia: biperiden 1 mg (under 1), 2 mg (1–6), 3 mg (6–10) slow IV.
+M!@18.1.6 Ethanol with low glucose: dextrose 10% 2 mL/kg then infusion.
+M@18.1.14 Benzodiazepines: supportive; ventilate if needed.
+
+= paed-organophosphate | Organophosphate and amitraz poisoning | Emergency | 18.1.9 | em
+~ pesticide; atropine; tick dip | salivation; pinpoint pupils; wet chest
+> Atropine, doubling until dry.
+x phc-poisoning
+A! Protect staff; remove clothes, wash skin.
+M! Atropine 0.05 mg/kg, double every 3–5 minutes until secretions dry; no maximum.
+M! Then infusion of 10–20% of the loading total per hour; wean over 24 hours or more.
+M Infuse undiluted atropine by syringe driver; without one, keep giving boluses.
+M@18.1.19 Amitraz: supportive; atropine only for severe bradycardia.
+E! Severe: ICU. Notifiable.
+
+= paed-opioid-poisoning | Opioid poisoning | Emergency | 18.1.10 | em
+~ morphine; codeine | slow breathing; pinpoint pupils
+> Ventilate, naloxone, observe 12 hours.
+x phc-poisoning
+M! Support airway and ventilate.
+M! Naloxone 0.1 mg/kg IV, repeat after 5 minutes; infusion 0.01 mg/kg/hour.
+F Observe at least 12 hours.
+
+= paed-paracetamol-poisoning | Paracetamol poisoning | Emergency | 18.1.11 | em
+~ acetylcysteine | overdose of tablets
+> Level at 4 hours; start acetylcysteine without delay if late.
+x paracetamol-overdose
+A Toxic above 200 mg/kg in 24 hours.
+A Plot on the nomogram only for one acute ingestion.
+M! Result after 8 hours or late presentation: start now.
+M! Acetylcysteine 200 mg/kg over 4 hours, then 100 mg/kg over 16 hours.
+E INR over 2 at 24 hours, acidosis, encephalopathy.
+
+= paed-salicylate-poisoning | Aspirin and carbon monoxide poisoning | Emergency | 18.1.13 | em
+~ salicylate; oil of wintergreen; fire smoke | fast breathing; headache
+> Alkalinise for salicylate; 100% oxygen for carbon monoxide.
+x salicylate-iron-poisoning
+A Over 150 mg/kg aspirin can be toxic.
+M! pH under 7.3 or high level: sodium bicarbonate 8.4% 1 mL/kg over 1 hour; urine pH over 7.5.
+M!@18.1.21 Carbon monoxide: 100% oxygen; saturation readings mislead.
+E pH below 7.2.
+
+= paed-sulfonylurea | Sulfonylurea poisoning | Emergency | 18.1.15 | em
+~ glibenclamide; gliclazide | low glucose
+> Observe 24 hours even after one tablet.
+M! Dextrose 10% 2 mL/kg then infusion.
+M Resistant: octreotide 1–1.5 mcg/kg.
+A No corticosteroids.
+
+= paed-inh-theophylline | Isoniazid and theophylline poisoning | Emergency | 18.1.17 | em
+~ pyridoxine; aminophylline | seizures after tablets
+> Pyridoxine for isoniazid.
+M! Isoniazid with seizures: pyridoxine gram for gram (max 5 g).
+M No symptoms: pyridoxine 70 mg/kg oral.
+M@18.1.18 Theophylline: repeated charcoal; watch potassium.
+A! No phenytoin.
+E@18.1.18 Seizures or very high level: dialysis.
+
+= paed-scorpion-spider | Scorpion, spider and insect stings | Emergency | 18.2.2 | em
+~ antivenom; button spider | sting; cramps
+> Antivenom for systemic signs.
+x phc-tick-bite
+A Thick tail, small pincers is dangerous: observe 12 hours.
+M! Scorpion antivenom 10 mL over 3–5 minutes if systemic signs.
+M Cramps: calcium gluconate 10% 0.5 mL/kg slowly.
+M!@18.2.5.1 Button spider with systemic signs: antivenom 5–10 mL.
+A! Be ready for anaphylaxis.
+
+= paed-snakebite | Snakebite | Emergency | 18.2.3 | em
+~ antivenom; cobra; adder; mamba | bite; swelling; weakness
+> Rest limb; antivenom only for clear indications.
+x phc-snakebite
+A! No cutting, sucking or tourniquet.
+M! Antivenom: rapid swelling, systemic or any neurotoxic signs.
+M! Polyvalent: 50 mL cytotoxic, 80–100 mL neurotoxic; same dose as adults.
+M! Boomslang monovalent only for boomslang coagulopathy.
+M Premedicate: adrenaline 1:1000 SC 0.01 mL/kg (max 0.25 mL).
+A No NSAIDs.
+M@18.2.4 Venom in eye: irrigate 15–20 minutes; refer.

@@ -1,0 +1,131 @@
+= paed-pneumonia | Pneumonia | Respiratory | 15.1.1
+~ lower respiratory infection; chest infection | cough; fast breathing; indrawing
+> Classify severity; antibiotics for all pneumonia.
+x phc-pneumonia-child community-acquired-pneumonia
+A Fast breathing: over 60 under 2 months, over 50 at 2–12 months, over 40 at 1–5 years.
+A! Severe: under 2 months with danger sign, indrawing or rate over 60; indrawing if HIV, immunocompromised or malnourished.
+M! Oxygen 1–2 L a minute until saturation 92% or more in air.
+M Non-severe: amoxicillin 45 mg/kg 12 hourly for 5 days.
+M! Severe: amoxicillin/clavulanate IV 25 mg/kg (amoxicillin) 8 hourly; then oral 45 mg/kg 12 hourly, 10 days total.
+M Poor response: piperacillin/tazobactam 100 mg/kg 8 hourly plus amikacin 15 mg/kg daily.
+M MRSA: vancomycin 15 mg/kg 6 hourly over 1 hour for 14 days.
+M Atypical: azithromycin 5 mg/kg daily for 5 days.
+M Wheeze: salbutamol 100–200 mcg by spacer. Paracetamol 15 mg/kg 6 hourly.
+M! Tension pneumothorax: needle then drain; empyema: chest drain.
+E Not better 48–72 hours on second line, or ICU if saturation not held or tiring.
+
+= paed-pneumonia-special | Viral, anaerobic, hospital-acquired and recurrent pneumonia | Respiratory | 15.1.1.1
+~ nosocomial; aspiration | pneumonia not typical
+> Match cover to the setting.
+M Viral: supportive; oxygen if saturation under 92%; no routine antivirals.
+M@15.1.1.2 Anaerobic: amoxicillin/clavulanate 25 mg/kg 8 hourly for at least 7 days.
+M@15.1.1.4 Hospital-acquired (after 48–72 hours): piperacillin/tazobactam 100 mg/kg 8 hourly plus amikacin 15 mg/kg daily.
+A@15.1.1.5 Recurrent: exclude HIV, TB, foreign body and structural disease.
+E@15.1.1.5 Underlying chronic disease or deterioration.
+
+= paed-pneumonia-hiv | Pneumonia in HIV-exposed or infected child | Respiratory | 15.1.1.3
+~ PJP; PCP; CMV pneumonitis | hypoxia with few chest signs
+> Treat as severe bacterial pneumonia; add co-trimoxazole in young infants.
+x pneumocystis paed-pneumonia
+M! Treat for very severe bacterial pneumonia; restrict fluids; oxygen if under 92%.
+M! Age 2–6 months: add co-trimoxazole 5 mg/kg trimethoprim 6 hourly for 21 days, then prophylaxis.
+M PJP still hypoxic on oxygen: prednisone 1–2 mg/kg daily 7 days, taper over 7.
+M Fungal: amphotericin B 0.6–1 mg/kg daily (pre-hydrate) or fluconazole 10 mg/kg daily, 14 days or more.
+A CMV viral load over 10 000 copies/mL in very severe disease means treat.
+M CMV: ganciclovir 5 mg/kg 12 hourly, then valganciclovir 16 mg/kg 12 hourly to day 21, then daily to day 42.
+E No response; CMV under 6 months for hearing follow-up.
+
+= paed-bronchiolitis | Bronchiolitis | Respiratory | 15.1.2
+~ RSV | wheeze in infant; crackles
+> Supportive care; no routine antibiotics.
+x phc-bronchiolitis
+A Severe: cyanosis or saturation under 90%, cannot feed, drowsy or convulsing, very severe indrawing.
+M Admit moderate, severe, or with risk factors (under 3 months, preterm, heart or lung disease).
+M Oxygen 1–2 L a minute only if saturation under 92%; clear nose; avoid over-hydration.
+M Antibiotic only for bacterial co-infection: amoxicillin 45 mg/kg 12 hourly for 5 days.
+E Discuss severe cases with a paediatrician.
+
+= paed-effusion-abscess | Pleural effusion, empyema and lung abscess | Respiratory | 15.2.1
+~ empyema; lung abscess | dull chest; persistent fever
+> Drain pus; long antibiotics.
+x lung-abscess-empyema
+M Drain effusions that are not small; chest drain for pus.
+M Empyema: amoxicillin/clavulanate IV 25 mg/kg 8 hourly or cefazolin 25 mg/kg 8 hourly.
+M Straw-coloured or blood-stained effusion: start TB treatment.
+M@15.3.2 Lung abscess: amoxicillin/clavulanate for at least 14 days; physiotherapy.
+E No response; abscess with no known cause.
+
+= paed-bronchiectasis | Bronchiectasis | Respiratory | 15.3.1
+~ chronic lung disease | chronic wet cough; clubbing
+> Clear secretions, treat exacerbations, find the cause.
+x bronchiectasis
+M Physiotherapy and postural drainage; nutrition; yearly influenza vaccine.
+M Exacerbation: amoxicillin/clavulanate IV 25 mg/kg 8 hourly, then oral 45 mg/kg 12 hourly, 10 days total.
+M Prophylaxis: azithromycin 5 mg/kg 3 days a week for 3 months, repeat after 6 months.
+E All patients.
+
+= paed-asthma-acute | Acute asthma, 11 years and under | Emergency | 15.4.1 | em
+~ wheeze; asthma attack | wheeze; tight chest
+> Grade by the worst feature; salbutamol, early steroid, add ipratropium.
+x phc-asthma-acute-child acute-wheeze
+A! Severe: saturation under 94% (under 90–94% at 6–11 years), words only, accessory muscles; rate over 40 (5 and under) or 30.
+A! Life-threatening: saturation under 90%, silent chest, drowsy, cyanosis, bradycardia.
+M! Mild or moderate: salbutamol 200–400 mcg by spacer, every 20 minutes for an hour.
+M! Prednisone 1 mg/kg: max 20 mg (under 2), 30 mg (2–5), 40 mg (6–11); continue 5 days.
+M! Cannot swallow: hydrocortisone 4 mg/kg (max 100 mg) 6 hourly.
+M! Severe or poor response: salbutamol 2.5 mg (under 6) or 5 mg with ipratropium 0.25 mg, every 20 minutes for 2 hours.
+M! Oxygen to keep saturation 94% or more.
+M! Life-threatening: salbutamol 5 mg with ipratropium 0.5 mg every 15 minutes; hydrocortisone.
+M! Still poor: magnesium sulfate 50 mg/kg over 20 minutes (consult paediatrician).
+M ICU only: salbutamol infusion, or aminophylline 5 mg/kg then 1 mg/kg/hour.
+M IV fluids no more than 50 mL/kg a day; no antibiotics or sedation.
+E! High care for severe and life-threatening.
+
+= paed-asthma-under6 | Chronic asthma, under 6 years | Respiratory | 15.4.2
+~ preschool wheeze | recurrent wheeze; night cough
+> Step by symptom days; inhaled steroid by spacer.
+x phc-asthma-chronic-child
+A Control: day symptoms more than twice a week, night waking, limitation, reliever over twice a week.
+M Step 1: salbutamol 100–200 mcg as needed.
+M Step 2: beclometasone 100 mcg once daily.
+M Step 3: beclometasone 100 mcg 12 hourly.
+M Step 4: continue step 3 and refer; while waiting 200 mcg 12 hourly.
+F Step down if well controlled for 2–3 months; check spacer technique.
+
+= paed-asthma-6to11 | Chronic asthma, 6 to 11 years | Respiratory | 15.4.2
+~ school-age asthma | wheeze; night cough
+> Never salbutamol alone; ICS with reliever or budesonide/formoterol.
+x asthma-chronic
+M Step 1: salbutamol plus beclometasone 100 mcg together as needed.
+M Step 2: beclometasone 100 mcg 12 hourly. Step 3: 200 mcg 12 hourly.
+M Or budesonide/formoterol 80/4.5 mcg as needed (steps 1–2).
+M MART: 1 inhalation daily (step 3) or 12 hourly (step 4), plus as needed; max 8 a day.
+M! On HIV protease inhibitors use beclometasone, not budesonide or fluticasone.
+E Uncertain, after a life-threatening attack, or uncontrolled.
+
+= paed-epiglottitis | Epiglottitis | Emergency | 15.5.1 | em
+~ supraglottitis | drooling; stridor; high fever
+> Do not upset the child; secure the airway.
+x epiglottitis-quinsy
+M! Leave sitting up; do not look at the throat, X-ray or cannulate before the airway is secure.
+M! Obstructed: bag and mask, intubate, or cricothyroidotomy.
+M Ceftriaxone 50 mg/kg daily for 7 days once airway secure.
+E! All; ideally intubate before transfer.
+
+= paed-croup | Croup | Emergency | 15.5.2 | em
+~ laryngotracheobronchitis | barking cough; stridor
+> Steroid for all; nebulised adrenaline from grade 2.
+x phc-croup
+A! Grade 1 inspiratory stridor; 2 adds expiratory; 3 active expiration; 4 cyanosis, apathy, retraction.
+M! Prednisone 2 mg/kg once (max 20, 30 or 40 mg by age) or dexamethasone 0.5 mg/kg.
+M! Grade 2 up: adrenaline 1 mL in 1 mL saline nebulised every 15–30 minutes.
+M! Grade 3 not better in 1 hour, or grade 4: intubate.
+A No steroids if measles or herpes; suspected herpes: aciclovir 10–15 mg/kg 8 hourly.
+E Intubate before referral where indicated; uncertain diagnosis.
+
+= paed-sleep-apnoea | Obstructive sleep apnoea | Respiratory | 15.6
+~ snoring; OSA | snoring; breathing pauses
+> Refer all; weight and nasal steroid.
+M Fluticasone 50 mcg 1 spray each nostril daily (twice daily over 12 years).
+M Avoid smoke; lose weight.
+E All patients; ENT for surgery.

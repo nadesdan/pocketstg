@@ -1,0 +1,95 @@
+= paed-rsi | Rapid sequence intubation | Emergency | 23.1 | em
+~ intubation drugs; suxamethonium; ketamine | needs airway; respiratory failure
+> Checklist, pre-oxygenate, sedate before paralysis.
+x paed-general-anaesthesia
+A! Most experienced clinician intubates; have a failure plan.
+M! Sedative: ketamine 1–2 mg/kg, propofol 1–3.5 mg/kg, or etomidate 0.3 mg/kg.
+M! Paralytic: suxamethonium 1–2 mg/kg or rocuronium 1 mg/kg.
+M Atropine 0.02 mg/kg only if bradycardia risk.
+A! No suxamethonium with high potassium, myopathy, recent burns or trauma.
+
+= paed-icu-sedation | ICU analgesia and sedation | Intensive care | 23.2
+~ COMFORT-B; midazolam infusion | agitated ventilated child
+> Analgesia first, scored sedation.
+M Morphine infusion 20–80 mcg/kg/hour.
+M Midazolam 50–200 mcg/kg/hour.
+M Propofol no longer than 48 hours.
+F Sedation score 4–8 hourly.
+
+= paed-icu-nutrition-fluids | Parenteral nutrition and ICU fluids | Intensive care | 23.3.1
+~ TPN; maintenance fluid | cannot feed
+> Enteral first; fluids are drugs.
+A TPN only when gut cannot be used, over 5–7 days.
+F Glucose 12 hourly, keep 4.0–10 mmol/L.
+M@23.5 Bolus 10–20 mL/kg isotonic crystalloid.
+M@23.5 Maintenance isotonic with dextrose; critically ill 80% of 4/2/1 rule.
+
+= paed-icu-sodium | Sodium disorders in ICU | Intensive care | 23.6.1
+~ hyponatraemia; hypernatraemia; SIADH | confusion; seizures
+> Correct slowly.
+x hyponatraemia
+M Rise no more than 10–12 mmol/L in 24 hours.
+M SIADH: restrict fluid.
+M Hypernatraemia: fall no more than 10–15 mmol/L in 24 hours.
+
+= paed-icu-potassium | Potassium disorders in ICU | Emergency | 23.6.2 | em
+~ hypokalaemia; hyperkalaemia | arrhythmia; weakness
+> ECG monitoring; protect the heart first when high.
+x hyperkalaemia hypokalaemia
+M K 2.5–3.4: oral 1 mmol/kg.
+M IV potassium only with ECG monitoring; max 0.5 mmol/kg/hour; discuss first.
+M! High: calcium gluconate 0.6 mL/kg diluted 1:4, slowly.
+M! Salbutamol nebulised or 4 mcg/kg IV.
+M! Dextrose with insulin 0.1 units/kg.
+M! Sodium bicarbonate 8.5% 1 mL/kg if acidotic.
+
+= paed-icu-mg-ca-phos | Magnesium, calcium and phosphate in ICU | Intensive care | 23.6.3
+~ torsades; hypocalcaemia; hypophosphataemia | tetany; arrhythmia
+> Replace and monitor.
+M Magnesium sulfate 25–50 mg/kg IV.
+M! Torsades: 50 mg/kg over 2–5 minutes.
+M@23.6.4 Low calcium: check magnesium; calcium gluconate 10% 0.5 mL/kg.
+M@23.6.5 Severe low phosphate: potassium phosphate 0.15–0.6 mmol/kg over 6 hours.
+
+= paed-icu-glucose | Glucose control in ICU | Intensive care | 23.6.6
+~ hyperglycaemia; hypoglycaemia | abnormal glucose
+> Target 4–10 mmol/L.
+x paed-hypoglycaemia
+M! Under 3.5: peripheral 10% dextrose 5 mL/kg.
+M Over 10 twice: insulin 0.05 units/kg once.
+A No tight control or routine insulin infusion.
+
+= paed-tbi | Traumatic brain injury: neuroprotection | Emergency | 23.7 | em
+~ raised ICP; head injury | low GCS; head trauma
+> Avoid hypoxia, hypotension, fever, low glucose, high CO2.
+A! Saturation over 94%; PaCO2 35–40 mmHg; head up 30 degrees.
+M! Raised pressure: sodium chloride 5% 3 mL/kg over 20 minutes, or mannitol 0.5–1 g/kg.
+M Phenytoin 20 mg/kg for early seizure prevention.
+A No corticosteroids.
+E! Specialist centre; neurosurgery.
+
+= paed-inotropes | Inotropes and vasopressors | Emergency | 23.8 | em
+~ adrenaline infusion; dobutamine | shock not responding to fluid
+> Fill first, then choose by physiology.
+M! Adrenaline 0.01–1 mcg/kg/minute.
+M! Dobutamine or dopamine 2–20 mcg/kg/minute.
+A Peripheral line to start; move to central line.
+A Hydrocortisone benefit in septic shock is unclear.
+
+= paed-icu-vte | Thromboprophylaxis in ICU | Intensive care | 23.9.1
+~ enoxaparin; heparin; warfarin | swollen limb; central line clot
+> Prophylaxis in organ failure with central line.
+x vte-treatment paed-vte
+M Prophylaxis enoxaparin 0.5 mg/kg 12 hourly (over 2 months).
+M@23.9.2 Treatment 1 mg/kg 12 hourly (over 2 months); 1.5 mg/kg younger.
+M@23.9.2 Provoked 3 months; unprovoked or recurrent 6 months.
+A Avoid enoxaparin in kidney failure.
+
+= paed-icu-drugs | ICU infusion doses | Intensive care | 23.10
+~ amiodarone; labetalol; salbutamol infusion | dosing lookup
+> Check dilution and compatibility.
+M Amiodarone 5 mg/kg (max 300 mg).
+M Furosemide infusion 0.05–0.2 mg/kg/hour.
+M Salbutamol infusion 1–2 mcg/kg/minute.
+M Labetalol infusion 0.25–3 mg/kg/hour.
+M Lidocaine 1 mg/kg bolus.

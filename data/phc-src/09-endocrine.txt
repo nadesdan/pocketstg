@@ -1,0 +1,119 @@
+= phc-diabetes-type1-child | Type 1 diabetes, child and adolescent | Endocrine | 9.1.1
+~ paediatric diabetes | thirst; weight loss; polyuria
+> Refer immediately; no oral glucose-lowering medicines.
+M No oral anti-diabetic medicines.
+E All confirmed or suspected cases: refer to hospital immediately.
+
+= phc-diabetes-type1 | Type 1 diabetes, adult | Endocrine | 9.1.2
+~ insulin; T1DM | thirst; weight loss
+> Started and monitored at hospital; insulin only.
+x diabetes-type1
+A Every visit: glucose, weight, BP. Yearly HbA1c before the hospital appointment.
+A HbA1c target below 7.0% for most; below 6.5% if young and low risk; below 7.5% if elderly or high risk.
+M Basal-bolus preferred: 0.6 units/kg a day, 40–50% as basal, rest split before meals.
+M Intermediate insulin at bedtime, not later than 22h00; short-acting 30 minutes before meals.
+M No oral anti-diabetic medicines. Rotate injection sites.
+F Basal-bolus: check glucose 3-4 times daily.
+E All patients.
+
+= phc-diabetes-type2 | Type 2 diabetes, adult | Endocrine | 9.2.2
+~ diabetes mellitus; T2DM; metformin | thirst; polyuria; tiredness
+> Lifestyle and metformin, add sulphonylurea, then insulin; yearly complication checks.
+x diabetes-type2
+A Diagnose: symptoms with random glucose 11.1 mmol/L or more, or fasting 7.0 or more. Without symptoms, 2 tests on separate days.
+A Every visit: glucose, weight, BP. Yearly: creatinine and eGFR, urine protein, HbA1c, eyes, feet.
+A HbA1c target below 7.0% for most; below 6.5% young low risk; below 7.5% elderly or high risk. BP 140/90 or lower.
+M Metformin 500 mg daily with meals, titrate to a maximum of 850 mg 8 hourly.
+M Metformin: eGFR 30–45 maximum 1 g a day; below 30 stop. Not with severe liver disease or uncontrolled heart failure.
+M Step 2: glimepiride daily with breakfast, up by 1 mg weekly (usual 4 mg, maximum 8 mg); preferred in the elderly.
+M Or glibenclamide 2.5 mg, maximum 15 mg; avoid in the elderly. No sulphonylurea if eGFR below 60.
+M Step 3 (doctor): bedtime insulin 10 units, up by 2–4 units weekly; or biphasic 0.3 units/kg a day, two thirds before breakfast. Stop sulphonylurea, keep metformin.
+E! Same day: acidotic breathing, dehydration, vomiting with abdominal pain, ketonuria over 1+, glucose over 25, gangrene, sudden visual loss, serious infection.
+E Non-urgent: pregnancy, failure on insulin, eGFR below 30, heart or cerebrovascular disease, refractory hypertension, worsening vision.
+
+= phc-diabetes-adolescent | Type 2 diabetes, adolescent | Endocrine | 9.2.1
+~ paediatric type 2 diabetes | obesity in a child
+> Screen the high-risk, refer all.
+A Screen if BMI above 85th centile with family history, lipids, hypertension or PMOS, and puberty or over 10 years.
+E All patients; diagnose with a specialist.
+
+= phc-diabetic-hypo | Hypoglycaemia in diabetes | Emergency | 9.3.1 | em
+~ low sugar in diabetic | sweating; confusion; tremor
+> Glucose below 4 mmol/L with symptoms: oral sugar if safe, otherwise dextrose.
+x hypoglycaemia
+A! Below 4 mmol/L with symptoms. No glucometer and altered consciousness: treat as hypoglycaemia.
+M! Awake adult: sweets or glucose, or 3 teaspoons (15 g) sugar in 200 mL water, 5 mL/kg.
+M! Unsafe to swallow: by nasogastric tube dextrose 10% 5mL/kg, milk or sugar solution.
+M! Unconscious: dextrose 10% 2–5 mL/kg IV; recheck at 10–15 minutes, 2 mL/kg again if low, then 5 or 10% infusion 3–5 mL/kg/hour.
+M Alcohol use possible: thiamine 100 mg IV or IM without delaying dextrose. (Section 21.2.6 of the same guideline gives 200 mg.)
+E! Urgent: all on oral agents, incomplete recovery, and children unless the cause is clear and managed.
+
+= phc-dka | Severe hyperglycaemia (DKA, HHS) | Emergency | 9.3.2 | em
+~ diabetic ketoacidosis; hyperosmolar | vomiting; deep breathing; drowsiness; fruity breath
+> Fluids, refer urgently; insulin only if transfer is delayed.
+x diabetic-ketoacidosis
+A! Dehydration, drowsiness or coma, abdominal pain, vomiting, deep sighing breathing, high glucose.
+M! Adult without renal or cardiac disease: sodium chloride 0.9% 15–20 mL/kg in the first hour.
+M! Then 10 mL/kg/hour, 20 mL/kg boluses if shocked; no more than 50 mL/kg in the first 4 hours.
+E! Refer urgently with the drip running.
+
+= phc-diabetic-neuropathy | Diabetic neuropathy | Endocrine | 9.4.1
+~ peripheral neuropathy | burning feet; numb feet; gastroparesis
+> Glucose control, other causes, amitriptyline for pain, foot care.
+x diabetic-foot-neuropathy
+A Examine feet at every visit. Consider alcohol, uraemia, B12 deficiency and HIV.
+M Pain: amitriptyline 10–25 mg at night, up to 100 mg; and/or paracetamol.
+M Gastroparesis: metoclopramide 10 mg 8 hourly before meals.
+E Refer if symptoms are not controlled.
+
+= phc-diabetic-foot | Diabetic foot ulcer | Endocrine | 9.4.2
+~ diabetic ulcer | foot ulcer
+> Offload, debride, dress, antibiotic; urgent referral if limb threatened.
+x diabetic-foot-neuropathy
+M No weight bearing, stop smoking, control glucose, regular removal of callus.
+M Clean with sodium chloride 0.9% daily, non-adherent dressing.
+M Amoxicillin/clavulanic acid 875/125 mg 12 hourly for 10 days; severe penicillin allergy: refer.
+E! Urgent: cellulitis, abscess, severe hyperglycaemia, skin discolouration or crepitus.
+E Non-urgent: claudication or ulcer not responding.
+
+= phc-diabetic-nephropathy | Diabetic kidney disease | Renal | 9.4.3
+~ proteinuria; albuminuria | protein in urine
+> Screen yearly; ACE inhibitor, BP and glucose control.
+x ckd
+A Yearly dipstix; if negative, albumin to creatinine ratio. Above 3 mg/mmol is nephropathy.
+M Enalapril 5 mg 12 hourly, up to 20 mg a day; potassium at baseline, within 1 month and yearly.
+M BP below 140/90, HbA1c below 7.5%, protein below 0.8 g/kg a day, stop smoking.
+E Specialist when eGFR below 30 or symptomatic.
+
+= phc-diabetes-lipids | Lipids and blood pressure in diabetes | Endocrine | 9.5.2
+~ statin in diabetes | high triglycerides
+> Statin by age, duration and complications.
+x dyslipidaemia
+M Statin (e.g. simvastatin 10 mg at night) if over 40, diabetes over 10 years, cardiovascular disease, eGFR below 60, or type 1 with microalbuminuria.
+E Refer random cholesterol above 7.5 or fasting triglycerides above 10 mmol/L.
+
+= phc-hypothyroidism | Hypothyroidism, adult | Endocrine | 9.6.3
+~ underactive thyroid | tiredness; weight gain; cold intolerance
+> TSH then T4; replace levothyroxine, start low in heart disease and the elderly.
+x hypothyroidism
+A High TSH with low T4.
+M Levothyroxine 100 mcg daily on an empty stomach.
+M Risk of ischaemic heart disease: start 25 mcg, up by 25 mcg every 4 weeks. Elderly: start 50 mcg.
+F TSH and T4 after 2–3 months, then yearly.
+E Suspected hypopituitarism or pregnancy.
+
+= phc-hypothyroidism-child | Hypothyroidism, baby and child | Endocrine | 9.6.2
+~ congenital hypothyroidism | poor growth; prolonged jaundice
+> Treat early; refer all.
+A Poor growth, lethargy, cold intolerance. High TSH, low T4.
+M Levothyroxine 100 mcg/m2 once daily (doctor initiated).
+A@9.6.1 Newborn: prolonged jaundice, poor feeding, constipation, low tone, large tongue.
+E Refer all cases.
+
+= phc-hyperthyroidism | Hyperthyroidism | Endocrine | 9.7.2
+~ thyrotoxicosis; Graves | weight loss; palpitations; tremor
+> Low TSH with high T4; refer urgently.
+x hyperthyroidism thyroid-crisis
+A Suppressed TSH and raised T4; T4 may be normal.
+E! Urgent: all adults.
+E!@9.7.1 Urgent: all children and adolescents.

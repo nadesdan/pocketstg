@@ -1,0 +1,130 @@
+= phc-cv-prevention | Cardiovascular prevention and statins | Cardiovascular | 4.1
+~ dyslipidaemia; cholesterol; statin | high cholesterol
+> Lifestyle for all; statin for established disease, qualifying diabetes or 10-year risk of 20% or more.
+x cardiovascular-risk dyslipidaemia
+A Statin regardless of cholesterol: atherosclerotic disease, type 2 diabetes over 40, diabetes over 10 years, or diabetes with eGFR below 60.
+A Others: 10-year risk. Below 10%: reassess in 5 years. 10–20%: reassess yearly. 20% or more: statin.
+M Lifestyle: weight, alcohol no more than 2 drinks a day for men and 1 for women, healthy diet, 150 minutes exercise a week, stop smoking.
+M Primary prevention: simvastatin 10 mg at night.
+M Secondary prevention: rosuvastatin 10 mg daily; muscle pain: 5 mg or simvastatin 10 mg.
+M On a protease inhibitor: atorvastatin 10 mg (primary) or rosuvastatin 10 mg (secondary). Simvastatin is contraindicated. Consider a switch to dolutegravir.
+M No statins in pregnancy or breastfeeding without specialist advice.
+E Refer random cholesterol above 7.5 mmol/L, tendon or skin xanthomata, or statin intolerance.
+
+= phc-angina | Stable angina | Cardiovascular | 4.2
+~ ischaemic heart disease | chest pain on exertion
+> Aspirin, short-acting nitrate, beta-blocker, then add amlodipine, then long-acting nitrate; statin.
+x stable-angina
+A Retrosternal pain under 15 minutes on exertion, relieved by rest.
+M Aspirin 150 mg daily (treatment is doctor initiated).
+M Isosorbide dinitrate 5 mg under the tongue, repeat at 5-minute intervals for 3 or 4 doses.
+M Step 1: atenolol 50 to 100 mg daily, to a resting heart rate about 60.
+M Step 2: add amlodipine 5 mg daily.
+M Step 3: add isosorbide mononitrate 10–20 mg or dinitrate 20–30 mg twice daily, at 8:00 and 14:00.
+M Statin: rosuvastatin 10 mg daily.
+E Refer if diagnosis in doubt or medical treatment fails.
+
+= phc-acs-nstemi | Unstable angina and NSTEMI | Emergency | 4.3 | em
+~ acute coronary syndrome; ACS; NSTEMI | chest pain at rest
+> Aspirin and nitrate at once, oxygen only if hypoxic, refer urgently.
+x chest-pain-acs
+A! Angina at rest, new, longer than 10 minutes or accelerating. A normal ECG does not exclude it.
+M! Aspirin 150 mg chewed, as soon as possible.
+M! Isosorbide dinitrate 5 mg under the tongue, repeat every 5 minutes for 3 or 4 doses.
+M! Oxygen 40% only if saturation below 94% or distressed; not if 96% or higher.
+M Morphine slow IV (doctor prescribed): 10 mg diluted to 10 mL, start 5 mg, then 1 mg a minute up to 10 mg. Watch for hypotension.
+E! Urgent: all suspected or diagnosed cases.
+F After hospital: aspirin 150 mg daily; atenolol 50 mg daily if stable (no heart failure, hypotension, bradycardia or asthma).
+F Rosuvastatin 10 mg daily. Heart failure or poor LV: enalapril from 2.5 mg to 10 mg 12 hourly.
+
+= phc-stemi | Acute myocardial infarction (STEMI) | Emergency | 4.4 | em
+~ AMI; heart attack | crushing chest pain
+> Aspirin, nitrate, analgesia, thrombolysis within 6 hours (doctor), refer urgently.
+x chest-pain-acs
+A! Crushing retrosternal or epigastric pain for at least 20 minutes, at rest; may radiate to neck or left arm.
+M! Aspirin 150 mg chewed, as soon as possible.
+M! Isosorbide dinitrate 5 mg under the tongue, repeat every 5 minutes for 3 or 4 doses.
+M! Oxygen 40% if saturation below 90% or distressed; not if 96% or higher.
+M! Morphine 10 mg diluted to 10 mL slow IV (doctor prescribed): 5 mg, then 1 mg a minute up to 10 mg.
+M! ST elevation or left bundle branch block with pain 6 hours or less: streptokinase 1.5 million units in 100 mL sodium chloride 0.9% over 30 to 60 minutes (doctor initiated). No heparin with it.
+M! Beyond 6 hours with pain: consult a specialist. No pain after 6 hours: no thrombolytic.
+M! No streptokinase if: previous allergy or recent use, stroke within 3 months, recent major trauma, surgery or bleeding, aneurysm, aortic dissection.
+E! Urgent: all suspected or diagnosed cases.
+F After hospital: aspirin 150 mg daily, atenolol 50 mg if stable, rosuvastatin; enalapril if heart failure.
+
+= phc-heart-failure | Heart failure, adult | Cardiovascular | 4.6.1
+~ CCF; cardiac failure | breathlessness; ankle swelling; orthopnoea
+> Diuretic and ACE inhibitor, then carvedilol or spironolactone; monitor potassium and creatinine.
+x chronic-heart-failure
+A Effort breathlessness, orthopnoea, night breathlessness, oedema, raised JVP, basal crackles. Look for the cause.
+M Salt below 2 to 3 g a day, weigh regularly, exercise within symptoms.
+M Mild overload, normal kidneys: hydrochlorothiazide 25 to 50 mg daily.
+M More overload or abnormal kidneys: furosemide 40 mg daily (doctor initiated); above 80 mg a day give 12 hourly.
+M Step 1: enalapril 2.5 mg 12 hourly, up to 10 mg twice daily. Not in pregnancy, bilateral renal artery stenosis, aortic stenosis or past angioedema.
+M Step 2: carvedilol 3.125 mg twice daily, doubling two-weekly to 25 mg (50 mg if over 85 kg). Not atenolol. Not with asthma, heart block or severe overload.
+M Step 3: spironolactone 25 mg daily. Not if eGFR below 30; check potassium within one month.
+E Urgent: prosthetic valve, suspected endocarditis, fainting. Refer symptoms despite these steps for digoxin.
+
+= phc-heart-failure-child | Heart failure, child | Emergency | 4.6.2 | em
+~ paediatric cardiac failure | fast breathing; sweating with feeds
+> Oxygen, furosemide if strongly suspected, no IV fluids, refer all.
+A! Fast breathing, indrawing, fast heart rate, enlarged tender liver; infants sweat and struggle to feed.
+M! Oxygen 2 to 3 L a minute by nasal cannula; semi-upright.
+M! Strongly suspected: furosemide 1 mg/kg IV over 5 minutes. No drip or IV fluids.
+E! Refer all.
+
+= phc-hypertension | Hypertension, adult | Cardiovascular | 4.7.1
+~ high blood pressure; BP | raised blood pressure
+> Confirm on 3 occasions; target below 140/90; stepwise treatment unless a compelling indication.
+x hypertension
+A 140/90 or more on 3 occasions at least 2 days apart. Mild 140–159/90–99, moderate 160–179/100–109, severe 180/110 or more.
+A Baseline: creatinine and eGFR, urine protein, BMI, waist; potassium if on ACE inhibitor.
+M Mild without risk factors: lifestyle for 3 months first. Moderate: confirm within 2 weeks and treat. Severe: confirm within 1 hour.
+M Step 2: hydrochlorothiazide 12.5 mg daily.
+M Step 3: add amlodipine 5 mg or enalapril 10 mg daily.
+M Step 4: raise that to amlodipine 10 mg or enalapril 20 mg.
+M Steps 5 and 6: three drugs (hydrochlorothiazide, enalapril, amlodipine) up to enalapril 20 mg and amlodipine 10 mg.
+M Step 7: hydrochlorothiazide 25 mg and add spironolactone 25 mg (not if eGFR below 30).
+M Over 80 or frail: consider one drug. Elderly without other disease: treat above 160/90, lower slowly.
+M Pregnancy: methyldopa; no ACE inhibitor, thiazide or spironolactone.
+E Refer: under 30 years, pregnancy, organ damage, uncontrolled on 4 medicines, eGFR below 30, serious side effects.
+F Monthly until controlled, then every 3 to 6 months. Check adherence before escalating.
+
+= phc-severe-hypertension | Severe, urgent and emergency hypertension | Emergency | 4.7.2 | em
+~ hypertensive emergency; hypertensive urgency | very high blood pressure; severe headache
+> No symptoms: rest and recheck. Symptoms: refer. Organ threat: amlodipine and refer at once.
+x hypertensive-emergency
+A! Emergency: over 180 systolic or 130 diastolic with chest pain, neurological signs, pulmonary oedema or renal failure.
+M! Emergency: amlodipine 10 mg oral at once; with pulmonary oedema furosemide 40 mg IV.
+E! Urgent: all hypertensive emergencies.
+M@4.7.1 Severe without symptoms: rest 1 hour and repeat; if unchanged start 2 drugs (usually hydrochlorothiazide and amlodipine), review within a week.
+M@4.7.1 Urgency (symptoms, no immediate threat): start 2 oral drugs, lower diastolic to 100 over 48–72 hours, refer to hospital.
+M@4.7.1 Acute stroke: do not treat the BP at primary care; refer urgently.
+
+= phc-hypertension-child | Hypertension, child | Cardiovascular | 4.7.3
+~ paediatric blood pressure | raised blood pressure in a child
+> At or above the 95th centile on 3 occasions; refer.
+A Use a cuff bladder encircling at least 80% of the upper arm.
+A 95th centile (boys): age 1 103/56, age 5 112/72, age 10 119/80, age 12 123/81.
+E Refer all above the 95th centile.
+
+= phc-rheumatic-fever | Acute rheumatic fever | Cardiovascular | 4.9
+~ rheumatic carditis | migrating joint pain; chorea; murmur
+> Eradicate streptococci, give long-term prophylaxis, refer all.
+x rheumatic-heart-disease
+A Shifting arthritis, carditis, nodules, erythema marginatum or chorea. Notifiable.
+M Eradication: phenoxymethylpenicillin 12 hourly for 10 days, 250 mg (18 months–11 years) or 500 mg (older).
+M Or benzathine benzylpenicillin IM once: 600 000 IU below 30 kg, 1.2 MU from 30 kg.
+M Severe penicillin allergy: azithromycin 10 mg/kg (over 35 kg 500 mg) daily for 3 days.
+F Prophylaxis: benzathine benzylpenicillin every 21 to 28 days, or phenoxymethylpenicillin 12 hourly (child 125 mg, adult 250 mg).
+F No lasting valve disease: 10 years or to age 21, whichever is longer. Valve disease: lifelong.
+M No IM injections if on warfarin.
+E Refer all for diagnosis and management.
+
+= phc-valve-disease | Valve and congenital heart disease | Cardiovascular | 4.10
+~ endocarditis prophylaxis; heart murmur | murmur
+> Antibiotic cover for dental extraction; refer murmurs.
+x infective-endocarditis rheumatic-heart-disease
+M Dental extraction without anaesthetic: amoxicillin 50 mg/kg (maximum 2 g) 1 hour before, repeated 6 hours later.
+M Severe penicillin allergy, or anaesthetic needed: refer.
+E Refer pathological murmurs, new or worsening cardiac symptoms, or persistent fever.

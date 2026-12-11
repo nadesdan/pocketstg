@@ -1,0 +1,189 @@
+// DRAFT Respiratory chapter (STG chapter 16, updated 16 September 2024). Paraphrased with AI assistance, NOT clinically reviewed.
+const u = (t, src) => ({ t, urgent: true, ...(src && { src }) });
+const s = (t, src) => ({ t, ...(src && { src }) });
+const topic = (id, title, rest) => ({ id, title, specialty: 'Respiratory', chapter: 'Respiratory disorders', sources: Object.fromEntries(['main', ...(rest.extra || [])].map((k) => [k, { section: title }])), ...rest });
+
+export const RESP_TOPICS = [
+  topic('asthma-chronic', 'Chronic asthma', {
+    routine: true,
+    abbreviations: ['ICS', 'LABA', 'PEF'], aliases: ['persistent asthma', 'asthma control', 'inhaler step-up'],
+    symptoms: ['night cough', 'wheeze', 'breathlessness'],
+    keywords: ['budesonide', 'salbutamol', 'salmeterol', 'fluticasone', 'formoterol', 'beclomethasone'],
+    summary: 'Inhaled corticosteroid with formoterol as reliever, stepped up as needed. Check technique, adherence and triggers first.',
+    sections: {
+      assessment: [
+        s('Asthma: onset usually under 20, allergy or family history, intermittent, worse at night, PEF rises 20% after a β2-agonist. COPD: usually over 40, slowly progressive, heavy smoking or past TB.'),
+        s('Control over 4 weeks, one point each: day symptoms more than twice a week, any night waking, any activity limit, salbutamol-only reliever more than twice a week. 0 well, 1–2 partly, 3–4 uncontrolled.'),
+        s('Before stepping up: inhaler technique, adherence (especially the steroid), spacer, triggers, medicines such as NSAIDs, heart disease, allergic rhinitis and reflux.'),
+      ],
+      management: [
+        s('Symptoms under 5 days a week, no night waking (steps 1–2): budesonide/formoterol 160/4.5 mcg, one inhalation as needed (maximum 12 a day). No maintenance inhaler.'),
+        s('Symptoms most days or weekly night waking (step 3): budesonide/formoterol 160/4.5 mcg one inhalation 12-hourly, plus one as needed (maximum 12 a day in total).'),
+        s('Daily symptoms with reduced lung function, or recent exacerbation (step 4): budesonide/formoterol 160/4.5 mcg two inhalations 12-hourly, plus one as needed (maximum 12 a day in total).'),
+        s('On protease inhibitors use beclometasone, not budesonide, with salbutamol 200 mcg as needed. Step 1: beclometasone 200 mcg with each reliever. Step 2: 200 mcg 12-hourly. Step 3: 200 mcg 12-hourly plus formoterol 12 mcg 12-hourly. Step 4: 400 mcg 12-hourly plus formoterol 12 mcg 12-hourly.'),
+        s('Salmeterol is not rapid acting and must not be used as a reliever. Formoterol as reliever only with an inhaled steroid.'),
+        s('Stop smoking and reduce exposure to triggers.'),
+      ],
+      escalation: [
+        s('Poorly controlled on step 4: refer, ideally within 4 weeks. Only as a bridge while waiting: prednisone 10 mg daily.'),
+        s('Acute attack: follow the acute asthma topic.'),
+      ],
+      followup: [s('Check inhaler and spacer technique regularly. Dose may need adjusting with the seasons.')],
+    },
+  }),
+  topic('copd-chronic', 'Chronic COPD', {
+    routine: true,
+    abbreviations: ['COPD', 'mMRC', 'GOLD', 'LAMA'], aliases: ['emphysema', 'chronic bronchitis', 'home oxygen', 'GOLD group'],
+    symptoms: ['chronic cough', 'breathlessness', 'sputum'],
+    keywords: ['spirometry', 'formoterol', 'salmeterol', 'theophylline', 'smoking'],
+    summary: 'Confirm with spirometry (FEV1/FVC below 0.7). Stop smoking. Treat by GOLD group A, B or E.',
+    sections: {
+      assessment: [
+        s('Diagnosis needs spirometry: post-bronchodilator FEV1/FVC below 0.7.'),
+        s('mMRC: 0 breathless only with strenuous exercise; 1 hurrying or slight hill; 2 walks slower than peers; 3 stops after about 91 m or a few minutes; 4 too breathless to leave home or when dressing.'),
+        s('Group A: mMRC 0–1 and fewer than 2 exacerbations, none admitted. Group B: mMRC 2 or more, same exacerbations. Group E: 2 or more exacerbations, or 1 admission, in the past year.'),
+      ],
+      management: [
+        s('Stopping smoking and avoiding noxious particles is the mainstay: ask and advise at every visit.'),
+        s('All groups: salbutamol 200 mcg 6-hourly as needed, with a large-volume spacer if technique is poor.'),
+        s('Group B: add formoterol 12 mcg 12-hourly.'),
+        s('Group E with eosinophils below 0.1 × 10⁹/L: add formoterol. With 0.1 or more: add salmeterol/fluticasone 50/250 mcg 12-hourly. Do not measure eosinophils while on oral steroids.'),
+        s('On protease inhibitors: replace the combination with beclomethasone 400 mcg plus formoterol 12 mcg 12-hourly.'),
+        s('Still poorly controlled: theophylline slow release 200 mg at night with specialist advice, stopped if no benefit after 12 months. Oral steroids are not recommended for stable disease.'),
+      ],
+      escalation: [
+        s('Refer for home oxygen: PaO2 below 7.3 kPa (55 mmHg) and not smoking for at least 3 months.'),
+        s('Also refer: recent respiratory failure or cor pulmonale, symptoms out of proportion, onset under 40, little or no smoking, 2 or more exacerbations a year, or treatment failure.'),
+      ],
+      followup: [
+        s('Annual influenza vaccine. Check inhaler technique and review lung function, symptoms, exacerbations and comorbidities.'),
+        s('Before elective surgery optimise treatment; if needed prednisone 30 mg daily for no longer than 5 days, keep inhaled therapy, salbutamol 200 mcg 30 minutes before intubation.'),
+      ],
+    },
+  }),
+  topic('bronchiectasis', 'Bronchiectasis', {
+    abbreviations: ['AFB', 'MCS'], aliases: ['infective exacerbation', 'chest physiotherapy'],
+    symptoms: ['chronic purulent sputum', 'haemoptysis', 'cough'],
+    keywords: ['amoxicillin/clavulanic acid', 'ceftriaxone', 'ciprofloxacin', 'Pseudomonas'],
+    summary: 'Daily chest clearance. Antibiotics only for sepsis or more purulent or more plentiful sputum, guided by culture.',
+    sections: {
+      assessment: [
+        u('Antibiotics only with signs of sepsis such as fever, or increasing sputum purulence or volume. Send sputum for microscopy and culture.'),
+        s('Poor response: sputum AFB smear and culture (non-tuberculous mycobacteria are missed by Xpert); TB-NAAT if TB is possible.'),
+      ],
+      management: [
+        u('More severely ill: admit; ceftriaxone 2 g IV daily until afebrile for 24 hours, then amoxicillin/clavulanic acid 875/125 mg 12-hourly.'),
+        s('Stable, before culture: amoxicillin/clavulanic acid 875/125 mg 12-hourly for 10 days or longer. Severe penicillin allergy: azithromycin 500 mg daily for 10 days. Up to two weeks may be needed.'),
+        s('Pseudomonas on culture: ciprofloxacin 750 mg 12-hourly for 7 days.'),
+        s('Penicillin allergy and unable to take oral: discuss with a specialist; moxifloxacin 400 mg IV then oral, 7 days in total.'),
+        s('Chest clearance 20 minutes morning and night, more during infection. Bronchodilators if obstructed. Inhaled steroids are not indicated unless there is asthma.'),
+      ],
+      escalation: [u('Refer for major haemoptysis, possible foreign body, or assessment for surgery. Consult for frequent severe exacerbations.')],
+      followup: [s('Annual influenza vaccine. Seek care early for new infection.')],
+    },
+  }),
+  topic('lung-abscess-empyema', 'Lung abscess and empyema', {
+    extra: ['empyema'],
+    abbreviations: ['ICD', 'MCS'], aliases: ['pus in pleura', 'intercostal drain', 'parapneumonic effusion', 'cavity'],
+    symptoms: ['fever', 'foul sputum', 'pleuritic pain'],
+    keywords: ['amoxicillin/clavulanic acid', 'moxifloxacin', 'drainage'],
+    summary: 'Empyema needs early complete drainage. Abscess needs postural drainage and 4–6 weeks of antibiotics.',
+    sections: {
+      assessment: [
+        u('Aspirate and analyse all pleural effusions. Tube drainage if pH below 7.2, bacteria seen, or pus.', 'empyema'),
+        s('Empyema is secondary: pneumonia (especially aspiration), lung abscess, TB, bacteraemia, chest or oesophageal injury.', 'empyema'),
+      ],
+      management: [
+        u('Empyema: early and complete drainage with an intercostal drain.', 'empyema'),
+        u('Empyema from pneumonia: antibiotics as for community-acquired pneumonia, continued until drainage is complete.', 'empyema'),
+        s('Empyema not from pneumonia: amoxicillin/clavulanic acid 1.2 g IV 8-hourly until afebrile 24 hours, then 875/125 mg 12-hourly until drainage complete. Severe penicillin allergy: moxifloxacin 400 mg daily.', 'empyema'),
+        u('Lung abscess: amoxicillin/clavulanic acid 1.2 g IV 8-hourly until afebrile 24 hours, then 875/125 mg 12-hourly. Severe penicillin allergy: moxifloxacin 400 mg IV then oral.'),
+        s('Abscess: usually 4–6 weeks of therapy. Postural drainage and chest clearance 20 minutes 6-hourly, and nutrition.'),
+      ],
+      escalation: [
+        s('Abscess: refer if no response, X-ray not improving, empyema or severe haemoptysis.'),
+        s('Empyema: refer if loculated or poorly drained, or chronic with pleural thickening (decortication).', 'empyema'),
+      ],
+      followup: [s('Abscess: repeat chest X-ray every 1–2 weeks until the fluid level goes and the cavity shrinks.')],
+    },
+  }),
+  topic('aspiration-pneumonia', 'Aspiration pneumonia', {
+    abbreviations: ['HAP'], aliases: ['aspiration pneumonitis', 'inhaled vomit'],
+    symptoms: ['cough after choking', 'fever', 'reduced consciousness'],
+    keywords: ['amoxicillin/clavulanic acid', 'moxifloxacin', 'swallow'],
+    summary: 'Pneumonitis alone does not need antibiotics. Pneumonia: amoxicillin/clavulanic acid until sepsis settles.',
+    sections: {
+      assessment: [
+        s('Suspect with reduced consciousness (alcohol, overdose, epilepsy, stroke) or swallowing problems.'),
+        s('Pneumonitis within hours of aspirating gastric acid: antibiotics do not help unless there is infection.'),
+      ],
+      management: [
+        u('Pneumonia: amoxicillin/clavulanic acid 1.2 g IV 8-hourly until afebrile and stable for 24 hours, then 875/125 mg oral 12-hourly. Continue until no features of sepsis.'),
+        u('Severe penicillin allergy: moxifloxacin 400 mg IV daily until afebrile 24 hours, then oral.'),
+        s('Developing more than 48 hours after admission: treat as hospital-acquired pneumonia.'),
+      ],
+      escalation: [u('Refer: low oxygen not corrected by face mask, suspected foreign body or chemical pneumonia, or not resolving.')],
+      followup: [s('Watch for lung abscess and empyema, which are more frequent after aspiration.')],
+    },
+  }),
+  topic('tuberculosis', 'Tuberculosis, drug-sensitive (lung and pleura)', {
+    routine: true,
+    extra: ['pleural'],
+    abbreviations: ['TB', 'RHZE', 'RH', 'INH', 'LAM', 'PLHIV'], aliases: ['pulmonary TB', 'TB pleurisy', 'pleural effusion', 'TB treatment doses'],
+    symptoms: ['cough', 'night sweats', 'weight loss', 'fever', 'haemoptysis'],
+    keywords: ['rifampicin', 'isoniazid', 'pyrazinamide', 'ethambutol', 'pyridoxine', 'Xpert'],
+    summary: '2 months RHZE then 4 months RH, by weight. Test for HIV, notify, check the latest national TB guideline.',
+    sections: {
+      assessment: [
+        s('Diagnose by TB-NAAT on sputum. Xpert Ultra tests only rifampicin resistance. A negative result does not rule out TB in people with HIV: investigate further and consider empiric treatment.'),
+        s('Treated for TB before (especially within 2 years): confirm a positive NAAT with culture.'),
+        s('Urine LAM: all admitted patients with HIV being investigated for TB; outpatients with HIV and symptoms if CD4 200 or less, advanced disease or serious illness. Sputum induction with sodium chloride 5% if unable to produce.'),
+        s('Pleural effusion: tap it. A lymphocytic exudate is enough to start treatment where TB is common, especially with HIV. Biopsy if over 50, possible malignancy or atypical.', 'pleural'),
+      ],
+      management: [
+        s('Rifampicin-sensitive: RHZE (150/75/400/275 mg) for 2 months, then RH for 4 months.'),
+        s('Daily tablets by current weight (reweigh and adjust), intensive phase: 30–37 kg 2; 38–54 kg 3; 55–70 kg 4; 71 kg and over 5.'),
+        s('Continuation phase: 30–37 kg 2 tablets of RH 150/75; 38–54 kg 3 of RH 150/75; 55 kg and over 2 of RH 300/150.'),
+        s('At high risk of neuropathy (HIV, diabetes, alcohol): pyridoxine 25 mg daily while on isoniazid.'),
+        s('Pleural TB is treated the same way. Large effusion with breathlessness: drain no more than 1 L at a time. TB empyema needs an intercostal drain.', 'pleural'),
+      ],
+      escalation: [
+        s('Possible resistance (previous treatment, prisoner, health worker): test for isoniazid resistance if the NAAT does not.'),
+        s('Pleural: refer if not improved on X-ray after 3 months or worse, loculated empyema, or bronchopleural fistula beyond 6 weeks.', 'pleural'),
+      ],
+      followup: [
+        s('Send sputum AFB at diagnosis to monitor treatment (not NAAT). Test everyone for HIV; with HIV give cotrimoxazole prophylaxis.'),
+        s('Sputum smear at 7 and 23 weeks to follow response. Positive at either: reassess adherence and repeat resistance testing.'),
+        s('Notify. Screen close contacts, especially children under 5.'),
+        s('Rifampicin weakens combined pills and implants: advise an intrauterine device or injectable contraception.'),
+        s('Pleural TB on empiric treatment: symptoms should settle within 2 weeks and X-ray improve by 6 weeks.', 'pleural'),
+      ],
+    },
+  }),
+  topic('tuberculosis-resistant', 'Drug-resistant tuberculosis', {
+    extra: ['rr'],
+    abbreviations: ['MDR', 'RR-TB', 'XDR', 'INH'], aliases: ['MDR TB', 'isoniazid monoresistance', 'rifampicin resistance'],
+    symptoms: ['persisting cough', 'failing TB treatment'],
+    keywords: ['levofloxacin', 'bedaquiline', 'linezolid'],
+    summary: 'Never treat without laboratory confirmation. Rifampicin-resistant TB follows the national drug-resistant TB guideline.',
+    sections: {
+      assessment: [
+        s('Never treat for drug-resistant TB without molecular or culture confirmation.', 'rr'),
+        s('Rifampicin resistance on Xpert Ultra is enough to start RR treatment while a line probe assay confirms.', 'rr'),
+        s('Pre-XDR: rifampicin plus a fluoroquinolone. XDR: those plus bedaquiline or linezolid.', 'rr'),
+      ],
+      management: [
+        s('Isoniazid monoresistance (fluoroquinolone sensitive): standard RHZE plus levofloxacin daily (30–45 kg 750 mg; 46 kg and over 1000 mg) for at least 6 months.'),
+        s('If isoniazid is contraindicated: rifampicin 10 mg/kg, ethambutol 15 mg/kg, pyrazinamide 25 mg/kg and levofloxacin by weight, daily.'),
+        s('RR and pre-XDR TB, not pregnant, 15 or older, lung or non-severe extrapulmonary: BPaL-L for 24 weeks. Bedaquiline 400 mg daily for 2 weeks then 100 mg daily; pretomanid 200 mg daily; linezolid 600 mg daily (30–35 kg 300 mg); levofloxacin 750 mg (30–45 kg) or 1000 mg (46 kg and over), stopped if fluoroquinolone resistant.', 'rr'),
+        s('Not eligible for BPaL-L: TB meningitis, bone or disseminated TB, resistance to these medicines, pregnancy, under 15. Follow the latest national drug-resistant TB guideline.', 'rr'),
+        s('Linezolid: check blood counts and nerves. Interrupt if Hb below 8 in the first 8 weeks; stop if platelets below 50 or neutrophils below 0.75.', 'rr'),
+      ],
+      escalation: [
+        u('XDR-TB: discuss with the National Clinical Advisory Committee (NCAC@witshealth.co.za) and refer to a TB hospital.', 'rr'),
+        s('Exposure to drug-resistant TB: consult a specialist about prevention.', 'rr'),
+      ],
+      followup: [s('Airborne infection control, and screen close contacts.', 'rr')],
+    },
+  }),
+];

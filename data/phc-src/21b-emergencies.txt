@@ -1,0 +1,90 @@
+= phc-delirium | Delirium | Emergency | 21.2.4 | em
+~ acute confusion | confusion; agitation; drowsiness; disorientation
+> A medical emergency: find and treat the cause, use as little sedation as possible, refer all.
+x delirium
+A! Look for the cause: drugs and withdrawal, infection, glucose and other metabolic upset, trauma, oxygen lack, pain.
+M Calm, safe environment; re-orientate; treat dehydration, constipation, hypoxia, infection and pain.
+M! Restraint is a last resort and short term; monitor vital signs and restraint sites every 15 minutes and document.
+M! Seizures, substance withdrawal or communication difficult: midazolam 7.5 to 15 mg IM, repeat after 30 to 60 minutes if needed; or diazepam 10 mg slow IV, no faster than 5 mg a minute.
+M! Medical cause with severe agitation: haloperidol 0.75 to 1.5 mg oral, repeat in 30 to 60 minutes; or 0.5 to 1 mg IM if unable to swallow.
+M Haloperidol IM not available: olanzapine 2.5 to 5 mg orodispersible or IM. Never IM olanzapine with IM or IV benzodiazepines.
+M! Frail, elderly or breathing concern: halve the benzodiazepine dose; watch for respiratory depression and exclude hypoglycaemia.
+M Alcohol withdrawal or Wernicke suspected: thiamine 200 mg IM at once, before glucose if possible, but never delay dextrose.
+E! Urgent: all cases.
+
+= phc-hypoglycaemia | Hypoglycaemia | Emergency | 21.2.6 | em
+~ low blood sugar | sweating; tremor; confusion; coma; convulsions
+> Glucose below 3 mmol/L (neonate below 2.6). Feed if safe, otherwise nasogastric or IV dextrose.
+x hypoglycaemia
+A! Check glucose at once. Below 3 mmol/L, or below 2.6 in a neonate. Symptoms may be absent in the elderly, very ill or on beta-blockers.
+M! Awake adult able to eat: sweets, sugar, glucose or milk; or 3 teaspoons (15 g) sugar in 200 mL water.
+M! Awake child able to feed: breast milk; or formula or sugar solution 5 mL/kg.
+M! Conscious but unsafe to swallow: by nasogastric tube, dextrose 10% 5 mL/kg, or milk, or sugar solution.
+M! Unconscious adult: dextrose 10% 5 mL/kg IV and reassess; then 5% dextrose infusion until stable.
+M! Unconscious child: dextrose 10% 2 to 5 mL/kg IV, then 5 to 10% infusion at 3 to 5 mL/kg/hour; recheck after 15 minutes, 2 mL/kg again if still low.
+M Alcohol use or malnourished adult: thiamine 200 mg IV or IM, before glucose if possible, without delaying dextrose.
+E! Urgent: all on oral glucose-lowering medicines, anyone not fully recovered, and children unless the cause is clear and managed.
+
+= phc-epistaxis | Nose bleed | Ear, nose and throat | 21.2.7
+~ epistaxis | bleeding nose
+> Pinch the nose; pack if that fails; refer if recurrent or not stopping.
+x rhinitis-vertigo
+M! Pinch the soft sides of the nose together for 5–10 minutes.
+M If that fails: nasal tampons or BIPP packing. Look for the cause (trauma, hypertension, bleeding tendency).
+E Refer if bleeding does not stop or keeps recurring.
+
+= phc-pulmonary-oedema | Acute pulmonary oedema | Emergency | 21.2.8 | em
+~ heart failure | breathlessness; frothy sputum; cannot lie flat
+> Sit up, oxygen, furosemide, nitrate if not hypotensive, refer all.
+x acute-heart-failure
+A! Sit the patient up. Distinguish from an asthma attack.
+M! Adult: oxygen 40% by face mask at 6 to 8 L/minute.
+M! Adult: furosemide 40 mg slow IV, then 40 mg in 2 to 4 hours if responding; 80 mg if no response within 20–30 minutes.
+M! Adult: isosorbide dinitrate 5 mg under the tongue, repeat every 5 to 10 minutes. Not if hypotensive; monitor BP.
+M! Child: oxygen by 40% mask or nasal cannula 2 to 3 L/minute; furosemide 1 mg/kg slow IV over 5 minutes; no IV fluids.
+M Hypertensive crisis: add enalapril 10 mg once and refer.
+M! Do not give morphine.
+E! Urgent: all cases, with oxygen during transfer.
+
+= phc-shock | Shock | Emergency | 21.2.9 | em
+~ circulatory failure; septic shock; hypovolaemic shock | collapse; low blood pressure; weak pulse; cold peripheries
+> Oxygen, glucose, fluids by type of shock, antibiotic for septic children, refer after resuscitation.
+x shock-hypovolaemic sepsis
+A! Adult: systolic BP below 80, weak rapid pulse, altered mental state, low urine output.
+A! Child: capillary refill over 3 seconds, weak pulse, fast heart rate, reduced consciousness. Low BP is a late sign.
+M! Open airway; oxygen if saturation below 94%; check glucose; consider anaphylaxis.
+M! Adult, not cardiogenic or septic: sodium chloride 0.9% 1 L rapid bolus, repeat until circulation improves.
+M! Child: sodium chloride 0.9% or Ringer's lactate 10 mL/kg over 20 minutes, repeat until improved. Stop if breathing worsens.
+M! Adult with suspected cardiogenic or septic shock: 500 mL over 30 minutes and assess; stop if breathless.
+M! Child with shock not clearly from trauma or watery diarrhoea: ceftriaxone 80 mg/kg IM once, no more than 1 g per site.
+M Neonates up to 28 days: no calcium-containing IV fluids for 48 hours after ceftriaxone. Write dose and route in the referral letter.
+E! Urgent: all patients, after resuscitation.
+
+= phc-anaphylaxis | Anaphylaxis | Emergency | 21.2.10 | em
+~ severe allergic reaction | swelling; wheeze; stridor; hives; collapse
+> Adrenaline IM at once, lie flat, then oxygen, fluids, nebulisers, hydrocortisone, promethazine. Refer all.
+x anaphylaxis
+A! Acute onset of urticaria or angioedema, wheeze, stridor, gut symptoms, hypotension.
+M! Adrenaline 1:1000 IM: adult 0.5 mL (0.5 mg) into the lateral thigh; child 0.01 mL/kg. Repeat in 5 minutes if no improvement.
+M! Lie a shocked patient flat, do not sit up. Remove the trigger. Oxygen 15 L/min if severe.
+M! Hypotension not responding: sodium chloride 0.9%, adult 1–2 L fast; child 20 mL/kg over 5 to 10 minutes.
+M Wheeze: nebulised salbutamol 5 mg (child 2.5 to 5 mg) with ipratropium 0.5 mg (child 0.25 mg), made up to 4 mL.
+M Hydrocortisone IM or slow IV: adult 200 mg; child 5 mg/kg.
+M Promethazine IM or slow IV: adult 25 to 50 mg; child over 2 years 0.25 mg/kg.
+E! Refer all; watch closely during transport, adrenaline may need repeating.
+F After vaccination observe 15 minutes, or 30 if known severe allergy.
+
+= phc-status-epilepticus | Seizures and status epilepticus | Emergency | 21.2.11 | em
+~ convulsion; fit | fitting; convulsions
+> Stop any seizure lasting over 5 minutes with a benzodiazepine; check glucose.
+x status-epilepticus
+M! Recovery position, nothing in the mouth, airway, high-flow oxygen, check glucose, IV line. Do not wait: stop seizures over 5 minutes.
+M! Adult: midazolam 10 mg IM or buccal; repeat once after 5 to 10 minutes.
+M! Adult alternative: diazepam 10 mg slow IV, not above 5mg/minute; maximum 20 mg in 1 hour. Never diazepam IM.
+M! Child under 12: midazolam 0.5 mg/kg buccal (not under 6 months); repeat if still fitting after 5 minutes and refer urgently.
+M! Child alternative: midazolam 5 mg IM if over 13 kg; or diazepam 0.5 mg/kg rectally, maximum 10 mg in 1 hour.
+M! Child still fitting after two doses and over 20 minutes: phenobarbital 20 mg/kg crushed by nasogastric tube.
+M! Respiratory depression: bag-valve-mask ventilation (1 breath every 3 to 5 seconds) and refer urgently.
+M!@15.5.2 13 and over, still fitting at 10–30 minutes: levetiracetam 60 mg/kg (max 4500 mg) crushed by nasogastric tube.
+M!@15.5.1 Under 13, section 15.5.1 differs: midazolam 0.2 mg/kg IM or IV; then phenobarbital 20 mg/kg IM, or levetiracetam 60 mg/kg by tube.
+E! Urgent if seizures cannot be controlled; otherwise refer all once stable, with doses and times written.

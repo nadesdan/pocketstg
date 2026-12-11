@@ -1,0 +1,72 @@
+= paed-hiv-testing | HIV testing in children | HIV | 9.1
+~ PCR; rapid test | exposed infant
+> PCR under 18 months; antibody test from 18 months.
+x phc-hiv-child phc-hiv-infant
+A Exposed infants: PCR at birth, 10 weeks and 6 months.
+A Test 6 weeks after breastfeeding stops; everyone at 18 months.
+A Positive PCR: repeat, and start ART without waiting.
+A! Symptoms: test even after a negative result.
+
+= paed-hiv-exposed | HIV-exposed infant: prophylaxis | HIV | 9.1.1
+~ PMTCT; nevirapine; zidovudine | newborn of mother with HIV
+> Dual drugs if maternal viral load is 50 or more, or unknown.
+x phc-hiv-infant phc-hiv-pregnancy
+M! High risk: zidovudine twice daily 6 weeks plus nevirapine daily 12 weeks (formula fed: 6 weeks).
+M Low risk (viral load under 50): nevirapine daily 6 weeks.
+M Birth, 2–2.49 kg: nevirapine 10 mg daily, zidovudine 10 mg twice daily; 2.5 kg and over: 15 mg each. Preterm: see tables.
+M No oral intake: IV zidovudine 3 mg/kg 12 hourly (1.5 under 35 weeks).
+M Support exclusive breastfeeding; re-suppress the mother.
+A Cotrimoxazole only if PCR positive.
+
+= paed-hiv-neonate | HIV-infected newborn | HIV | 9.1.2
+~ ART under 4 weeks | positive birth PCR
+> Start ART urgently with expert advice.
+x phc-hiv-infant
+M! Follow the neonatal ART charts by weight and gestation.
+M Give a separate marked syringe for each medicine.
+E Discuss with an expert.
+
+= paed-hiv-child | HIV in children: care and ART | HIV | 9.1.3
+~ antiretroviral therapy; cotrimoxazole | child with HIV
+> ART for all; follow weight bands and viral load.
+x phc-hiv-child
+M Start ART whatever the CD4 or stage.
+M Cotrimoxazole daily: 3–5.9 kg 2.5 mL, 6–13.9 kg 5 mL, 14–24.9 kg 10 mL.
+M@9.1.3.1 Abacavir 8 mg/kg and lamivudine 4 mg/kg twice daily; dolutegravir by weight band.
+A@9.1.3.1 Dispersible and film-coated dolutegravir are not interchangeable.
+F Viral load at 3 and 12 months, then yearly; adjust doses for weight.
+F@9.1.3.2 Failure: check adherence first; do not switch without expert advice.
+E@9.1.3.2 Very ill or complicated.
+
+= paed-arv-adverse | Antiretroviral side effects | HIV | 9.1.3.2
+~ toxicity | rash; anaemia; hepatitis
+> Do not stop ART without expert advice.
+x phc-hiv-infections
+A Zidovudine: anaemia. Nevirapine: rash, liver. Efavirenz: sleep and mood effects.
+A! Abacavir hypersensitivity: stop, never re-challenge.
+E! Hb under 7, enzymes 10 times normal, or blistering rash.
+
+= paed-hiv-tb | TB with HIV | HIV | 9.2
+~ co-infection | cough; HIV and TB drugs
+> Prevent after contact; adjust ART with rifampicin.
+x paed-tb-preventive
+M Contact without disease: isoniazid 10 mg/kg daily (max 300) 6 months.
+M With rifampicin: dolutegravir twice daily; boost lopinavir/ritonavir; no atazanavir.
+M TB meningitis: start ART at 4 weeks.
+M Add pyridoxine.
+E Drug-resistant contact.
+
+= paed-iris | Immune reconstitution syndrome | HIV | 9.3
+~ IRIS | worse after starting ART
+> Exclude other causes; usually continue ART.
+x tuberculosis
+A Usually in the first 6 weeks of ART.
+M Severe: prednisone 1.5 mg/kg daily 2 weeks, then 0.75 mg/kg 2 weeks.
+
+= paed-hiv-adolescent | HIV in adolescents | HIV | 9.5
+~ transition; contraception | teenager with HIV
+> Disclose, support adherence, add contraception.
+x phc-hiv-infections
+M From 10 years and 30 kg: adult regimens; TLD needs eGFR over 80 and no proteinuria.
+A No implant with efavirenz.
+M Condoms with any other method.

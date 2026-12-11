@@ -1,0 +1,47 @@
+// Splits a step sentence into dose rows without retyping it: every word shown comes from the sentence.
+// A row is only made where a medicine name is directly followed by its amount. Pure, no DOM.
+import { DRUGS, DOSE, RATIO } from './highlight.js';
+
+const QUALIFIER = String.raw`(?:(?:soluble|activated|short-acting)\s+)?`;
+const STRENGTH = `(?:\\s+(?:\\d+(?:\\.\\d+)?%|${RATIO}))?`;
+const ROUTE = String.raw`(?:,?\s+(?:IV|IM|SC|SL|oral|orally|slow|bolus|nebulised|rectal|buccal|MDI|solution|infusion|inhalation|target))*[,:]?`;
+const PAIR = new RegExp(`(?<![A-Za-z])(${QUALIFIER}(?:${DRUGS.join('|')})${STRENGTH})(${ROUTE})\\s+(${DOSE})`, 'gi');
+const CONNECTOR = /(?:^|[\s,])(\(?(?:then|plus|or|and|followed by|with|add))\s*$/i;
+const NEGATED = /\b(?:not|no|never|avoid|stop|without)(?:\s+[A-Za-z-]+){0,2}\s*$/i;
+
+const tidy = (s) => s.replace(/^[\s,;.:]+/, '').trim();
+
+// Words between two rows: the end of the sentence stays with the earlier drug,
+// anything that introduces the next drug (a condition or "or"/"plus") goes above it.
+function divide(gap) {
+  // Text inside a closed bracket belongs together, so never cut there.
+  const open = gap.replace(/\([^()]*\)/g, (s) => '#'.repeat(s.length));
+  const cut = (at) => [gap.slice(0, at), gap.slice(at)];
+  const stop = [...open.matchAll(/(?<!\b[A-Z]|e\.g)[.;](?=\s)/g)].pop();
+  if (stop) return cut(stop.index + 1);
+  const colon = open.lastIndexOf(':');
+  if (colon >= 0) return cut(Math.max(open.lastIndexOf('(', colon), open.lastIndexOf(',', colon), 0));
+  const link = open.match(CONNECTOR);
+  return link ? [gap.slice(0, link.index), gap.slice(link.index).trim().replace(/^,\s*/, '')] : [gap, ''];
+}
+
+export function splitDoses(text) {
+  const found = [...text.matchAll(PAIR)].filter((m) => !NEGATED.test(text.slice(0, m.index)));
+  if (!found.length) return null;
+  const rows = found.map((m) => {
+    const route = m[2].replace(/\btarget\b/i, '').replace(/^[\s,:]+|[\s,:]+$/g, '');
+    const d = /\btarget\b/i.test(m[2]) ? `target ${m[3]}` : m[3];
+    return { pre: '', n: m[1], d, route, start: m.index, end: m.index + m[0].length };
+  });
+  rows[0].pre = tidy(text.slice(0, rows[0].start));
+  rows.forEach((row, i) => {
+    const next = rows[i + 1];
+    const gap = text.slice(row.end, next ? next.start : text.length);
+    const [after, before] = next ? divide(gap) : [gap, ''];
+    const rest = after.trim();
+    // Keep the sentence's own punctuation after the route, so "infusion; no potassium" cannot run together.
+    row.m = row.route ? `${row.route}${/^[,;.]/.test(rest) ? '' : ' '}${rest}`.trim() : tidy(rest);
+    if (next) next.pre = tidy(before);
+  });
+  return rows.map(({ pre, n, d, m }) => ({ pre, n, d, m }));
+}

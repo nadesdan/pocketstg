@@ -1,0 +1,18 @@
+= paed-drug-allergy | Drug allergy and angioedema | Allergy | 25.1
+~ hypersensitivity; drug rash | rash after medicine; swelling
+> Stop the drug; treat anaphylaxis first.
+x paed-anaphylaxis
+A Immediate within 1 hour; delayed 6 hours or more.
+A@25.2.3 Stop suspected drug; watch the airway.
+M@25.2.3 Angioedema alone: chlorphenamine 0.1 mg/kg 6 hourly and prednisone 1–2 mg/kg for 1 week.
+M@25.3 Mild rash: chlorphenamine.
+E@25.3 Stevens-Johnson syndrome.
+
+= paed-penicillin-sulfa-allergy | Penicillin and sulfonamide allergy | Allergy | 25.4.1
+~ beta-lactam allergy; cotrimoxazole allergy | reaction to antibiotic
+> Use another class; cross-reaction is low.
+M Mild infection: azithromycin 10 mg/kg daily for 3 days.
+M Severe: third generation cephalosporin if no immediate reaction.
+A Carbapenems may be used without testing.
+M@25.4.2 PJP prophylaxis: dapsone 2 mg/kg daily (max 100 mg).
+E Desensitisation: specialist only.

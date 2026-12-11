@@ -1,0 +1,209 @@
+= paed-worms | Intestinal worms, larva migrans and hydatid | Infections | 8.1
+~ helminths; deworming; tapeworm; echinococcus | worms; itchy anus
+> Mebendazole for most; albendazole for tapeworm and hydatid.
+x phc-worms
+M Most worms: mebendazole 100 mg 12 hourly for 3 days (1–2 years) or 500 mg once.
+M Pinworm: mebendazole 100 mg once, repeat after 2 weeks.
+M Tapeworm: albendazole 200 mg (1–2 years) or 400 mg daily for 3 days.
+M@8.4 Hydatid: albendazole 15 mg/kg a day (max 400 mg 12 hourly) with fatty food.
+A!@8.4 Never aspirate a hydatid cyst to diagnose it.
+M@8.2 Amoebiasis: metronidazole 15 mg/kg 8 hourly for 7 days (10 if severe).
+E@8.4 Liver cysts; obstruction or larval migration complications.
+
+= paed-bilharzia | Schistosomiasis | Infections | 8.5
+~ bilharzia | blood in urine; swimmers itch
+> Praziquantel; steroids first if acute.
+x phc-bilharzia schistosomiasis
+M Praziquantel 40 mg/kg once or split in 2 doses the same day.
+M Acute illness: prednisone 0.5–1 mg/kg daily for 5 days, then praziquantel.
+F Given within 6 weeks of exposure: repeat in 4–6 weeks.
+E Complications despite treatment.
+
+= paed-candida | Candidiasis | Infections | 8.6
+~ thrush; fungal sepsis | white mouth plaques; painful swallowing
+> Topical for thrush; fluconazole for oesophagus; amphotericin if systemic.
+x phc-oral-thrush phc-nappy-rash
+M Oral: nystatin 1 mL 4 hourly; if no response miconazole gel 8 hourly.
+M Oesophageal: fluconazole 6 mg/kg once, then 3 mg/kg daily for 3 weeks.
+M Vulvovaginitis: fluconazole 12 mg/kg once (max 150 mg).
+M! Systemic: amphotericin B 1 mg/kg daily over 4 hours, with saline 15 mL/kg and potassium preload.
+F Potassium and magnesium at least 3 times a week.
+E No response, azole resistance, renal or liver failure.
+
+= paed-cmv | Cytomegalovirus infection | Infections | 8.7
+~ CMV; congenital infection | deafness; microcephaly
+> Treat only symptomatic congenital or immunocompromised disease.
+M Congenital: valganciclovir 16 mg/kg 12 hourly for 6 months.
+M Immunocompromised organ disease: ganciclovir 5 mg/kg 12 hourly, then valganciclovir.
+F Monitor blood count and liver enzymes.
+F Congenital: hearing test at baseline and yearly for 5 years.
+E Severe or disseminated disease.
+
+= paed-diphtheria | Diphtheria | Emergency | 8.8 | em
+~ bull neck | grey membrane; stridor; sore throat
+> Notifiable; isolate; antitoxin and penicillin without waiting.
+x phc-sore-throat
+M! Antitoxin for all probable respiratory cases at once; dose per product.
+M! Benzylpenicillin 50 000 units/kg 6 hourly; oral phenoxymethylpenicillin 15 mg/kg; 14 days total.
+M Penicillin allergy: azithromycin 10 mg/kg daily.
+M Contacts: swab, watch 7 days, benzylpenicillin 600 000 units (under 6) or 1.2 million units IM.
+E! All.
+
+= paed-malaria | Malaria, uncomplicated | Infections | 8.9.1
+~ falciparum | fever after travel
+> Test urgently; artemether/lumefantrine.
+x phc-malaria phc-malaria-prophylaxis
+M Over 5 kg: artemether/lumefantrine at 0 and 8 hours, then 12 hourly for 2 days (6 doses).
+M Tablets per dose: 1 (5–15 kg), 2 (15–25), 3 (25–35), 4 (over 35).
+M Under 5 kg: quinine 10 mg/kg 8 hourly, adding clindamycin 10 mg/kg 12 hourly.
+M@8.9.3 Non-falciparum: chloroquine 10 mg base/kg, then 5 mg/kg at 6, 24 and 48 hours.
+M!@8.9.3 Primaquine for vivax or ovale only after excluding G6PD deficiency.
+M@8.9.4 Prophylaxis over 8 years: doxycycline 2.2 mg/kg daily.
+
+= paed-malaria-severe | Severe malaria | Emergency | 8.9.2 | em
+~ cerebral malaria | convulsions; coma; vomiting everything
+> IV artesunate urgently.
+x malaria-severe
+M! Artesunate 3 mg/kg (under 20 kg) or 2.4 mg/kg at 0, 12, 24 hours, then daily.
+M! Glucose under 2.2: 10% dextrose 4 mL/kg.
+M Hb under 7: packed cells 10 mL/kg over 3 hours. Avoid overhydration.
+M Bacterial sepsis too: ceftriaxone 100 mg/kg daily.
+M Switch after 2–3 days to artemether/lumefantrine (or quinine plus clindamycin under 5 kg).
+E! All severe cases.
+
+= paed-measles | Measles | Infections | 8.10
+~ rubeola | fever with rash; cough; red eyes
+> Notify on suspicion; vitamin A; isolate.
+x phc-measles
+M Vitamin A daily for 2 days: 50 000 (under 6 months), 100 000 (6–12), 200 000 units (older).
+M Secondary pneumonia: amoxicillin/clavulanate 25 mg/kg 8 hourly IV.
+M Conjunctivitis: chloramphenicol ointment 6 hourly for 5 days.
+M Contacts: vaccinate within 72 hours; later or under 6 months, immunoglobulin 0.25 mL/kg.
+M Admit under 6 months, immunocompromised, malnourished or complicated.
+E Corneal ulcer, reduced consciousness, ICU need.
+
+= paed-meningitis | Bacterial meningitis | Emergency | 8.11 | em
+~ meningococcus; pneumococcus | fever; stiff neck; bulging fontanelle
+> Ceftriaxone at once; defer LP if contraindicated.
+x phc-meningitis bacterial-meningitis
+M! Ceftriaxone 100 mg/kg daily.
+M Duration: meningococcus 5 days, pneumococcus and Haemophilus 10, other gram-negative 21.
+M Shunt infection: add vancomycin 15 mg/kg 6 hourly and rifampicin.
+M! Raised pressure: head up 30 degrees, mannitol 250 mg/kg over 30–60 minutes, dexamethasone 0.5 mg/kg 12 hourly.
+M Meningococcal contacts: ciprofloxacin 10 mg/kg once (under 12 years).
+M Haemophilus contacts: rifampicin 20 mg/kg daily for 4 days.
+E Complications or shunt infection, after starting antibiotics.
+
+= paed-cryptococcal | Cryptococcal meningitis | Infections | 8.12
+~ cryptococcus | headache in HIV
+> Amphotericin plus flucytosine, then fluconazole.
+x cryptococcosis
+M Week 1: amphotericin B 1 mg/kg daily plus flucytosine 100 mg/kg a day in 4 doses.
+M Week 2: fluconazole 12 mg/kg daily (max 800 mg).
+M Consolidation 8 weeks fluconazole 12 mg/kg, then 6 mg/kg maintenance.
+M! Pressure over 25 cm water: daily lumbar puncture, remove 10–20 mL.
+E No response or IRIS.
+
+= paed-encephalitis | Viral encephalitis | Emergency | 8.13 | em
+~ herpes encephalitis | confusion; seizures; fever
+> Start aciclovir on suspicion.
+x encephalitis-neuro-infections
+M! Aciclovir IV 8 hourly: 20 mg/kg (to 12 years), 10 mg/kg (older).
+M Herpes 14 days, varicella 7 days.
+M Raised pressure: head up, mannitol 250 mg/kg over 30–60 minutes.
+A Early CSF PCR may be negative in the first 3 days.
+E Deterioration or loss of consciousness.
+
+= paed-pertussis | Pertussis and acute flaccid paralysis | Infections | 8.16
+~ whooping cough; polio; AFP | coughing bouts; apnoea; sudden weakness
+> Both notifiable; azithromycin for pertussis.
+M Azithromycin 10 mg/kg daily for 5 days (under 6 months).
+M From 6 months: 10 mg/kg day 1, then 5 mg/kg days 2–5.
+M Give contacts the same course.
+M@8.18 Flaccid paralysis: notify; two stool samples 24–48 hours apart.
+E Seizures, encephalopathy or ICU need.
+
+= paed-rabies | Rabies exposure | Emergency | 8.19 | em
+~ animal bite; PEP | dog bite
+> Wash; vaccine; immunoglobulin for bleeding bites.
+x phc-animal-bite
+M! Flush and wash the wound; do not suture punctures.
+M! Vaccine IM thigh on days 0, 3, 7 and once between 14 and 28; never buttock.
+M! Penetrating bite, mucosa or bat: immunoglobulin 20 IU/kg (human) or 40 IU/kg (equine) into the wound.
+M Tetanus toxoid 0.5 mL; hand or extensive bite: amoxicillin/clavulanate 45 mg/kg 12 hourly.
+A Previously immunised over 3 months ago: vaccine days 0 and 3 only, no immunoglobulin.
+E Clinical rabies, or prophylaxis unavailable.
+
+= paed-tetanus | Tetanus | Emergency | 8.20 | em
+~ lockjaw | spasms; trismus
+> Immunoglobulin, metronidazole, spasm control, quiet room.
+x tetanus
+M! Tetanus immunoglobulin 3000 IU IM; toxoid 0.5 mL.
+M Metronidazole 7.5 mg/kg 8 hourly for 10 days.
+M! Spasms: diazepam 0.1–0.2 mg/kg 4–6 hourly (max 10 mg).
+M Prevention, penetrating wound and incomplete immunisation: immunoglobulin 75, 125 or 250 IU by age.
+E! All.
+
+= paed-tickbite | Tick bite fever | Infections | 8.21
+~ rickettsia | rash; eschar; headache
+> Treat clinically; azithromycin, doxycycline first if severe.
+x phc-tick-bite tick-bite-fever
+M Mild: azithromycin 10 mg/kg daily for 3 days.
+M Severe under 50 kg: doxycycline 4 mg/kg day 1, 2 mg/kg day 2 (in 2 doses), then azithromycin.
+A Do not request serology.
+E Complications or no response.
+
+= paed-typhoid | Typhoid and invasive Salmonella | Infections | 8.23
+~ enteric fever; non-typhoid salmonella | prolonged fever; abdominal pain
+> Ceftriaxone; check stools afterwards.
+x phc-ibs-typhoid typhoid
+M Typhoid: ceftriaxone 100 mg/kg daily for 10 days (14 if severe).
+M Step down: ciprofloxacin 15 mg/kg 12 hourly for 7–10 days.
+F Three stool samples after treatment.
+M@8.24 Non-typhoid gastroenteritis: no antibiotic unless under 3 months or severely immunocompromised.
+M@8.24 Invasive: bacteraemia 10–14 days, osteomyelitis 4–6 weeks, meningitis 4 weeks.
+E Complications or chronic carriage.
+
+= paed-varicella | Chickenpox and shingles | Infections | 8.25
+~ varicella; zoster | itchy vesicles
+> Aciclovir for complicated, neonatal and immunocompromised cases.
+x phc-chickenpox phc-shingles varicella-zoster
+M Aciclovir 20 mg/kg 6 hourly for 7 days (max 800 mg).
+M Severe or no oral: IV 8 hourly, 20 mg/kg (under 12) or 10 mg/kg.
+M Newborn of mother with rash 5 days before to 2 days after birth: immunoglobulin 1 mL within 96 hours.
+M Exposed immunocompromised: aciclovir 20 mg/kg 8 hourly for 10 days from week 2.
+M Itch: calamine; secondary infection: cefalexin 12.5 mg/kg 6 hourly.
+E@8.26 Complications or disseminated zoster.
+
+= paed-sepsis | Sepsis beyond the newborn period | Emergency | 8.27 | em
+~ septicaemia; meningococcaemia; MRSA | fever; shock; petechiae
+> Culture, ceftriaxone, treat shock, drain pus.
+x phc-shock sepsis
+M! Ceftriaxone 100 mg/kg daily.
+M! Meningococcus: benzylpenicillin 100 000 units/kg 4 hourly for 7 days.
+M Staphylococcus likely: add cloxacillin 50 mg/kg 6 hourly.
+M@8.28 MRSA: vancomycin 15 mg/kg 6 hourly; trough levels.
+M@8.28 Staphylococcal bacteraemia: at least 14 days.
+E Organ dysfunction, shock or need for drainage.
+
+= paed-septic-joint | Septic arthritis and osteomyelitis | Infections | 8.29
+~ bone infection; joint pus | limp; not moving limb; fever
+> Septic hip is a surgical emergency; 4–6 weeks of antibiotic.
+x phc-septic-arthritis septic-arthritis
+A! Septic hip: urgent open drainage.
+M! Over 3 months: cloxacillin 50 mg/kg 6 hourly; add ceftriaxone 100 mg/kg if gram-negative.
+M 1–3 months: cloxacillin plus ceftriaxone.
+M Newborn: cloxacillin plus cefotaxime, interval by age.
+M!@8.31 Osteomyelitis in children: cloxacillin plus ceftriaxone.
+M Arthritis: dexamethasone 0.15 mg/kg 6 hourly for 4 days.
+M Oral step-down when well and CRP under 30: clindamycin 6 mg/kg 6 hourly.
+E No progressive improvement.
+
+= paed-covid | COVID-19 and MIS-C | Infections | 8.32
+~ SARS-CoV-2; PIMS | fever; cough; rash with shock
+> Supportive care; refer MIS-C.
+x phc-covid covid-19
+M Mild: home care; no routine supplements or steroids.
+M Isolate 7 days from onset.
+E Needs 40% oxygen or more, worsening, or before steroids.
+E!@8.32.1 MIS-C (fever 3 days or more with multisystem signs): treat shock, refer all.

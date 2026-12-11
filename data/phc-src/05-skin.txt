@@ -1,0 +1,137 @@
+= phc-itch | Dry and itchy skin | Skin | 5.1
+~ pruritus; xeroderma | itching; scaly skin
+> Emollients, treat the cause, antihistamine if severe.
+x eczema
+M Avoid soap; aqueous cream to wash, emulsifying ointment to moisturise.
+M@5.2 Calamine; severe short term: chlorphenamine 4 mg 6–8 hourly (child 0.1 mg/kg).
+M@5.2 Long term: cetirizine 10 mg daily (2–6 years: 5 mg).
+E@5.2 No improvement in 2 weeks, or systemic disease suspected.
+
+= phc-acne | Acne | Skin | 5.3
+~ pimples; comedones | spots on face
+> Benzoyl peroxide, add doxycycline if moderate, retinoid for comedones.
+x fungal-warts-acne
+M Inflammatory: benzoyl peroxide 5% in the morning, up to 12 hourly.
+M Moderate: add doxycycline 100 mg daily for 3 months, never on its own.
+M Comedones: tretinoin at night for at least 6 weeks; not in pregnancy.
+E Severe or poor response.
+
+= phc-boil-impetigo | Boils, abscess and impetigo | Skin | 5.4.1
+~ furuncle; pyoderma; paronychia | boil; honey-coloured crusts
+> Drain abscesses; antibiotics for spreading, systemic or high-risk disease.
+x skin-abscess-impetigo
+A Antibiotics if fever, cellulitis, nodes, face, diabetes, immunocompromise or newborn.
+M Drain when fluctuant.
+M Over 7 years and adults: cefalexin or flucloxacillin 500 mg 6 hourly for 5 days.
+M Up to 7 years: cefalexin 25 mg/kg 12 hourly, or flucloxacillin 12–25 mg/kg 6 hourly, 5 days.
+M Severe penicillin allergy: azithromycin 500 mg (10 mg/kg) daily for 3 days.
+M@5.4.2 Impetigo: povidone iodine 8 hourly; add antibiotic if extensive or unwell.
+E Hand, pulp or deep abscess, sepsis, poor response.
+E@5.4.2 Blood in urine beyond 5–7 days.
+M@5.6.1 Acute paronychia: drain; flucloxacillin 500 mg 6 hourly for 5 days.
+
+= phc-cellulitis | Cellulitis | Skin | 5.4.3
+~ skin infection | hot red swollen leg
+> Elevate and give antibiotic; refer severe or high-risk cases urgently.
+x cellulitis
+M Elevate; cefalexin or flucloxacillin 500 mg 6 hourly for 5 days (child by weight).
+M Severe penicillin allergy: azithromycin 500 mg daily for 3 days.
+E! Extensive, gangrene or gas, systemic signs, hand, face or scalp, poorly controlled diabetes, child with loss of function.
+E No response.
+
+= phc-leg-ulcer | Leg ulcers and pressure sores | Skin | 5.4.4
+~ venous ulcer; bedsore | wound not healing
+> Treat the cause, relieve pressure, simple dressings.
+x leg-ulcers
+A Check glucose; compression only if arterial supply is normal.
+M Clean with saline; povidone iodine if infected; paraffin gauze for venous ulcers.
+E All foot ulcers, atypical ulcers, or no improvement in a month.
+M@5.19 Pressure sores: turn every 2–4 hours; zinc and castor oil barrier.
+E@5.19 Sores or high risk: rehabilitation services.
+
+= phc-fungal-skin | Fungal skin and nail infections | Skin | 5.5.1
+~ ringworm; tinea; candida | ring rash; athlete's foot; scalp patches
+> Topical imidazole for skin; oral fluconazole for scalp.
+x fungal-warts-acne
+M Candida: clotrimazole 1% three times daily for 14 days; exclude diabetes.
+M@5.5.2.1 Ringworm: clotrimazole until 2 weeks after clearing.
+M@5.5.2.2 Athlete's foot: clotrimazole twice daily for 4 weeks.
+M@5.5.2.3 Scalp: fluconazole 200 mg weekly for 6 weeks (child 6 mg/kg daily for 28 days); contraception needed.
+M@5.5.2.4 Versicolor: selenium sulfide 2.5% overnight weekly for 3 weeks.
+E@5.6.3 Nail infection: refer only if distressed.
+M@5.6.2 Chronic paronychia: keep dry; betamethasone at night (doctor prescribed).
+
+= phc-scabies | Scabies, lice and sandworm | Skin | 5.7.2
+~ pediculosis; larva migrans | itch worse at night; nits
+> Treat all contacts together; wash bedding.
+M Age 6 and over: benzoyl benzoate 25% neck to feet for 24 hours.
+M Under 6: permethrin 5% overnight.
+M No permethrin: dilute benzoyl benzoate 1:3 under 1 year, 1:1 at 1–6 years.
+M@5.7.1.1 Head lice: permethrin 5% with fine combing every 5 days for 3 weeks.
+M@5.7.1.2 Body lice: benzoyl benzoate weekly for 3 weeks.
+M@5.7.1.3 Pubic lice: benzoyl benzoate, repeat after 7 days.
+M@5.7.3 Sandworm: albendazole 400 mg daily for 3 days (under 2: 200 mg).
+E@5.7.1.3 Lice on a child's eyelashes: consider sexual abuse.
+
+= phc-eczema | Eczema and dermatitis | Skin | 5.8.1
+~ atopic; seborrhoeic; dandruff | itchy rash; weeping skin
+> Emollients first, then step up topical steroid.
+x eczema
+M Step 1: no soap, emulsifying ointment.
+M Step 2: hydrocortisone 1% twice daily for 7 days.
+M Step 3: betamethasone 0.1% daily for 7 days, not face or flexures (doctor prescribed).
+M Itch: chlorphenamine 4 mg at night (child 0.1 mg/kg), or cetirizine.
+M@5.8.2 Weeping: saline dressings, hydrocortisone 12 hourly; antibiotic if infected.
+M@5.8.3 Seborrhoeic: hydrocortisone 1%; selenium sulfide shampoo weekly.
+E No improvement in 2 weeks, extensive, eczema herpeticum.
+
+= phc-nappy-rash | Nappy rash | Skin | 5.9
+~ napkin dermatitis | red bottom
+> Frequent changes and barrier cream; antifungal if flexures involved.
+M Zinc and castor oil at each change.
+M Flexures involved: clotrimazole under the barrier ointment.
+E No improvement in 3 days.
+
+= phc-urticaria | Urticaria, angioedema and drug eruptions | Skin | 5.10.1
+~ hives; allergy | wheals; swollen lips
+> Antihistamine; adrenaline if the airway is threatened.
+x urticaria-psoriasis angioedema
+A! Swollen tongue or throat: airway risk; ACE inhibitors are a common cause.
+M!@5.10.2 Airway obstruction: adrenaline 1:1000 0.5 mL IM thigh (child 0.01 mL/kg, max 0.3 mL), repeat; hydrocortisone 100 mg IV.
+M Hives: chlorphenamine 4 mg 6–8 hourly, or cetirizine 10 mg daily; no oral steroids.
+M@5.10.3 Fixed drug eruption: stop the medicine; hydrocortisone 1%.
+M@5.10.4 Insect bite reaction: hydrocortisone 1% and antihistamine.
+E No response in 24 hours.
+E@5.10.2 No cause found, failure to respond, ACE inhibitor angioedema.
+
+= phc-severe-drug-rash | Severe drug rash (SJS, TEN, DRESS) | Emergency | 5.10.6.1 | em
+~ Stevens-Johnson; erythema multiforme | blisters; mouth ulcers with rash; fever with rash
+> Stop the medicine and refer immediately.
+x sjs-ten
+A! Blisters or peeling with 2 or more mucous membranes involved.
+A!@5.10.6.2 DRESS: rash, fever, nodes, organ injury within about 3 months of a new medicine.
+M! Stop the offending medicine at once (sulfonamides, antiretrovirals, anti-epileptics, allopurinol).
+E! All patients.
+E@5.10.5 Erythema multiforme with systemic or mucosal involvement.
+
+= phc-viral-skin | Warts, molluscum, herpes and pityriasis rosea | Skin | 5.15.1
+~ verruca; cold sore | bumps; herald patch
+> Most are self-limiting.
+x fungal-warts-acne
+M Common and plantar warts: salicylic acid 15–30% daily under cover.
+M@5.15.2 Plane warts: salicylic acid 2%.
+M@5.12 Molluscum: leave, or tincture of iodine to each core.
+M@5.13 Extensive herpes or eczema herpeticum: aciclovir 400 mg 8 hourly for 7 days (under 15: 250 mg/m²).
+M@5.11 Pityriasis rosea: reassure, resolves in 6–8 weeks; antihistamine for itch.
+E@5.15.3 Plantar warts in diabetes, or no response.
+
+= phc-psoriasis | Psoriasis and other chronic skin disorders | Skin | 5.16
+~ vitiligo; albinism; hidradenitis | scaly plaques; white patches
+> Mostly specialist care.
+x urticaria-psoriasis
+M Psoriasis flare while waiting: coal tar 5%, or betamethasone 12 hourly (doctor prescribed).
+A Test for HIV if sudden onset with risk.
+E Unconfirmed diagnosis, pustular or flaring disease.
+E@5.17 Hidradenitis with abscesses or sinuses.
+M@5.18.1 Albinism: sunscreen, hat, sunglasses; skin and eye checks.
+E@5.18.2 Vitiligo: refer; use sunblock.

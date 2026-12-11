@@ -1,0 +1,71 @@
+= paed-glomerulonephritis | Post-streptococcal glomerulonephritis | Renal | 6.1
+~ APSGN; nephritic syndrome | tea-coloured urine; puffy face; high BP
+> Fluid and salt restriction, penicillin, control BP.
+x glomerular-nephrotic paed-hypertensive-emergency
+A Haematuria, oedema, oliguria, raised BP; low C3.
+M Fluid: insensible loss 25 mL/kg a day plus urine output.
+M Phenoxymethylpenicillin 50 mg/kg a day in 4 doses, 10 days.
+M! Hypertensive emergency: furosemide 1–2 mg/kg IV (5 if oliguric) plus labetalol.
+M Urgency: propranolol 1–2 mg/kg 6 hourly; add amlodipine 0.2 mg/kg.
+M Overload: furosemide 2 mg/kg slowly (max 8 mg/kg a day).
+E! Anuria, uncontrolled BP, worsening failure.
+E Haematuria over 4 weeks or low complement over 6.
+
+= paed-uti | Urinary tract infection | Renal | 6.2
+~ pyelonephritis | fever; dysuria; frequency
+> Aseptic urine before antibiotic; ultrasound after first infection.
+x phc-uti
+A Exclude in any fever without a source; bag urine only to screen.
+M Complicated: 7 days (10–14 days for infant pyelonephritis or sepsis).
+M Oral: amoxicillin/clavulanic acid 45 mg/kg 12 hourly (14:1).
+M! IV: amoxicillin/clavulanic acid 25 mg/kg 8 hourly, or cefotaxime 50 mg/kg 8 hourly.
+A No long-term prophylaxis routinely.
+E Poor response, obstruction, renal failure, recurrence.
+
+= paed-nephrotic | Nephrotic syndrome | Renal | 6.3
+~ minimal change disease | oedema; frothy urine
+> Salt restriction; steroids with specialist.
+x glomerular-nephrotic
+A Heavy proteinuria, albumin under 25 g/L.
+A! Exclude hypovolaemia before furosemide; shock: saline 10 mL/kg.
+M Oedema: furosemide 1 mg/kg 12 hourly with potassium.
+M Prednisone 2 mg/kg daily (max 60 mg) for 4 weeks, then alternate-day taper over 16 weeks.
+M Relapse: until urine clear 3 days, then taper 8 weeks.
+M! Peritonitis: ceftriaxone 50 mg/kg 12 hourly 5 days.
+A No live vaccines on steroids.
+E Atypical, congenital, steroid-resistant.
+
+= paed-aki | Acute kidney injury | Emergency | 6.4 | em
+~ acute renal failure | no urine; swelling; fits
+> Fluid balance, treat potassium, know dialysis criteria.
+x acute-kidney-injury
+A Estimated clearance = K × height (cm) ÷ creatinine (micromol/L).
+M! Anuric with pulmonary oedema: give no fluid.
+M Anuric: insensible loss only; no potassium.
+M! Overload: furosemide 2–5 mg/kg over 5 minutes.
+M! pH 7.1 or less: sodium bicarbonate 4.2% 4 mL/kg over 2–4 hours.
+A No NSAIDs or aminoglycosides.
+E! Dialysis: pulmonary oedema, anuria over 24 hours, fits, resistant potassium or acidosis.
+
+= paed-hyperkalaemia | Hyperkalaemia | Emergency | 6.4 | em
+~ high potassium | arrhythmia; renal failure
+> Treat above 6.5 with ECG monitoring.
+x hyperkalaemia paed-aki
+M! Calcium gluconate 10% 0.5 mL/kg over 3–5 minutes.
+M! Salbutamol nebulised 2.5–5 mg.
+M Sodium bicarbonate 4.2% 4 mL/kg over 4 hours; not with calcium.
+M Dextrose 10% 5 mL/kg, with or without insulin 0.1 units/kg.
+M Sodium polystyrene sulfonate 1 g/kg.
+E! Persisting: urgent dialysis.
+
+= paed-ckd | Chronic kidney disease | Renal | 6.5
+~ chronic renal failure | poor growth; anaemia; bone pain
+> Protect kidneys, correct complications, refer all.
+x phc-ckd ckd
+A Over 3 months of abnormality; stage by estimated clearance.
+M Do not limit protein; restrict salt, phosphate and potassium as needed.
+M Bicarbonate under 18: sodium bicarbonate 1 mmol/kg 2–3 times a day.
+M Enalapril 0.1 mg/kg daily for heavy proteinuria (nephrologist).
+M Hb under 8 despite haematinics: erythropoietin (nephrologist).
+E All.
+E@6.7 Bladder dysfunction: all.

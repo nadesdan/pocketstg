@@ -1,0 +1,33 @@
+= phc-dental-abscess | Dental abscess and caries | Dental and mouth | 1.1.1
+~ toothache | tooth pain; facial swelling
+> Start antibiotics, relieve pain and refer to a dentist.
+M Adults: amoxicillin 500 mg 8 hourly with metronidazole 400 mg 8 hourly for 5 days.
+M Child: amoxicillin 10–20 mg/kg 8 hourly with metronidazole 7.5 mg/kg 8 hourly for 5 days.
+M Severe penicillin allergy: azithromycin 500 mg daily for 3 days (10 mg/kg under 18 kg).
+M Paracetamol for pain.
+E All cases for dental treatment.
+
+= phc-oral-thrush | Oral thrush | Dental and mouth | 1.2
+~ candidiasis | white patches in mouth
+> Nystatin; painful swallowing means oesophageal disease.
+A Look for causes: HIV, antibiotics, inhaled steroids, diabetes, dentures.
+M Nystatin 100 000 IU/mL, 1 mL 6 hourly after feeds for 7 days; continue 48 hours after cure.
+A Pain on swallowing with HIV: oesophageal candidiasis needing fluconazole.
+E No improvement.
+
+= phc-gum-disease | Gingivitis and periodontitis | Dental and mouth | 1.3.1
+~ necrotising ulcerative gingivitis | bleeding gums; foul breath
+> Oral hygiene and chlorhexidine; metronidazole if necrotising.
+M Chlorhexidine 0.2% mouthwash 15 mL twice daily for 5 days.
+M@1.3.3 Necrotising: add metronidazole 400 mg 8 hourly for 5 days (child 7.5 mg/kg); consider HIV.
+E@1.3.2 Periodontitis: all for dental treatment.
+E@1.3.3 Necrotising periodontitis: all for dental treatment.
+
+= phc-mouth-ulcers | Oral herpes, aphthous ulcers and teething | Dental and mouth | 1.4
+~ cold sore; mouth ulcer | painful mouth; teething baby
+> Pain relief; antivirals for HIV or extensive disease in children.
+M Petroleum jelly to lips; tetracaine 0.5% every 6 hours over 6 years.
+M HIV, or extensive herpes in a child within 72 hours: aciclovir 400 mg 8 hourly for 7 days (under 15: 250 mg/m²).
+E Severe, dehydrated or not better in a week.
+E@1.5 Ulcers over 1 cm, or not healed in 10 days.
+M@1.6 Teething: no local anaesthetic gels; teething does not cause high fever or diarrhoea.

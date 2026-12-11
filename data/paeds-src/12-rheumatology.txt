@@ -1,0 +1,50 @@
+= paed-hsp | IgA vasculitis (Henoch-Schönlein purpura) | Rheumatology | 12.1
+~ HSP | purple rash on legs; joint and tummy pain
+> Supportive; steroids if complicated; watch the kidneys.
+x paed-glomerulonephritis
+A Platelets normal or raised.
+M Paracetamol 15 mg/kg 6 hourly or ibuprofen 10 mg/kg.
+M Complicated: prednisone 1–2 mg/kg daily 10 days, then taper over 2 weeks.
+F Urine and BP every 1–2 weeks for 2 months, then monthly for a year.
+E Persistent proteinuria, hypertension or abdominal pain.
+
+= paed-jia | Juvenile idiopathic arthritis | Rheumatology | 12.2
+~ JIA; chronic arthritis | swollen joints over 6 weeks; daily fever
+> NSAID, specialist early, screen eyes.
+x rheumatoid-arthritis phc-rheumatoid
+A Over 6 weeks, onset before 16; one joint: consider TB.
+M Ibuprofen 10 mg/kg 6–8 hourly.
+M Methotrexate 10–15 mg/m2 weekly (max 25 mg) with folic acid (specialist).
+M! Critically ill systemic disease: methylprednisolone 30 mg/kg (max 1 g) daily 3 days.
+F Slit lamp examination for uveitis.
+E All; urgent if systemic disease uncontrolled.
+
+= paed-kawasaki | Kawasaki disease | Emergency | 12.3 | em
+~ mucocutaneous lymph node syndrome | fever 5 days; red eyes; strawberry tongue
+> Immunoglobulin early, aspirin, echocardiogram.
+x paed-rheumatic-fever
+A Fever 5 days plus 4 of: eyes, mouth, rash, neck node, hands and feet.
+A! Young children may be incomplete.
+M! Immunoglobulin 2 g/kg over 12 hours, ideally by day 10 (specialist).
+M Aspirin 20 mg/kg 6 hourly until fever settles, then 3–5 mg/kg a day.
+E All, for echocardiography.
+
+= paed-sle | Systemic lupus erythematosus | Rheumatology | 12.4
+~ SLE; lupus nephritis | rash; arthritis; proteinuria
+> Specialist care; chloroquine for all.
+x lupus
+A Normal urine does not exclude kidney disease.
+M Chloroquine base 5 mg/kg Monday to Friday (max 200 mg); eye checks 6 monthly.
+M Prednisone 2 mg/kg a day (max 60 mg), taper to 0.5 by 2 months.
+M! Major organ: methylprednisolone 30 mg/kg (max 1 g) 3 days plus cyclophosphamide.
+E All.
+
+= paed-takayasu | Takayasu arteritis | Rheumatology | 12.5
+~ large vessel vasculitis | high BP; absent pulses; bruit
+> Control BP, consider TB, steroids, refer.
+x paed-hypertensive-emergency
+A Over 10 mmHg difference between limbs supports it.
+M Aspirin 5 mg/kg daily.
+M Prednisone 2 mg/kg (max 60 mg) up to 4 weeks, taper over 12.
+M Maintenance methotrexate with folic acid (specialist).
+E All.

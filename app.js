@@ -1,0 +1,680 @@
+import { GUIDES, ALL_TOPICS, ALL_EXCERPTS as EXCERPTS, guideOf, findTopic as byId, topicsIn, isEmergency, linkedTopics } from './data/guides.js';
+import { CONTENT_CHECK, SECTION_LABELS, orderedSteps, urgentSteps } from './data/topics.js';
+import { FLOWS, flowForTopic } from './data/flows.js';
+import { FIGURES } from './data/figures.js';
+import { EDITION, REUSE, ERRATA } from './data/sources.js';
+import { search } from './js/search.js';
+import { walk, setAnswer, visibleBlocks } from './js/flow.js';
+import { TOOL_LINKS } from './data/tool-links.js';
+import { parseHandover } from './js/handover.js';
+import { highlight } from './js/highlight.js';
+import { splitDoses } from './js/doses.js';
+import { initOffline } from './js/offline.js';
+import { calcs, CALC_GROUPS } from './js/calc.js';
+import { getSize, setSize, stepSize } from './js/prefs.js';
+import { reportText, mailtoHref, FEEDBACK_EMAIL } from './js/report.js';
+import { editionStatus } from './js/edition.js';
+import { caseSummary } from './js/summary.js';
+import { pushRecent } from './js/recents.js';
+import { CAUTIONS } from './data/cautions.js';
+import { SECTIONS, CHAPTERS } from './data/sections.js';
+import { searchSections, sectionFile } from './js/sections.js';
+initOffline();
+const applySize = (v) => { document.documentElement.style.fontSize = v + '%'; };
+applySize(getSize());
+// Shown until accepted, and again when the guideline edition changes.
+const warning = document.getElementById('warning');
+const WARNING = EDITION.updated + '+phc+paeds';
+const accepted = () => { try { return localStorage.getItem('ahc.warning') === WARNING; } catch { return false; } };
+warning.addEventListener('cancel', (e) => e.preventDefault());
+warning.addEventListener('close', () => { if (warning.returnValue !== 'ok') return warning.showModal(); try { localStorage.setItem('ahc.warning', WARNING); } catch { /* private mode: ask again next time */ } });
+if (!accepted()) warning.showModal();
+const settings = document.getElementById('settings');
+const showSize = (v) => { document.getElementById('sz-val').textContent = v + '%'; };
+const sz = (d) => { const v = setSize(stepSize(getSize(), d)); applySize(v); showSize(v); };
+document.getElementById('open-settings').onclick = () => { showSize(getSize()); settings.showModal(); };
+document.getElementById('sz-minus').onclick = () => sz(-1);
+document.getElementById('sz-plus').onclick = () => sz(1);
+document.getElementById('sz-reset').onclick = () => { const v = setSize(100); applySize(v); showSize(v); };
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#print')) return;
+  window.print();
+});
+
+const $app = document.getElementById('app');
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const hl = (s) => highlight(esc(s));
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* fall back */ }
+  const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.append(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch { /* none */ }
+  ta.remove(); return ok;
+}
+
+// ---- bookmarks ----
+const KEY = 'ahc.bookmarks.v1';
+const getMarks = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+const toggleMark = (id) => {
+  const m = getMarks();
+  const n = m.includes(id) ? m.filter((x) => x !== id) : [...m, id];
+  try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* private mode */ }
+};
+
+// ---- routing ----
+function route() {
+  $app.onclick = null;
+  const shown = byId(decodeURIComponent((location.hash.match(/^#\/topic\/([^/?]+)/) || [])[1] || ''));
+  setGuide(shown ? guideOf(shown) : location.hash.startsWith('#/section/') ? 'adult' : guide);
+  const [pathPart, query = ''] = location.hash.replace(/^#/, '').split('?');
+  const parts = pathPart.split('/').filter(Boolean).map(decodeURIComponent);
+  document.querySelectorAll('[data-nav]').forEach((a) => a.removeAttribute('aria-current'));
+  const nav = (n) => document.querySelector(`[data-nav=${n}]`)?.setAttribute('aria-current', 'page');
+  const q = new URLSearchParams(query);
+  if (parts[0] === 'topic' && parts[1] && byId(parts[1])) {
+    nav('library');
+    if (parts[2] === 'guideline') return viewGuideline(byId(parts[1]), q);
+    return parts[2] === 'flow' ? viewFlow(byId(parts[1]), q) : viewTopic(byId(parts[1]), query);
+  }
+  const section = parts[0] === 'section' && SECTIONS.find((s) => s.n === parts[1]);
+  if (section) { nav('library'); return viewSection(section); }
+  if (parts[0] === 'saved') { nav('saved'); return viewLibrary({ savedOnly: true }); }
+  if (parts[0] === 'tools') { nav('tools'); return viewTools(parts[1], q.get('open')); }
+  if (parts[0] === 'about') { nav('about'); return viewAbout(); }
+  nav('library');
+  return viewLibrary({});
+}
+window.addEventListener('hashchange', (ev) => {
+  // Looking something up in the Guideline tab must not wipe a half-answered flow.
+  keepFlow = /\/guideline(\?|$)/.test(ev.oldURL) && ev.oldURL.includes(`/topic/${location.hash.split('/')[2]?.split('?')[0]}/`) && location.hash.includes('/flow');
+  const p = location.hash.slice(2).split('?')[0].split('/');
+  route(); window.scrollTo(0, 0);
+});
+
+// ---- library ----
+let libState = { q: '', specialty: null };
+// The guide in use: sets the colour band, the topic list and the edition named on every page.
+let guide = (() => { try { return GUIDES[localStorage.getItem('ahc.guide')] ? localStorage.getItem('ahc.guide') : 'adult'; } catch { return 'adult'; } })();
+function setGuide(g) {
+  if (g !== guide) libState = { q: libState.q, specialty: null };
+  guide = g;
+  try { localStorage.setItem('ahc.guide', g); } catch { /* private mode */ }
+  document.body.dataset.guide = g;
+  document.querySelector('.brand').textContent = GUIDES[g].brand;
+  document.querySelector('.basis').textContent = GUIDES[g].basis;
+  document.title = GUIDES[g].brand;
+}
+// Short names so list rows fit one line on a phone; the opened page keeps the full title.
+const SHORT = {
+  'ref-neuraxial': 'Spinal and anticoagulants',
+  'ref-surgical-abx': 'Surgical antibiotics',
+  'ref-pid-stages': 'PID stages',
+  'ref-urine-sodium': 'Urine sodium',
+
+  'icu-shock': 'ICU shock',
+  'kidney-replacement-selection': 'Dialysis selection',
+  'androgen-bone': 'Androgens, bone',
+  'mers': 'MERS',
+  'surgical-prophylaxis': 'Surgical antibiotics',
+  'adult-vaccination': 'Vaccines',
+  'brucellosis-hydatid': 'Brucella, hydatid',
+  'persistent-discharge': 'Persistent discharge',
+  'persistent-ulcer-bubo': 'Genital ulcer, bubo',
+  'cancer-pain': 'Cancer pain',
+  'chronic-pain': 'Chronic pain',
+  'neuropathic-pain': 'Nerve pain',
+  'acute-medical-pain': 'Acute pain',
+  'palliative-breathlessness': 'Dying, breathless',
+  'palliative-agitation': 'Palliative agitation',
+  'palliative-gi': 'Palliative nausea',
+  'palliative-mood-wounds': 'Palliative mood, wounds',
+  'contrast-media': 'Contrast media',
+  'acute-glaucoma': 'Acute glaucoma',
+  'keratitis-endophthalmitis': 'Corneal ulcer',
+  'zoster-ophthalmicus': 'Eye shingles',
+  'uveitis-cmv-retinitis': 'Uveitis, CMV',
+  'conjunctivitis-dry-eye': 'Conjunctivitis',
+  'epiglottitis-quinsy': 'Epiglottitis, quinsy',
+  'complicated-sinusitis-mastoiditis': 'Sinus, mastoid',
+  'otitis-media': 'Otitis media',
+  'rhinitis-vertigo': 'Rhinitis, vertigo',
+  'septic-arthritis': 'Septic arthritis',
+  'gout': 'Gout',
+  'rheumatoid-arthritis': 'Rheumatoid',
+  'osteoarthritis-spondylo': 'Osteoarthritis',
+  'lupus': 'Lupus',
+  'local-anaesthetic-toxicity': 'Local anaesthetic',
+  'anaesthetic-crises': 'Anaesthetic crises',
+  'induction-relaxants': 'Intubation drugs',
+  'perioperative-pain': 'Post-op pain',
+  'ponv': 'Post-op vomiting',
+  'neuraxial-anticoagulants': 'Spinal, epidural',
+  'nutrition-support': 'Nutrition',
+  'sjs-ten': 'SJS / TEN',
+  'skin-abscess-impetigo': 'Abscess, impetigo',
+  'eczema': 'Eczema',
+  'leg-ulcers': 'Leg ulcers',
+  'urticaria-psoriasis': 'Urticaria, psoriasis',
+  'fungal-warts-acne': 'Fungal, warts, acne',
+  'tumour-lysis': 'Tumour lysis',
+  'spinal-cord-compression': 'Cord compression',
+  'malignant-obstruction': 'SVC, effusion',
+  'cancer-treatment-toxicity': 'Treatment side effects',
+  'ectopic-pregnancy': 'Ectopic',
+  'miscarriage': 'Miscarriage',
+  'termination-of-pregnancy': 'Termination',
+  'pelvic-inflammatory-disease': 'PID',
+  'abnormal-uterine-bleeding': 'Uterine bleeding',
+  'sexual-assault-care': 'Sexual assault',
+  'menstrual-fertility': 'Periods, fertility',
+  'menopause-incontinence': 'Menopause, leakage',
+  'preeclampsia': 'Pre-eclampsia',
+  'eclampsia': 'Eclampsia',
+  'postpartum-haemorrhage': 'PPH',
+  'postpartum-fever': 'Postpartum fever',
+  'preterm-labour': 'Preterm labour',
+  'labour-induction': 'Induction, analgesia',
+  'gestational-diabetes': 'Diabetes in pregnancy',
+  'heart-disease-pregnancy': 'Cardiac pregnancy',
+  'pregnancy-infections': 'Infections in pregnancy',
+  'antenatal-problems': 'Antenatal problems',
+  'acute-agitation': 'Aggression',
+  'alcohol-withdrawal': 'Alcohol withdrawal',
+  'opioid-withdrawal': 'Opioid withdrawal',
+  'substance-withdrawal': 'Other withdrawal',
+  'anxiety-trauma-insomnia': 'Anxiety, insomnia',
+  'depression': 'Depression',
+  'bipolar': 'Bipolar, mania',
+  'psychosis': 'Psychosis',
+  'acute-pancreatitis': 'Pancreatitis',
+  'acute-liver-failure': 'Liver failure',
+  'cirrhosis-ascites': 'Cirrhosis, ascites',
+  'hepatitis-b': 'Hepatitis B',
+  'liver-biliary-sepsis': 'Abscess, cholangitis',
+  'infective-diarrhoea': 'Diarrhoea',
+  'c-difficile': 'C. difficile',
+  'dyspepsia-ulcer': 'Reflux, ulcer',
+  'bowel-other': 'Diverticulitis, IBD',
+  'icu-sepsis': 'Sepsis in ICU',
+  'icu-antibiotics': 'ICU antibiotics',
+  'icu-aki-krt': 'AKI and dialysis',
+  'icu-transfusion': 'Transfusion thresholds',
+  'massive-transfusion': 'Massive transfusion',
+  'icu-analgesia-sedation': 'Sedation and pain',
+  'icu-delirium': 'ICU delirium',
+  'icu-daily-care': 'ICU daily care',
+  'icu-endocrine': 'Thyroid, adrenal ICU',
+  'abdominal-compartment': 'Abdominal compartment',
+  'icu-end-of-life': 'End of life, transfer',
+  'anaemia-iron': 'Anaemia, iron',
+  'anaemia-other': 'B12, haemolysis, aplastic',
+  'haemophilia': 'Haemophilia, VWD',
+  'thrombocytopenia-dic': 'ITP, TTP, DIC',
+  'vte-prophylaxis': 'VTE prophylaxis',
+  'vte-treatment': 'DVT treatment',
+  'vte-pregnancy': 'VTE in pregnancy',
+  'scorpion-spider-sting': 'Scorpion, spider stings',
+  'poisoning-approach': 'Poisoning approach',
+  'salicylate-iron-poisoning': 'Aspirin, iron',
+  'opioid-sedative-poisoning': 'Opioid, sedative',
+  'tca-lithium-theophylline': 'TCA, lithium',
+  'cardiac-drug-inh-poisoning': 'Cardiac drugs, INH',
+  'stimulant-poisoning': 'Cocaine, tik',
+  'household-chemical-poisoning': 'Paraffin, CO, caustic',
+  'toxic-alcohols': 'Methanol, antifreeze',
+  'organophosphate-pesticide': 'Organophosphate',
+  'anticoagulant-poisoning': 'Warfarin overdose',
+  'tia': 'TIA',
+  'subarachnoid-haemorrhage': 'Subarachnoid bleed',
+  'dementia-wernicke': 'Dementia, Wernicke',
+  'epilepsy': 'Epilepsy',
+  'intracranial-pressure': 'Raised ICP',
+  'tb-cryptococcal-meningitis': 'TB / crypto meningitis',
+  'encephalitis-neuro-infections': 'Encephalitis, abscess',
+  'movement-disorders': 'Dystonia, Parkinson',
+  'weakness-cord-myasthenia': 'Cord, myasthenia, MS',
+  'ckd': 'Chronic kidney disease',
+  'ckd-complications': 'CKD anaemia and bone',
+  'glomerular-nephrotic': 'Nephritis, nephrotic',
+  'cystitis-recurrent-uti': 'Cystitis, recurrent UTI',
+  'prostate-bladder': 'Prostate and bladder',
+  'renal-calculi': 'Kidney stones',
+  'adrenal-insufficiency': 'Adrenal crisis',
+  'diabetes-type1': 'Type 1 diabetes, insulin',
+  'diabetic-foot-neuropathy': 'Diabetic foot, neuropathy',
+  'dyslipidaemia': 'Lipids and statins',
+  'pituitary-disorders': 'Pituitary, diabetes insipidus',
+  'adrenal-tumours': 'Phaeo, Conn, Cushing',
+  'art-regimens': 'ART: starting and choosing',
+  'art-monitoring': 'ART monitoring, failure',
+  'art-side-effects': 'ART side effects, liver',
+  'iris': 'IRIS',
+  'hiv-prophylaxis': 'TPT and cotrimoxazole',
+  'cryptococcosis': 'Cryptococcal meningitis',
+  'hiv-opportunistic-other': 'Candida, diarrhoea, CMV, MAC',
+  'kaposi-hiv-kidney': 'Kaposi, HIV kidney',
+  'pep-occupational': 'Needlestick PEP',
+  'sexual-assault': 'Sexual assault',
+  'line-infection': 'Line infection',
+  'wound-catheter-infection': 'Wound / catheter infection',
+  'hospital-acquired-pneumonia': 'Hospital pneumonia',
+  'viral-haemorrhagic-fever': 'Haemorrhagic fever',
+  'wide-complex-tachycardia': 'VT / wide complex',
+  'cardiovascular-risk': 'CV risk, statins, PAD',
+  'cardiac-arrest': 'Cardiac arrest',
+  'post-cardiac-arrest': 'Post arrest care',
+  'rapid-sequence-intubation': 'Rapid sequence intubation',
+  'shock-hypovolaemic': 'Shock: hypovolaemic',
+  'shock-cardiogenic-neurogenic': 'Shock: cardiogenic, other',
+  burns: 'Burns',
+  tuberculosis: 'Tuberculosis',
+  'tuberculosis-resistant': 'Drug-resistant TB',
+  'rheumatic-heart-disease': 'Rheumatic heart disease',
+  'stable-angina': 'Stable angina / post-ACS',
+  'acute-heart-failure': 'Acute heart failure',
+  'chest-pain-acs': 'Chest pain / ACS',
+  'hypertensive-emergency': 'Hypertensive emergency',
+  'acute-wheeze': 'Wheeze / asthma',
+  'upper-gi-bleed': 'Upper GI bleed',
+  crcl: 'Creatinine clearance',
+  corrNa: 'Corrected sodium',
+  corrCa: 'Corrected calcium',
+  adrenaline: 'Adrenaline infusion',
+  tbDose: 'TB tablets',
+  anionGap: 'Anion gap',
+  abcd2: 'ABCD2',
+  nac: 'Acetylcysteine',
+  cefazolin: 'Surgical cefazolin',
+  morphineTitrate: 'Morphine titration',
+  cinRisk: 'Contrast kidney risk',
+  laMax: 'Local anaesthetic max',
+  lipidRescue: 'Lipid rescue',
+  dantrolene: 'Dantrolene',
+  apfel: 'PONV risk',
+  mtxEctopic: 'Methotrexate (ectopic)',
+  gdmInsulin: 'Pregnancy insulin',
+  benzoEquiv: 'Diazepam equivalent',
+  sofa: 'SOFA score',
+  camIcu: 'CAM-ICU-7',
+  ivIron: 'IV iron dose',
+  enoxaparin: 'Enoxaparin',
+  atropineOp: 'Atropine (OP)',
+  ethanolAntidote: 'Ethanol antidote',
+  alteplase: 'Alteplase',
+  waterDeficit: 'Water deficit',
+  osmolality: 'Osmolality',
+  flucytosine: 'Flucytosine dose',
+  pcp: 'Pneumocystis dose',
+  dobutamine: 'Dobutamine infusion',
+  gtn: 'GTN infusion',
+  'wheeze-severity': 'Asthma severity',
+  'dka-k': 'DKA: potassium',
+  'copd-o2': 'COPD: key doses',
+  'ahf-profile': 'Pulmonary oedema: drugs',
+  'hte-targets': 'Hypertension definitions',
+  'ana-order': 'Anaphylaxis: order of actions',
+  'nac-regimen': 'N-acetylcysteine regimen',
+  'ugib-paths': 'GI bleeding: where to look',
+  'hypo-steps': 'Hypoglycaemia: steps',
+  'cap-regimens': 'Pneumonia: antibiotics',
+  'pe-tx': 'VTE treatment options',
+  'sepsis-shock': 'Septic shock: first hour',
+};
+
+function viewLibrary({ savedOnly = false }) {
+  const marks = getMarks();
+  $app.innerHTML = `
+    ${savedOnly ? '<h1>Saved topics</h1>' : `<div class="guides" role="group" aria-label="Choose guide">${Object.entries(GUIDES).map(([k, g]) => `<button data-guide-pick="${k}" aria-pressed="${k === guide}">${g.name}</button>`).join('')}</div><div class="libbar"><input class="search" type="search" id="q" placeholder="Search topic, symptom or drug" autocomplete="off" enterkeyhint="search" aria-label="Search topics" value="${esc(libState.q)}"><select id="spec" aria-label="Specialty"><option value="">All</option>${GUIDES[guide].specialties.filter((sp) => topicsIn(guide).some((t) => t.specialty === sp)).map((sp) => `<option${libState.specialty === sp ? ' selected' : ''}>${esc(sp)}</option>`).join('')}</select></div>
+    <nav class="emerg" aria-label="Emergencies"><h2>Emergencies</h2>${GUIDES[guide].emergencies.filter(([id]) => byId(id)).map(([id, label]) => `<a href="#/topic/${id}">${label}</a>`).join('')}</nav>`}
+    <p class="muted" id="count" aria-live="polite"></p>
+    <ul class="list" id="results"></ul>
+    <div id="others"></div>
+    <div id="sections"></div>
+    ${(() => { const e = editionStatus(GUIDES[guide].edition.updated); return e.stale && !savedOnly ? `<p class="edition stale">${esc(e.text)}</p>` : ''; })()}`;
+  $app.querySelectorAll('[data-guide-pick]').forEach((b) => (b.onclick = () => { setGuide(b.dataset.guidePick); viewLibrary({}); }));
+  const spec = $app.querySelector('#spec');
+  if (spec) spec.onchange = () => { libState.specialty = spec.value || null; paint(); };
+  const input = $app.querySelector('#q');
+  if (input) {
+    input.oninput = () => { libState.q = input.value; paint(); };
+    input.onkeydown = (e) => { if (e.key !== 'Enter' || !input.value.trim()) return; const first = $app.querySelector('#results .item a'); if (first) location.hash = first.getAttribute('href'); };
+  }
+  const list = $app.querySelector('#results');
+  list.onclick = (e) => {
+    const b = e.target.closest('[data-star]'); if (!b) return;
+    toggleMark(b.dataset.star); paint();
+  };
+  let sx = 0, sy = 0, row = null, dx = 0, locked = false;
+  list.addEventListener('touchstart', (e) => { row = e.target.closest('.item'); if (!row) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; locked = false; }, { passive: true });
+  list.addEventListener('touchmove', (e) => {
+    if (!row) return; const mx = e.touches[0].clientX - sx, my = e.touches[0].clientY - sy;
+    if (!locked && Math.abs(my) > Math.abs(mx) && Math.abs(my) > 8) { row = null; return; }
+    if (Math.abs(mx) > 12) locked = true;
+    if (locked) { dx = Math.max(-110, Math.min(0, mx)); row.style.transform = `translateX(${dx}px)`; }
+  }, { passive: true });
+  list.addEventListener('touchend', () => {
+    if (!row) return; const r = row; row = null; r.style.transform = '';
+    if (dx < -80) { const id = r.querySelector('[data-star]')?.dataset.star; if (id) { toggleMark(id); paint(); } }
+  });
+  function paint() {
+    const m = getMarks();
+    const em = $app.querySelector('.emerg'); if (em) em.hidden = Boolean(libState.q || libState.specialty);
+    const wantEm = !savedOnly && libState.specialty === 'Emergency';
+    const found = search(savedOnly ? ALL_TOPICS : topicsIn(guide), savedOnly ? '' : libState.q, { specialty: savedOnly || wantEm ? null : libState.specialty, ids: savedOnly ? m : null });
+    const res = wantEm ? found.filter(isEmergency) : found;
+    $app.querySelector('#count').textContent = savedOnly
+      ? (res.length ? '' : 'No saved topics yet. Tap the star on any topic or tool.')
+      : libState.q || libState.specialty ? `${res.length} topic${res.length === 1 ? '' : 's'}` : '';
+    const row = (t, showSpec) => `<li class="item${isEmergency(t) ? ' is-em' : ''}">
+      <a href="#/topic/${t.id}"><span class="rt"><strong>${esc(SHORT[t.id] || t.title)}</strong>${isEmergency(t) ? '<span class="emtag" aria-label="Emergency">!</span>' : ''}${flowForTopic(t.id) ? '<svg class="flowic" viewBox="0 0 16 16" role="img" aria-label="Has a guided flow"><path d="M9 1 3 9h4l-1 6 7-9H9z"/></svg>' : ''}${showSpec ? `<span class="tag">${esc(t.specialty)}</span>` : ''}</span></a>
+      <button class="star" data-star="${t.id}" aria-pressed="${m.includes(t.id)}" aria-label="${m.includes(t.id) ? 'Remove bookmark' : 'Bookmark'} ${esc(t.title)}">${m.includes(t.id) ? '★' : '☆'}</button></li>`;
+    const browsing = !libState.q && !savedOnly && !libState.specialty;
+    if (browsing) {
+      const order = GUIDES[guide].specialties;
+      list.innerHTML = order.map((sp) => { const g = res.filter((t) => (sp === 'Emergency' ? isEmergency(t) : t.specialty === sp)); return g.length ? `<li class="grp"><h2>${esc(sp)}</h2></li>${g.map((t) => row(t, sp === 'Emergency' && t.specialty !== sp)).join('')}` : ''; }).join('');
+    } else list.innerHTML = res.map((t) => row(t, true)).join('') || '<li class="muted empty">No topic matches. Try a symptom, abbreviation or drug name.</li>';
+    const hits = savedOnly || libState.specialty || guide !== 'adult' ? [] : searchSections(SECTIONS, libState.q);
+    if (hits.length && !res.length) { list.innerHTML = ''; $app.querySelector('#count').textContent = ''; }
+    const others = savedOnly || libState.specialty || libState.q.trim().length < 3 ? [] : Object.keys(GUIDES).filter((g) => g !== guide).map((g) => [g, search(topicsIn(g), libState.q, {}).slice(0, 4)]).filter(([, r]) => r.length);
+    $app.querySelector('#others').innerHTML = others.map(([g, r]) => `<h2 class="sechead">In ${GUIDES[g].name}</h2><ul class="list other" data-guide="${g}">${r.map((t) => `<li class="item"><a href="#/topic/${t.id}"><span class="rt"><strong>${esc(t.title)}</strong></span></a></li>`).join('')}</ul>`).join('');
+    $app.querySelector('#sections').innerHTML = hits.length ? `<h2 class="sechead">In the guideline, not summarised</h2><ul class="list">${hits.map((s) => `<li class="item"><a href="#/section/${s.n}"><span class="rt"><strong>${esc(s.t)}</strong><span class="tag">${s.n}</span></span></a></li>`).join('')}</ul>` : '';
+  }
+  paint();
+  if (savedOnly) $app.append(savedTools());
+  void marks;
+}
+
+// ---- guideline section without a summary ----
+function viewSection(s) {
+  const { file, page } = sectionFile(CHAPTERS, s);
+  $app.innerHTML = `<p class="muted crumb"><span><a href="#/">Library</a> › Guideline section ${s.n}</span></p>
+    <h1>${esc(s.t)}</h1>
+    <p>This app has no summary of this section. Read the original guideline pages.</p>
+    <p><a class="btn primary" href="${file}#page=${page}" target="_blank" rel="noopener">Open original pages</a></p>
+    <p class="muted">Adult Hospital Level STG/EML 2024, section ${s.n}, page ${s.p}. The file is the whole chapter: if it opens at the start, go to page ${page}.</p>
+    ${officialLinks()}`;
+}
+
+// ---- topic ----
+function citeIndex(topic, key = 'main') { return Object.keys(topic.sources).indexOf(key) + 1; }
+
+function figureHtml(id) {
+  const f = FIGURES[id]; if (!f) return '';
+  if (f.kind === 'svg') return `<figure class="fig"><strong>${esc(f.title)}</strong>${f.svg}<figcaption>${esc(f.caption)}</figcaption></figure>`;
+  if (f.kind === 'table') return `<figure class="fig"><strong>${esc(f.title)}</strong><table><thead><tr>${f.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${f.rows.map((r, i) => `<tr>${r.map((c, j) => `<td>${j === r.length - 1 && f.pages?.[i] ? `<a href="${EXCERPTS[f.excerpt].file}#page=${f.pages[i]}" target="_blank" rel="noopener">${esc(c)} (PDF p. ${f.pages[i]})</a>` : hl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table><figcaption>${esc(f.caption)}</figcaption></figure>`;
+  return `<figure class="fig placeholder"><strong>${esc(f.title)}</strong><p class="muted">${esc(f.where)}</p><figcaption>${esc(f.caption)}</figcaption></figure>`;
+}
+
+// Steps that name a medicine and its amount start each medicine on its own line.
+function stepText(st) {
+  const rows = splitDoses(st.t);
+  if (!rows) return hl(st.t);
+  const cap = (s) => s[0].toUpperCase() + s.slice(1);
+  return `<span class="doses">${rows.map((r) => `<span class="rx">${r.pre ? `<span class="when">${hl(r.pre)}</span>` : ''}<b>${esc(cap(r.n))} <span class="amt">${esc(r.d)}</span></b> ${hl(r.m).replace(/\([^()]*\)/g, '<span class="aside">$&</span>')}</span>`).join('')}</span>`;
+}
+
+function stepsHtml(topic, steps) {
+  return `<ol class="steps">${orderedSteps(steps).map((st) => `<li class="${st.urgent ? 'urgent' : ''}">${st.urgent ? '<span class="u-label">Urgent</span>' : ''}${stepText(st)}<button class="cite" data-cite="${st.src || 'main'}" aria-label="Source ${citeIndex(topic, st.src || 'main')} in original guideline">↗</button></li>`).join('')}</ol>`;
+}
+
+function origHtml(topic) {
+  const rows = Object.entries(topic.sources).map(([k, s], i) => `<tr data-src="${k}"><td>§${i + 1}</td><td>Ch ${s.chapterNo}${s.chapter ? `: ${esc(s.chapter)}` : ''}<br><span class="muted">${esc(s.section)}</span></td><td>${s.page ? `${esc(s.page)}<br><span class="muted">PDF p.${s.pdfPage}</span>` : '<span class="badge-warn">n/a</span>'}</td><td>${s.errata?.length ? s.errata.map((e) => esc(e.title)).join('<br>') : 'none listed'}${s.verified ? '' : ' <span class="badge-warn">not in STG text</span>'}</td></tr>`).join('');
+  const first = Object.values(topic.sources)[0];
+  return `<section class="orig" id="orig"><h2>${esc(first.section)}, p.${esc(first.page || '')}</h2>
+    <p><strong>${esc(GUIDES[guideOf(topic)].edition.title)}</strong>, ${esc(GUIDES[guideOf(topic)].edition.edition)}<br><span class="muted">${esc(GUIDES[guideOf(topic)].edition.publisher)}</span></p>
+    ${[...new Map(Object.values(topic.sources).filter((s) => s.newer).map((s) => [s.newer, s])).values()].map((s) => `<p class="newer">Chapter ${s.chapterNo} here is from a newer chapter file (${esc(s.chapterVersion)}) that replaces the edition above. <a href="${s.newer}" target="_blank" rel="noopener">Open it</a></p>`).join('')}
+    <table><thead><tr><th>Ref</th><th>Chapter / section</th><th>Page</th><th>Errata</th></tr></thead><tbody>${rows}</tbody></table>
+    ${EXCERPTS[topic.id] ? `<p><button class="btn primary" id="view-pages">View original pages</button> <a class="btn" href="${EXCERPTS[topic.id].file}" target="_blank" rel="noopener">Open PDF</a></p><p class="muted">Excerpt: ${EXCERPTS[topic.id].pages.length} pages (${Math.round(EXCERPTS[topic.id].bytes / 1024)} KB), cut from the STG. Adapted under the NDoH free, not-for-profit reuse notice.</p><div id="pages"></div>` : ''}</section>`;
+}
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#view-pages')) return;
+  const box = document.querySelector('#pages'); const id = location.hash.split('/')[2]?.split('?')[0];
+  if (!box || !EXCERPTS[id]) return;
+  box.innerHTML = box.innerHTML ? '' : `<iframe class="pdfview" title="Original STG pages" src="${EXCERPTS[id].file}#view=FitH"></iframe>`;
+});
+
+const openOrig = (key) => {
+  location.hash = `#/topic/${location.hash.split('/')[2].split('?')[0]}/guideline?src=${key}`;
+};
+
+function bindReport(topic) {
+  $app.querySelector('#report').onclick = () => {
+    const box = $app.querySelector('#reportbox');
+    if (box.innerHTML) { box.innerHTML = ''; return; }
+    const subject = 'Error report: ' + topic.title;
+    box.innerHTML = `<label for="reporttext">Add what is wrong, then send it to your reviewer. Do not include patient details.</label>
+      <textarea id="reporttext" rows="9"></textarea>
+      <p>${navigator.share ? '<button class="btn primary" id="r-share">Share</button> ' : ''}${FEEDBACK_EMAIL ? '<button class="btn" id="r-mail">Email</button> ' : ''}<button class="btn" id="r-copy">Copy</button> <span class="muted" id="reported" aria-live="polite"></span></p>`;
+    const ta = box.querySelector('textarea');
+    ta.value = reportText({ topic: topic.title, edition: GUIDES[guideOf(topic)].edition.edition, where: location.href });
+    box.querySelector('#r-share')?.addEventListener('click', () => navigator.share({ title: subject, text: ta.value }).catch(() => {}));
+    box.querySelector('#r-mail')?.addEventListener('click', () => { location.href = mailtoHref(FEEDBACK_EMAIL, subject, ta.value); });
+    box.querySelector('#r-copy').onclick = async () => {
+      const done = await copyText(ta.value);
+      box.querySelector('#reported').textContent = done ? 'Copied. Paste it into a message.' : 'Could not copy. Select the text above and copy it.';
+    };
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+}
+
+// Links to the Department of Health originals; these need a signal.
+const officialLinks = (E = GUIDES[guide].edition) => `<p class="official"><a href="${E.url}" target="_blank" rel="noopener">Full guideline (PDF)</a> · <a href="${E.page}" target="_blank" rel="noopener">Health Department page</a></p>`;
+
+function viewGuideline(topic, q) {
+  $app.innerHTML = `${headerHtml(topic, 'guideline')}${origHtml(topic)}
+    ${officialLinks()}
+    <p class="reportrow"><button class="link" id="report">Report an error</button></p><div id="reportbox"></div>`;
+  $app.querySelector('#mark').onclick = () => { toggleMark(topic.id); viewGuideline(topic, q); };
+  $app.querySelectorAll('#orig tr').forEach((r) => r.classList.toggle('hl', Boolean(r.dataset.src) && r.dataset.src === q.get('src')));
+  bindReport(topic);
+}
+
+function headerHtml(topic, active) {
+  const flow = flowForTopic(topic.id);
+  const saved = getMarks().includes(topic.id);
+  return `<p class="muted crumb"><span><a href="#/">Library</a> › ${esc(topic.specialty)}</span><button class="link" id="print" aria-label="Print or save as PDF">Print</button></p>
+    <div class="titlerow"><h1>${esc(topic.title)}</h1><span class="titlebtns"><button class="btn save" id="mark" aria-pressed="${saved}" aria-label="${saved ? 'Remove from saved' : 'Save topic'}">${saved ? '★ Saved' : '☆ Save'}</button></span></div>
+    <nav class="tabs" role="tablist" aria-label="Topic views"><a role="tab" href="#/topic/${topic.id}" aria-selected="${active === 'summary'}">Summary</a>${flow ? `<a role="tab" href="#/topic/${topic.id}/flow" aria-selected="${active === 'flow'}">Guided flow</a>` : ''}<a role="tab" href="#/topic/${topic.id}/guideline" aria-selected="${active === 'guideline'}">Guideline</a></nav>`;
+}
+
+// Same condition in the other guide. Doses can differ between levels of care, so the guide is always named.
+function linkedHtml(topic) {
+  const list = linkedTopics(topic);
+  return list.length ? `<p class="linked">${list.map((t) => `<a href="#/topic/${t.id}" data-guide="${guideOf(t)}"><small>${GUIDES[guideOf(t)].name}</small> ${esc(t.title)}</a>`).join('')}</p>` : '';
+}
+
+function cautionsHtml(id) {
+  const list = CAUTIONS[id];
+  if (!list) return '';
+  return `<div class="caution" role="note" aria-label="Cautions"><h2>⚠ Caution</h2><ul>${list.map((c) => `<li>${hl(c.text)} <span class="muted">STG p. ${c.page}</span>${c.detail ? `<details><summary>${esc(c.detail.label)}</summary>${c.detail.images.map((i) => `<a href="${i}" target="_blank" rel="noopener"><img src="${i}" alt="${esc(c.detail.from)}" loading="lazy"></a>`).join('')}<p class="muted">${esc(c.detail.from)}. Image of the guideline page; tap to enlarge.</p></details>` : ''}</li>`).join('')}</ul></div>`;
+}
+
+function urgentHtml(topic, u, i) {
+  const src = u.src || 'main';
+  const cite = `<button class="cite" data-cite="${src}" aria-label="Source ${citeIndex(topic, src)} in original guideline">↗</button>`;
+  return `<li>${stepText(u)}${cite}</li>`;
+}
+
+function toolLinksHtml(id) {
+  const keys = Object.keys(TOOL_LINKS).filter((k) => TOOL_LINKS[k].includes(id));
+  return keys.length ? `<p class="toollinks">${keys.map((k) => `<a class="btn" href="#/tools?open=${k}">Calculator: ${esc(SHORT[k] || calcs[k].title)}</a>`).join('')}</p>` : '';
+}
+
+function viewTopic(topic, query) {
+  pushRecent(topic.id);
+  const ho = parseHandover(query, location.href.split('#')[0]);
+  const urgent = urgentSteps(topic);
+  const flow = flowForTopic(topic.id);
+  const marks = getMarks();
+  const secKeys = Object.keys(topic.sections).filter((k) => topic.sections[k].some((x) => !x.urgent));
+  $app.innerHTML = `
+    ${ho ? `<div class="banner handover"><strong>Hospital-level guidance.</strong> You came from Adult Primary Care: ${esc(ho.label)}.<br><span class="muted">This page is written for doctors at hospital level and includes drugs, procedures and monitoring that are outside nurse and basic-clinician scope. At clinic level, follow the APC pathway and your referral protocol.</span><div class="actions"><a class="btn primary" href="${esc(ho.back)}">← Back to APC: ${esc(ho.label)}</a></div></div>` : ''}
+    ${headerHtml(topic, 'summary')}
+    <p class="muted lead">${hl(topic.summary)}</p>
+    ${linkedHtml(topic)}
+    ${cautionsHtml(topic.id)}
+    ${urgent.length ? `<div class="banner urgent" role="region" aria-label="Urgent actions"><h2>Urgent actions first</h2><ul class="todo">${urgent.map((u, i) => urgentHtml(topic, u, i)).join('')}</ul></div>` : ''}
+    ${toolLinksHtml(topic.id)}
+    <div id="acc">${secKeys.map((k) => { const rest = topic.sections[k].filter((x) => !x.urgent); const on = k === 'management'; return `<section class="acc"><button id="b-${k}" aria-expanded="${on}" aria-controls="p-${k}" data-sec="${k}">${SECTION_LABELS[k]}</button><div class="body" id="p-${k}" role="region" aria-labelledby="b-${k}" ${on ? '' : 'hidden'}>${stepsHtml(topic, rest)}</div></section>`; }).join('')}</div>
+    ${(topic.figures || []).map(figureHtml).join('')}
+    <p class="printsrc">Source: ${esc(GUIDES[guideOf(topic)].edition.title)}, ${esc(GUIDES[guideOf(topic)].edition.edition)}, ${esc(Object.values(topic.sources)[0].section)}.</p>
+    <p class="reportrow"><button class="link" id="report">Report an error</button></p><div id="reportbox"></div>`;
+  const open = (key) => secKeys.forEach((k) => {
+    const on = k === key;
+    $app.querySelector(`#b-${k}`).setAttribute('aria-expanded', String(on));
+    $app.querySelector(`#p-${k}`).hidden = !on;
+  });
+  $app.querySelector('#acc').onclick = (e) => {
+    const b = e.target.closest('[data-sec]'); if (!b) return;
+    const isOpen = b.getAttribute('aria-expanded') === 'true';
+    open(isOpen ? null : b.dataset.sec); // opening one closes the others
+  };
+  $app.querySelector('#mark').onclick = () => { toggleMark(topic.id); viewTopic(topic, query); };
+  $app.onclick = (e) => { const c = e.target.closest('[data-cite]'); if (c) openOrig(c.dataset.cite); };
+  bindReport(topic);
+}
+
+// ---- guided flow ----
+let fs = null; // {flowId, answers, editing}
+var keepFlow = false;
+function viewFlow(topic, q) {
+  const flow = flowForTopic(topic.id);
+  if (!flow) return (location.hash = `#/topic/${topic.id}`);
+  if (!(keepFlow && fs?.flowId === flow.id)) { // otherwise start a flow fresh on entry
+    fs = { flowId: flow.id, answers: {}, editing: null, error: '' };
+  }
+  paintFlow(topic, flow);
+}
+
+function paintFlow(topic, flow) {
+  const r = walk(flow, fs.answers);
+  const cur = fs.editing || r.currentId;
+  const node = cur ? flow.nodes[cur] : null;
+  const trail = r.path.map((p) => {
+    const n = flow.nodes[p.nodeId];
+    return `<li><span><span class="q">${esc(n.title)}</span><br><span class="a">${esc(p.label)}</span></span><button class="link" data-edit="${p.nodeId}" aria-label="Change answer: ${esc(n.title)}">Change</button></li>`;
+  }).join('');
+  let body = '';
+  if (node) {
+    const prev = fs.answers[cur];
+    if (node.type === 'choice') {
+      body = `<div class="card"><h2>${esc(node.title)}</h2><p>${esc(node.prompt)}</p><div class="opts">${node.options.map((o) => `<button class="opt ${/unsure|unknown/.test(o.id) ? 'uncertain' : ''}" data-ans="${o.id}" aria-pressed="${prev === o.id}">${esc(o.label)}</button>`).join('')}</div></div>`;
+    } else {
+      body = `<div class="card"><h2>${esc(node.title)}</h2><p>${esc(node.prompt)}</p><form class="numrow" id="numf"><label>${esc(node.unit || 'Value')} <input id="num" inputmode="decimal" type="number" step="any" min="${node.min}" max="${node.max}" value="${typeof prev === 'number' ? prev : ''}"></label><button class="btn primary" type="submit">Continue</button><button class="btn" type="button" data-ans="unknown">Don't know</button></form><div class="err" role="alert">${esc(fs.error)}</div></div>`;
+    }
+  } else if (r.outcome) {
+    const o = r.outcome;
+    body = `<div class="card ${o.urgent ? 'urgent' : ''}"><h2>${esc(o.title)}</h2><p><strong>${esc(o.lead)}</strong></p>${cautionsHtml(topic.id)}${visibleBlocks(o, r.path).map((b) => `${b.title ? `<h3>${esc(b.title)}</h3>` : ''}${stepsHtml(topic, b.steps)}`).join('')}<div class="actions"><button class="btn primary" id="copy">Copy summary</button><button class="btn" id="reset">Start over</button></div><p class="muted" id="copied" aria-live="polite"></p></div>`;
+  }
+  $app.innerHTML = `${headerHtml(topic, 'flow')}
+    ${trail ? `<div class="flowbar"><button class="btn" id="reset-top">↺ Reset flow</button></div>` : ''}<ol class="trail">${trail}</ol>${body}`;
+  $app.querySelector('#mark').onclick = () => { toggleMark(topic.id); paintFlow(topic, flow); };
+  $app.querySelectorAll('[data-edit]').forEach((b) => (b.onclick = () => { fs.editing = b.dataset.edit; fs.error = ''; paintFlow(topic, flow); }));
+  const answer = (v) => {
+    try { fs.answers = setAnswer(flow, fs.answers, cur, v); fs.editing = null; fs.error = ''; } catch { fs.error = 'Enter a number from ' + flow.nodes[cur].min + ' to ' + flow.nodes[cur].max + ', or choose Don\'t know.'; }
+    paintFlow(topic, flow);
+    $app.querySelector('.card')?.scrollIntoView({ block: 'nearest' });
+  };
+  $app.querySelectorAll('[data-ans]').forEach((b) => (b.onclick = () => answer(b.dataset.ans)));
+  $app.querySelector('#numf')?.addEventListener('submit', (e) => { e.preventDefault(); const raw = $app.querySelector('#num').value; answer(raw === '' ? NaN : Number(raw)); });
+  $app.querySelector('#reset-top')?.addEventListener('click', () => { fs.answers = {}; fs.editing = null; fs.error = ''; paintFlow(topic, flow); });
+  $app.querySelector('#copy')?.addEventListener('click', async () => {
+    const text = caseSummary({ topic: topic.title, edition: GUIDES[guideOf(topic)].edition.edition, outcome: r.outcome,
+      path: r.path.map((p) => ({ q: flow.nodes[p.nodeId].title, a: p.label })),
+      blocks: [...(CAUTIONS[topic.id] ? [{ title: 'Caution', steps: CAUTIONS[topic.id].map((c) => c.text) }] : []), ...visibleBlocks(r.outcome, r.path).map((b) => ({ title: b.title, steps: orderedSteps(b.steps).map((s) => s.t) }))] });
+    const done = await copyText(text);
+    $app.querySelector('#copied').textContent = done ? 'Copied. Paste into your note or message.' : 'Could not copy on this device.';
+  });
+  $app.querySelector('#reset')?.addEventListener('click', () => { fs.answers = {}; fs.editing = null; paintFlow(topic, flow); });
+  $app.onclick = (e) => { const c = e.target.closest('[data-cite]'); if (c) openOrig(c.dataset.cite); };
+}
+
+// ---- cases, about ----
+// Two choices show as buttons, longer fixed lists as a drop-down, everything else as a number.
+function calcField([f, label, unit, choices]) {
+  const score = f !== 'drug' && f !== 'rf';
+  if (choices?.length === 2) return `<div class="choice"><span>${esc(label)}</span><span class="seg" role="radiogroup" aria-label="${esc(label)}">${choices.map(([v, t]) => `<label><input type="radio" name="${f}" value="${v}"><span>${esc(t)}</span></label>`).join('')}</span></div>`;
+  if (choices) return `<label class="pick">${esc(label)}<select name="${f}"><option value="">Choose</option>${choices.map(([v, t]) => `<option value="${v}">${score ? `${v} · ` : ''}${esc(t)}</option>`).join('')}</select></label>`;
+  return `<label>${esc(label)} <span class="muted">${esc(unit)}</span><input name="${f}" inputmode="decimal" type="number" step="any" min="0"></label>`;
+}
+
+const TOOL_KEY = 'ahc.toolFavs';
+const getToolFavs = () => { try { return JSON.parse(localStorage.getItem(TOOL_KEY) || '[]'); } catch { return []; } };
+
+// Every calculator and own-work reference table, in the order Tools lists them.
+function toolItems() {
+  const calcCard = (k, c) => `<details class="refcard" name="tool"><summary>${esc(SHORT[k] || c.title)}</summary><form class="calc" data-calc="${k}" autocomplete="off">
+    ${c.fields.map(calcField).join('')}
+    <output class="calc-out" aria-live="polite">Enter values</output>${c.notes ? `<ul class="calc-notes">${c.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}<p class="muted src">Basis: ${esc(c.source)}</p></form></details>`;
+  return [
+    ...CALC_GROUPS.flatMap((g) => Object.entries(calcs).filter(([, c]) => c.group === g).map(([k, c]) => ({ key: `c:${k}`, group: g, title: c.title, html: calcCard(k, c) }))),
+    ...Object.entries(FIGURES).filter(([, f]) => f.kind !== 'placeholder' && f.permission === 'own-work').map(([id, f]) => ({ key: `r:${id}`, group: 'Reference tables', title: f.title, html: `<details class="refcard" name="tool"><summary>${esc(SHORT[id] || f.title)}</summary>${figureHtml(id)}</details>` })),
+  ];
+}
+
+// A card with its star. Starring saves, then lets the page rearrange itself.
+function toolRow(item, favs, changed) {
+  const el = document.createElement('div');
+  el.className = 'toolrow';
+  el.innerHTML = `${item.html}<button class="star" aria-label="Favourite ${esc(item.title)}"></button>`;
+  const star = el.lastElementChild;
+  const show = () => { const on = favs.has(item.key); star.textContent = on ? '★' : '☆'; star.setAttribute('aria-pressed', on); };
+  show();
+  star.onclick = () => {
+    if (!favs.delete(item.key)) favs.add(item.key);
+    localStorage.setItem(TOOL_KEY, JSON.stringify([...favs]));
+    show();
+    changed();
+  };
+  const form = el.querySelector('.calc');
+  form?.addEventListener('input', () => {
+    form.querySelector('output').textContent = calcs[form.dataset.calc].run(Object.fromEntries(new FormData(form))) ?? 'Enter values';
+  });
+  return el;
+}
+
+function savedTools() {
+  const favs = new Set(getToolFavs());
+  const section = document.createElement('section');
+  section.innerHTML = '<h2>Saved tools</h2>';
+  const hideIfEmpty = () => { section.hidden = !section.querySelector('.toolrow'); };
+  toolItems().filter((i) => favs.has(i.key)).forEach((i) => {
+    const el = toolRow(i, favs, () => { el.remove(); hideIfEmpty(); });
+    section.append(el);
+  });
+  hideIfEmpty();
+  return section;
+}
+
+function viewTools(tab, openKey) {
+  const refs = tab === 'ref';
+  const favs = new Set(getToolFavs());
+  const items = toolItems().filter((i) => i.key.startsWith(refs ? 'r:' : 'c:'));
+  const groups = [...new Set(items.map((i) => i.group))];
+  $app.innerHTML = `<h1>Tools</h1>
+  ${guide === 'adult' ? '' : `<p class="newer">These calculators and tables are from the Adult hospital guide and its doses. ${guide === 'paeds' ? 'Do not use them for children.' : 'They are not primary care guidance.'}</p>`}<nav class="tabs" role="tablist" aria-label="Tool type"><a role="tab" href="#/tools" aria-selected="${!refs}">Calculators</a><a role="tab" href="#/tools/ref" aria-selected="${refs}">Reference</a></nav>
+  ${refs ? '' : '<p class="muted">Calculators work from the guideline figures named under each one. Check every result before prescribing. Not yet checked by a clinician.</p>'}
+  <section id="favs"><h2>Favourites</h2><div></div></section>
+  ${groups.map((g) => `<section data-group="${esc(g)}"><h2>${esc(g)}</h2><div></div></section>`).join('')}`;
+  // Rows are moved, not redrawn, so typed calculator values survive starring.
+  const place = () => {
+    rows.forEach((r) => $app.querySelector(favs.has(r.key) ? '#favs div' : `[data-group="${CSS.escape(r.group)}"] div`).append(r.el));
+    $app.querySelectorAll('section').forEach((s) => (s.hidden = !s.lastElementChild.children.length));
+  };
+  const rows = items.map((i) => ({ ...i, el: toolRow(i, favs, () => place()) }));
+  place();
+  const card = rows.find((r) => r.key === `c:${openKey}`)?.el;
+  if (card) { card.querySelector('details').open = true; requestAnimationFrame(() => card.scrollIntoView({ block: 'start' })); }
+}
+
+function viewAbout() {
+  const TOPICS = topicsIn(guide), EDITION = GUIDES[guide].edition;
+  const rows = TOPICS.flatMap((t) => Object.entries(t.sources).map(([k, s]) => ({ t, k, s })));
+  const unver = rows.filter((r) => !r.s.verified).length;
+  $app.innerHTML = `<h1>Sources and review</h1>
+    <div class="banner urgent"><h2>Review status</h2><ul><li>All ${TOPICS.length} topics are drafts. None has been reviewed by an independent clinician.</li><li>Wording of all ${TOPICS.length} topics was reconciled by the app authors with the ${esc(EDITION.edition)}. ${unver} of ${rows.length} source rows are author notes not found in the STG text (shown as unverified).</li></ul></div>
+    <h2>Official guideline</h2>${officialLinks(EDITION)}<h2>Guideline edition</h2><p>${esc(editionStatus(EDITION.updated).text)}</p><p>${esc(EDITION.title)}<br>${esc(EDITION.edition)}<br>Updates / errata recorded: ${EDITION.updates.length || 'none yet'}</p>
+    <h2>Reuse permissions</h2><ul>${REUSE.filter((r) => !r.item.includes("APC")).map((r) => `<li><strong>${esc(r.item)}</strong>: ${esc(r.status)}. ${esc(r.note)}</li>`).join('')}</ul>`;
+}
+
+route();

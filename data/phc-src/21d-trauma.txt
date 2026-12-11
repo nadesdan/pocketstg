@@ -1,0 +1,37 @@
+= phc-burns-referral | Burns: when to refer | Emergency | 21.3.2 | em
+~ burn referral criteria | burn
+> Refer by age, depth, area, site and mechanism.
+x burns
+E! Under 1 year: all. Age 1–2 years: burns over 5%.
+E! Full thickness of any size; partial thickness over 10%.
+E! Face, hands, feet, genitalia, perineum or major joints; circumferential limb or chest.
+E! Electrical, lightning, severe chemical or inhalation injury.
+E! Other trauma, complicating medical disorder, suspected child abuse or septic burn.
+
+= phc-poisoning | Poisoning and overdose | Emergency | 21.3.3 | em
+~ overdose; organophosphate; opioid; paracetamol | took tablets; pinpoint pupils; reduced consciousness
+> Airway and breathing first, decontaminate, charcoal only if safe, specific antidotes, phone poisons helpline.
+x poisoning-approach opioid-sedative-poisoning paracetamol-overdose organophosphate-pesticide
+A! Airway, ventilation, shock. Record pulse, BP, consciousness, pupils, breathing and oxygenation. Bring containers.
+M! Skin: wash with soap and water wearing protection. Eyes: irrigate 15 to 20 minutes. Fumes: move to fresh air.
+M! Activated charcoal only if the airway is protected and within 1 hour: adult 50 g in 100 mL water; child 1 g/kg.
+M! No charcoal for paraffin or petrol, corrosives, alcohols, iron, lithium and others listed in the guideline.
+M! Organophosphate: atropine IV 2 mg (child 0.05 mg/kg); reassess in 3 to 5 minutes and double until secretions dry.
+M! Opioid with poor breathing: bag-valve-mask with oxygen; naloxone 0.4 mg IV or IM (child 0.1 mg/kg), repeat every 2 to 3 minutes with rising doses, up to 10 mg.
+M! Carbon monoxide: 100% oxygen by non-rebreather mask.
+M Paracetamol 200 mg/kg or 10 g, whichever is less: refer urgently for a level at 4 hours or later; if delayed, N-acetylcysteine 140 mg/kg oral, then 70 mg/kg 4 hourly for seventeen doses.
+E! Refer all intentional overdoses, all symptomatic patients and children with likely toxicity.
+A Poisons Information Helpline 0861 555 777, 24 hours.
+
+= phc-pep-occupational | PEP after occupational exposure | HIV | 21.3.6.1
+~ needlestick; PEP | needle injury; blood splash
+> Start HIV PEP at once, within 72 hours; manage hepatitis B by vaccine and antibody status.
+x pep-occupational
+M! Start HIV PEP immediately, within 72 hours; do not wait for confirmatory tests. Avoid starting after 7 days.
+A No PEP for intact skin, HIV-negative source without seroconversion illness, or an HIV-positive health worker.
+M! TDF 300 mg, 3TC 300 mg and DTG 50 mg once daily for 4 weeks (TDF only if eGFR above 50).
+M DTG not tolerated: TDF plus FTC 200 mg plus atazanavir/ritonavir 300/100 mg daily.
+M TDF contraindicated: AZT 300 mg and 3TC 150 mg, both 12 hourly.
+M Hepatitis B, source positive or unknown and worker unvaccinated or antibody below 10: HBIG 500 units IM plus vaccine.
+A Source: HIV, hepatitis B surface antigen, hepatitis C, syphilis. Worker: baseline, then 2 weeks, 6 weeks and 4 months.
+F Condoms for 4 months. Document the exposure for compensation.

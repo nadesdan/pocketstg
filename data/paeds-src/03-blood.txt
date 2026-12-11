@@ -1,0 +1,109 @@
+= paed-blood-products | Blood products: doses | Blood | 3.0
+~ transfusion; packed cells; platelets; plasma | transfusion volume
+> Volumes per kg for red cells, platelets and plasma.
+x anaemia-other phc-anaemia
+M Packed cells (mL) = 4 × weight × desired haemoglobin rise.
+M Platelets 5–10 mL/kg for ordering; give the whole unit.
+M Plasma 15 mL/kg; cryoprecipitate 1 unit per 10 kg.
+
+= paed-aplastic-anaemia | Aplastic anaemia | Blood | 3.1
+~ pancytopenia; Fanconi | pallor; bruising; infections
+> Sparing transfusion; treat fever as febrile neutropenia; refer.
+x anaemia-other febrile-neutropenia
+M Transfuse for symptoms, usually Hb under 7; leucodepleted products.
+M Active bleeding: platelets 20 mL/kg over 15–30 minutes.
+M! Fever: cultures, then ceftriaxone 50 mg/kg twice daily plus gentamicin 6 mg/kg daily.
+M After 48 hours: piperacillin-tazobactam 100 mg/kg 8 hourly.
+E All suspected.
+
+= paed-haemolytic-anaemia | Haemolytic anaemia and thalassaemia | Blood | 3.2
+~ G6PD; spherocytosis; autoimmune | pallor; jaundice; big spleen
+> Investigate before transfusing.
+x anaemia-other
+A Take Coombs and haemolysis tests before transfusion.
+M Warm autoimmune: prednisone 2 mg/kg a day at least 4 weeks (specialist).
+M Chronic haemolysis: folic acid daily.
+M After splenectomy: phenoxymethylpenicillin 12 hourly (125 mg under 5, 250 mg over).
+M@3.2.1 Thalassaemia major: regular transfusion.
+E All, with paediatrician.
+
+= paed-sickle-cell | Sickle cell disease | Blood | 3.2.2
+~ vaso-occlusive crisis; sequestration | painful hands and feet; bone pain
+> Fluids and analgesia; antibiotic for any fever.
+x sickle-cell
+M! Sequestration or aplastic crisis: red cells 15 mL/kg.
+M! Temperature 38 or more: ceftriaxone 50–80 mg/kg daily.
+M Pain: paracetamol 15 mg/kg 6 hourly and ibuprofen 10 mg/kg 8 hourly.
+M Hydroxyurea 15 mg/kg, up to 35 mg/kg a day.
+F Penicillin prophylaxis indefinitely, plus vaccines.
+E! Stroke, acute chest syndrome, severe crisis.
+
+= paed-megaloblastic | Megaloblastic anaemia | Blood | 3.3
+~ folate; vitamin B12 | pallor; high MCV
+> Replace folate or B12; exclude leukaemia.
+x phc-anaemia
+M Folate deficiency: folic acid 5 mg daily.
+M B12: 100 mcg IM monthly, with folate.
+E All except clear dietary folate deficiency.
+
+= paed-iron-deficiency | Iron deficiency and chronic disease anaemia | Blood | 3.4
+~ microcytic anaemia | pallor; pica; tiredness
+> Iron 3 mg/kg twice daily; deworm.
+x phc-anaemia anaemia-iron
+M Elemental iron 3 mg/kg 12 hourly with meals.
+F Expect Hb up 2 g/dL in 3 weeks; continue 3–4 weeks after normal.
+M Deworm: mebendazole 500 mg once over 2 years; 100 mg 12 hourly 3 days at 1–2 years.
+M Preterm: iron 2 mg/kg daily from day 15 to 1 year.
+M@3.5 Chronic disease: treat cause; defer iron until controlled.
+E No response.
+
+= paed-haemophilia | Haemophilia | Emergency | 3.6 | em
+~ factor VIII; factor IX | joint bleed; bruising
+> Factor first; no IM injections or NSAIDs.
+x haemophilia
+A! Pain or tingling in a joint means bleeding.
+A! No IM injections, aspirin, NSAIDs, joint aspiration or femoral stabs.
+M!@3.6.1 Factor VIII: minor 20–40 units/kg; major 40–50 units/kg.
+M!@3.6.2 Factor IX: minor 50 units/kg; major 50–80 units/kg.
+M! No factor: freeze-dried plasma 20 mL/kg.
+M Mouth bleeds: tranexamic acid 15–25 mg/kg 6–8 hourly; not with haematuria.
+M@3.6.1 Prophylaxis: 25 units/kg twice weekly.
+E All, to a haemophilia centre.
+
+= paed-von-willebrand | Von Willebrand disease | Blood | 3.7
+~ VWD | nose bleeds; easy bruising; menorrhagia
+> Pressure, tranexamic acid, factor for bleeds.
+x haemophilia
+M Bleeding: von Willebrand-containing factor VIII 50 units/kg.
+M Mucosal: tranexamic acid 25 mg/kg 6–8 hourly.
+A No aspirin or NSAIDs.
+E All suspected.
+
+= paed-itp | Immune thrombocytopenia | Blood | 3.9
+~ ITP | petechiae; bruising in a well child
+> Mostly self-limiting.
+x thrombocytopenia-dic
+A Big spleen, nodes or bone pain argue against it; marrow before steroids.
+M Active bleeding: prednisone 4 mg/kg daily for 4 days.
+M! Life-threatening: methylprednisolone 30 mg/kg (max 1 g) daily 3 days, then platelets 5–10 mL/kg.
+M@3.13.1 With HIV: same, and start ART.
+E Atypical, severe bleeding or not resolved by 6–12 months.
+
+= paed-hus-dic | HUS, TTP and DIC | Emergency | 3.10 | em
+~ haemolytic uraemic syndrome; coagulopathy | bleeding; dysentery; no urine
+> Plasma support and early referral.
+x phc-dysentery
+M!@3.10 HUS/TTP: plasma 30 mL/kg a day in 3–4 doses (specialist).
+M!@3.11 DIC: treat cause; plasma 15 mL/kg if INR or PTT abnormal.
+M@3.11 Low fibrinogen: cryoprecipitate 1 unit per 10 kg.
+M@3.11 Platelets only if bleeding.
+E! HUS: transfer early.
+
+= paed-vte | Venous thromboembolism | Blood | 3.12
+~ DVT; thrombosis; embolism | swollen limb; sudden breathlessness
+> Image, anticoagulate, overlap with warfarin.
+x pulmonary-embolism paed-prosthetic-valve
+M Enoxaparin 1 mg/kg 12 hourly.
+M Or heparin bolus 75–100 units/kg, then 20 units/kg/hour (term neonate 28).
+M Warfarin 0.1 mg/kg daily from day 1; INR 2–3 for 3–6 months.
+E All.

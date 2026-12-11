@@ -1,0 +1,10 @@
+apc
+guidelines
+shots
+data/phc-src
+data/paeds-src
+test
+tools
+.claude
+.tokensave
+*.md

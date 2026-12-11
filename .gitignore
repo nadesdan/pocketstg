@@ -1,0 +1,10 @@
+guidelines/
+.tokensave/
+node_modules/
+
+.vercel
+.env*
+
+# guideline PDFs are never committed; tools/ rebuilds the excerpts from guidelines/
+*.pdf
+.claude/scheduled_tasks.lock

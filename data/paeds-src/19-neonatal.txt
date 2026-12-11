@@ -1,0 +1,183 @@
+= paed-neonatal-resus | Newborn resuscitation | Emergency | 19.1 | em
+~ birth asphyxia | baby not breathing at birth; floppy
+> Ask: good tone, breathing well, heart rate over 100? Reassess every 30 seconds.
+x phc-neonatal-resus
+M! Start oxygen at 21% (32 weeks and over), 21–30% (28–31 weeks), 30% (under 28).
+M! Heart rate under 60 or asystole: adrenaline 1:10 000 0.1 mL/kg IV, up to three times.
+M! Hypovolaemia: sodium chloride 0.9% 10–20 mL/kg over 5–10 minutes.
+M Maternal opioid and apnoea: naloxone 0.1 mg/kg.
+M Hypoglycaemia: 10% dextrose 2.5–5 mL/kg.
+M Consider stopping after 10 minutes of unresponsive asystole, or poor response over 20 minutes with pneumothorax and hernia excluded.
+E Neonatal high care after successful resuscitation.
+
+= paed-jaundice | Neonatal jaundice | Neonatal | 19.2.1
+~ hyperbilirubinaemia; phototherapy; kernicterus | yellow baby
+> Jaundice in the first 24 hours is pathological; treat by the chart.
+A! Pathological: first 24 hours, rise over 85 micromol/L a day, conjugated 30 or more or over 20% of total, ill baby, pale stools.
+A Prolonged: over 14 days term or 21 days preterm; check thyroid, urine, syphilis, galactosaemia.
+M@19.2.1.1 Phototherapy by the chart for age in hours and gestation; cover eyes; lights no higher than 45 cm.
+M@19.2.1.1 Stop when 50 micromol/L below the starting line; recheck about 6 hourly.
+M!@19.2.1.1 Rh or ABO haemolysis rising fast: immunoglobulin 500 mg/kg over 1 hour (with specialist).
+M@19.2.1.1 Rh-negative mother: anti-D 100 mcg within 72 hours.
+E@19.2.1.2 Conjugated over 20% of total beyond 2 weeks; biliary atresia surgery before 60 days.
+E@19.2.1.3 Exchange level, unexplained, or not improving.
+
+= paed-resp-distress | Respiratory distress in the newborn | Emergency | 19.2.2 | em
+~ RDS; hyaline membrane; surfactant; CPAP | grunting; fast breathing; recession
+> Warmth, saturation 90–95%, CPAP, surfactant, antibiotics.
+A Two of: rate 60 or more, grunting, recession, central cyanosis.
+M! Oxygen to saturation 90–95%; keep warm; handle little; glucose 2.6 or more.
+M! CPAP 4–6 cm water if saturation not held on 60% oxygen with good drive (exclude pneumothorax).
+M Surfactant deficiency: surfactant 100 mg/kg by tube, then CPAP.
+M Day 1 fluids 60–80 mL/kg; bolus saline 10–20 mL/kg (preterm 10) if needed.
+M Hypotension: dopamine 5–15 mcg/kg/minute.
+M Suspected infection: ampicillin 50 mg/kg (interval by age) plus gentamicin 5 mg/kg (36 hourly under 32 weeks).
+E Respiratory failure or no improvement.
+
+= paed-preterm | Preterm and small-for-age infant care | Neonatal | 19.3
+~ prematurity; low birth weight; UGA | small baby
+> Warmth, kangaroo care, glucose, feeds, supplements.
+x phc-sick-neonate
+M Keep temperature 36.5–37.5; kangaroo care when stable.
+M Fluids mL/kg a day: 70 (day 1), 90, 110, 130, then 150.
+M Vitamin K 0.5–1 mg IM at birth; immunise by chronological age.
+M Elemental iron 2–4 mg/kg a day from week 3, with vitamin D and A.
+M@19.9 Underweight for age: heel prick glucose at least 2 hourly.
+F Discharge when well, feeding, warm and usually over 1.8 kg.
+E Eye and hearing checks if under 1.5 kg, under 32 weeks, or long oxygen.
+
+= paed-nec | Necrotising enterocolitis | Emergency | 19.3.1 | em
+~ NEC | distended abdomen; bloody stools; feed intolerance
+> Nil by mouth, drain, triple antibiotics, surgical referral.
+M! Nil by mouth 72 hours (suspected) or at least 7 days (confirmed); gastric drainage; parenteral nutrition.
+M! Ampicillin 50 mg/kg (interval by age) plus gentamicin 5 mg/kg daily for 7 days.
+M! Add metronidazole 15 mg/kg load, then 7.5 mg/kg 12 hourly (8 hourly from 4 weeks).
+M Shock or coagulopathy: plasma 20 mL/kg over 2 hours; dopamine 5–15 mcg/kg/minute.
+M Tense free air or fluid: peritoneal drain before transfer.
+E All confirmed cases; perforation or deterioration.
+
+= paed-pda | Patent ductus arteriosus, preterm | Neonatal | 19.3.2
+~ PDA | murmur; bounding pulses
+> Restrict fluid; ibuprofen or paracetamol with specialist advice.
+M Fluids 80% of maintenance; haemoglobin 13 or more.
+M Failure: furosemide 1 mg/kg a day.
+M Under 14 days old: ibuprofen 10 mg/kg then two doses of 5 mg/kg 24 hours apart.
+M Or paracetamol 15 mg/kg 6 hourly for 5 days.
+A No ibuprofen if platelets under 50 000, bleeding, renal impairment, high bilirubin or duct-dependent heart disease.
+E Complications, failed closure, symptomatic term babies.
+
+= paed-apnoea | Neonatal apnoea | Neonatal | 19.3.4
+~ apnoea of prematurity; caffeine | baby stops breathing
+> Look for a cause; caffeine for preterm apnoea.
+A Pause over 20 seconds, or shorter with cyanosis or heart rate under 100.
+M Stimulate; prone; CPAP 4–6 cm water; saturation 90–95%.
+M Preterm only: caffeine citrate 20 mg/kg load, then 5 mg/kg a day.
+M No caffeine: aminophylline 8 mg/kg then 1.5–3 mg/kg 8 hourly.
+F Continue until apnoea free for 7 days.
+E Recurrent life-threatening episodes.
+
+= paed-neonatal-heart-failure | Heart failure in the newborn | Cardiovascular | 19.4.1
+~ cardiac failure | poor feeding; sweating; fast breathing
+> Treat shock first; furosemide; check femoral pulses.
+x paed-resp-distress
+M Fluids 75% of requirement; tube feed.
+M Furosemide 1–3 mg/kg a day, with or without spironolactone 1–3 mg/kg daily.
+M Inotrope: dobutamine 2.5–15 mcg/kg/minute.
+M! Pulmonary oedema: oxygen, furosemide 1–3 mg/kg IV; then morphine 0.1 mg/kg; ventilate.
+M Captopril 0.2 mg/kg 8–12 hourly only with paediatric advice and no outflow obstruction.
+E All, after stabilising.
+
+= paed-cyanotic-newborn | Cyanotic heart disease in the newborn | Emergency | 19.4.2 | em
+~ duct dependent lesion; prostaglandin | blue baby without distress
+> Keep the duct open and refer.
+A Hyperoxia test: PaO2 under 100 mmHg suggests heart or severe lung disease.
+M! Duct-dependent: alprostadil 0.05–0.1 mcg/kg/minute (specialist advice).
+M! Or dinoprostone by tube 0.125 mg 1–2 hourly (under 2.5 kg) or 0.25 mg hourly.
+M! Aim saturation just above 75%; watch for apnoea, hypotension and seizures.
+E! All.
+
+= paed-neonatal-sepsis | Neonatal sepsis and meningitis | Emergency | 19.5.2 | em
+~ septicaemia; GBS | unwell baby; temperature; not feeding
+> Culture, then ampicillin and gentamicin.
+x phc-sick-neonate
+M! Gentamicin 5 mg/kg (36 hourly under 32 weeks, else 24) plus ampicillin 50 mg/kg (interval by age), 5–7 days.
+M Deteriorating, no culture: piperacillin/tazobactam 50–100 mg/kg plus amikacin 15 mg/kg daily, 7 days.
+M Fungal: amphotericin B 1–1.5 mg/kg daily for 14 days.
+M Hypotension (under 60/40 term, 50/35 preterm): dopamine 5–15 mcg/kg/minute.
+M!@19.5.1 Meningitis: cefotaxime 50 mg/kg (interval by age) 21 days plus ampicillin 14 days.
+M@19.5.3 Group B streptococcus: ampicillin 10 days (14 for meningitis, with gentamicin 5 days).
+E Complications or no response.
+
+= paed-congenital-syphilis | Early congenital syphilis | Neonatal | 19.5.4
+~ syphilis | rash on palms; snuffles; large liver
+> Notifiable; penicillin; treat the parents.
+x phc-syphilis-pregnancy
+M Well baby, mother untreated, part treated or unknown: benzathine penicillin 50 000 units/kg IM once.
+M Symptomatic: procaine penicillin 50 000 units/kg daily or benzylpenicillin 50 000 units/kg 12 hourly, 10 days.
+M! Never give benzathine or procaine penicillin IV.
+F Repeat RPR at 3 months until negative; retreat if titre fall is under 4-fold.
+
+= paed-neonatal-exposures | Neonatal tetanus and hepatitis B exposure | Neonatal | 19.5.7
+~ HBV prophylaxis; tetanus neonatorum | mother hepatitis B positive; trismus
+> Immunoglobulin and vaccine within 12 hours for hepatitis B exposure.
+M Mother HBsAg positive: hepatitis B immunoglobulin 200 IU and vaccine within 12 hours.
+F Check surface antigen and antibody at 9–12 months.
+E@19.5.5 Suspected neonatal tetanus: phone for advice and refer urgently.
+
+= paed-hie | Hypoxic-ischaemic encephalopathy | Emergency | 19.6.1 | em
+~ HIE; birth asphyxia; cooling | low Apgar; encephalopathy
+> Cooling must start within 6 hours; restrict fluid; control seizures.
+A 36 weeks or more with Apgar under 5 at 10 minutes, pH under 7, or long resuscitation, plus encephalopathy.
+M! Moderate HIE: cool to 33.5–34.5 for 72 hours, started within 6 hours; rewarm 0.5 an hour.
+A No cooling if under 2 kg, under 36 weeks, over 6 hours old, coagulopathy or major anomaly.
+M Fluids 40 mL/kg for 24–48 hours; glucose 2.6–6; no feeds for 12–24 hours.
+M! Seizures: phenobarbital 20 mg/kg over 10 minutes; extra 10 mg/kg to 40 mg/kg.
+M Hypotension: saline 10 mL/kg and dopamine 5–15 mcg/kg/minute.
+E Moderate HIE must reach the referral hospital before 6 hours of age.
+
+= paed-neonatal-seizures | Neonatal seizures | Emergency | 19.6.2 | em
+~ fits in newborn | jerks; apnoea; eye deviation
+> Correct glucose and calcium; phenobarbital first.
+M! Glucose under 2.6: dextrose 250–500 mg/kg, then 6–12 mg/kg/minute.
+M! Phenobarbital 20 mg/kg over 10 minutes; further 10 mg/kg up to 40 mg/kg; then 4 mg/kg a day.
+M Refractory: midazolam 0.05 mg/kg then 0.03–0.3 mg/kg/hour, in high care.
+M Or lidocaine 2 mg/kg then infusion (term 6 mg/kg/hour first); not after phenytoin or in heart disease.
+M! Lidocaine toxicity: lipid 20% (guideline prints 1.5 mg/kg over 1 minute; check the unit), then 0.25 mL/kg/minute.
+M Calcium 1.8 or less: calcium gluconate 10% 100–200 mg/kg over 10 minutes with ECG.
+M Magnesium under 0.6: magnesium sulfate 50% 0.25 mL/kg. Pyridoxine deficiency: 20 mg/kg.
+E Refractory or unclear cause.
+
+= paed-neonatal-hypoglycaemia | Neonatal hypoglycaemia and infant of diabetic mother | Emergency | 19.7.2 | em
+~ low sugar | jittery; lethargic; poor feeding
+> Under 2.6 mmol/L: one 10% bolus, then infusion.
+M! Dextrose 10% 2.5 mL/kg bolus once; then 6–12 mg/kg/minute.
+M Still low: dextrose 15% by central line.
+M Before referral: glucagon 0.2 mg/kg.
+F Check at least 2 hourly; wean slowly.
+A@19.7.3 Diabetic mother or large baby: glucose after birth, 30 minutes, 1 and 2 hours, then before feeds.
+E Persistent, recurrent, or needing over 12 mg/kg/minute.
+
+= paed-neonatal-hypocalcaemia | Neonatal hypocalcaemia | Neonatal | 19.7.1
+~ low calcium | jittery; seizures
+> Total under 1.8 or ionised under 0.7 mmol/L.
+M Calcium gluconate 10% 100–200 mg/kg 6–8 hourly; correct magnesium first.
+M! With seizures: 100–200 mg/kg over 10 minutes, diluted 1:1, ECG monitoring; repeat in 15 minutes.
+M! Never mix with bicarbonate or phosphate; no calcium chloride.
+E Persisting or recurrent.
+
+= paed-newborn-bleeding | Vitamin K deficiency bleeding | Neonatal | 19.8.1
+~ haemorrhagic disease of newborn | bleeding baby; melaena
+> Vitamin K and plasma; prevent with a birth dose.
+M! Vitamin K1 1 mg IM; plasma 20 mL/kg over 1 hour.
+M Anaemic: red cells 10 mL/kg.
+M Prevention at birth: 1 mg term, 0.5 mg preterm.
+E Deterioration or intracranial bleeding.
+
+= paed-nas | Neonatal abstinence syndrome | Neonatal | 19.10
+~ withdrawal | irritable baby of drug-using mother
+> Score for 72 hours; replace the same drug group.
+A Observe at least 72 hours; breastfeeding is not contraindicated.
+M Opioid: morphine 40 mcg/kg 4 hourly, increase to control (max 100 mcg/kg).
+M Non-opioid or seizures: phenobarbital 20 mg/kg load, then 4 mg/kg daily in 2 doses.
+F Wean morphine dose by 10–20% every 24–48 hours; observe 48 hours after stopping.
+E Repeated seizures.

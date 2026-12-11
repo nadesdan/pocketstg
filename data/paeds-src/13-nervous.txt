@@ -1,0 +1,138 @@
+= paed-status | Status epilepticus, under 13 years | Emergency | 13.2.1 | em
+~ convulsing child; fits | seizure over 5 minutes
+> Benzodiazepine at 5 minutes, second-line by 10, ICU if refractory.
+x phc-status-epilepticus status-epilepticus
+A! Treat any convulsion lasting 5 minutes. Over 13 years: use the adult guide.
+M! Recovery position, oxygen to 95%, check glucose.
+M! IV: lorazepam 0.1 mg/kg (max 4 mg), or midazolam or diazepam 0.25 mg/kg (max 10 mg).
+M! No IV: buccal midazolam 0.5 mg/kg (not under 6 months), IM midazolam 0.1 mg/kg, or rectal diazepam 0.5 mg/kg.
+M! Repeat the benzodiazepine once after 5 minutes.
+M! Second line: phenytoin 20 mg/kg over 20 minutes with ECG, or phenobarbital 20 mg/kg (max 600 mg).
+M Then the other agent, or phenobarbital 10 mg/kg.
+M! Poisoning: no phenytoin.
+M No IV access second line: IM phenobarbital 20 mg/kg or levetiracetam 60 mg/kg by tube.
+M Meningitis not excluded: ceftriaxone 100 mg/kg.
+E Refractory, or no high care bed.
+
+= paed-febrile-seizure | Febrile seizures | Neurology | 13.3
+~ fever fit | convulsion with fever
+> A diagnosis only after excluding meningitis.
+x phc-febrile-seizure
+A 6 months to 6 years; simple: generalised, under 15 minutes, once.
+A! Lumbar puncture if meningitic; consider if under 18 months or already on antibiotics.
+M Paracetamol 15 mg/kg 6 hourly for comfort; it does not prevent seizures.
+M No tepid sponging or fans; no routine anticonvulsant.
+F Teach first aid; 30–40% recur.
+E Recurrent complex seizures or developmental delay.
+
+= paed-epilepsy | Epilepsy: diagnosis and medicine choice | Neurology | 13.4.1
+~ seizure disorder; anticonvulsants | recurrent fits
+> Monotherapy by seizure type; protect girls from valproate.
+x phc-epilepsy-child epilepsy
+A Two unprovoked seizures over 24 hours apart, or one with high recurrence risk.
+A New focal seizures: neuroimaging.
+M Focal: lamotrigine first; then carbamazepine or levetiracetam.
+M Generalised tonic-clonic: lamotrigine or levetiracetam.
+M Absence: valproate in boys; lamotrigine in girls who will continue past 10.
+M! Girls with child-bearing potential: avoid valproate; annual risk form if used.
+M On ART: avoid carbamazepine, phenytoin, phenobarbital.
+F Change doses at 2 weekly intervals.
+E! Infantile spasms: emergency referral.
+E Myoclonic, mixed, regression, or uncontrolled on two medicines.
+
+= paed-asm-doses | Antiseizure medicine doses | Neurology | 13.4.1
+~ lamotrigine; levetiracetam; valproate; carbamazepine | dosing
+> Start low and increase slowly.
+x paed-epilepsy
+M Lamotrigine alone: start 0.2 mg/kg, increase 2 weekly to 1–5 mg/kg. Rash can be Stevens-Johnson.
+M Levetiracetam 6 months–4 years: 10 mg/kg twice daily, up to 25 mg/kg.
+M Levetiracetam 4–12 years: 10 mg/kg twice daily, up to 30 mg/kg. Under 6 months: 7 up to 21 mg/kg.
+M Carbamazepine 5 mg/kg a day; usual 10–20 mg/kg a day.
+M Valproate: usual 20–30 mg/kg a day, max 40; check liver under 2 years.
+M Phenobarbital 3–5 mg/kg at night; change by 2 years of age.
+
+= paed-epilepsy-syndromes | Epilepsy syndromes and infantile spasms | Neurology | 13.4.1.1
+~ West syndrome; Dravet; Lennox-Gastaut | clusters of jerks; regression
+> Refer all.
+x paed-epilepsy
+A!@13.4.1 Infantile spasms at 3–12 months: emergency; prednisone only on specialist advice.
+A Dravet: carbamazepine, lamotrigine and phenobarbital may worsen seizures.
+E! All suspected syndromes.
+
+= paed-headache | Headache and migraine | Neurology | 13.5
+~ tension headache | recurrent headache
+> Exclude red flags first.
+x phc-headache headache
+A! Red flags: under 3 years, wakes child, morning vomiting, progressive, focal signs.
+M Paracetamol 15 mg/kg 6 hourly; migraine: ibuprofen 10 mg/kg 6 hourly.
+M Vomiting: metoclopramide 0.1 mg/kg IM/IV once, or ondansetron 0.1–0.2 mg/kg.
+M Frequent: propranolol 0.5–3 mg/kg a day (not in asthma or heart block).
+E Secondary cause or poor response.
+
+= paed-neurocysticercosis | Neurocysticercosis | Neurology | 13.6
+~ pork tapeworm | seizures; headache
+> Albendazole with steroid cover for live cysts.
+x neurocysticercosis
+A Calcified or single dying lesion: no antihelminth.
+M Albendazole 7.5 mg/kg 12 hourly for 7 days (max 400 mg).
+M Dexamethasone 0.15 mg/kg 6 hourly from 24 hours before, then prednisone 1 mg/kg a day.
+M Anticonvulsant 6–12 months after lesions resolve.
+E Hydrocephalus or intractable epilepsy.
+
+= paed-gbs | Guillain-Barré syndrome | Emergency | 13.7.1 | em
+~ acute flaccid paralysis | ascending weakness; no reflexes
+> High care; ventilate before hypoxia; immunoglobulin.
+x paed-pertussis weakness-cord-myasthenia
+M! High care; watch breathing, swallow and blood pressure.
+M! Notify as flaccid paralysis; stool samples.
+M! Immunoglobulin 1 g/kg a day for 2 days or 0.4 g/kg daily for 5 days (specialist).
+M Pain: carbamazepine 5 mg/kg 12 hourly for neuropathic pain.
+E Bulbar or breathing weakness, or losing walking.
+
+= paed-myasthenia | Myasthenia and muscular dystrophy | Neurology | 13.7.2
+~ Duchenne; myasthenic crisis | drooping lids; fatigue; waddling gait
+> Refer all; crisis goes to ICU.
+x weakness-cord-myasthenia
+M Pyridostigmine 1–5 mg/kg a day in 4–6 doses (specialist).
+M!@13.7.2.1 Crisis: ICU, ventilation; immunoglobulin with neurologist.
+M@13.7.3 Duchenne at motor plateau: prednisone 0.75 mg/kg daily (neurologist).
+E All.
+
+= paed-adem-chorea | Disseminated encephalomyelitis and Sydenham chorea | Neurology | 13.9
+~ ADEM; St Vitus | restless jerks; encephalopathy
+> Refer all.
+x paed-encephalitis
+M Chorea: haloperidol 0.025 mg/kg a day, up to 0.05.
+M Streptococcus: amoxicillin 45 mg/kg 12 hourly for 10 days.
+F Then benzathine penicillin 1.2 million units every 28 days until 21.
+E All.
+E@13.8 Encephalopathy with multifocal signs: refer for MRI before treatment.
+
+= paed-stroke | Childhood stroke | Emergency | 13.10 | em
+~ hemiplegia; venous thrombosis | sudden weakness
+> Image, protect the brain, aspirin if ischaemic.
+x phc-stroke stroke
+M! Saturation above 95%, normal temperature and glucose, treat seizures.
+M Ischaemic without bleeding: aspirin 1–5 mg/kg daily.
+M! No aspirin if haemorrhage or bleeding tendency.
+E All.
+
+= paed-raised-icp | Raised intracranial pressure and lumbar puncture | Emergency | 13.12 | em
+~ cerebral oedema; herniation | coma; unequal pupils; bradycardia
+> Head up, controlled ventilation, hypertonic saline or mannitol.
+x intracranial-pressure
+M! Head midline at 30 degrees; PaCO2 4.5–5 kPa; glucose 6–10.
+M! Sodium chloride 5% 2 mL/kg over 30 minutes, or mannitol 250 mg/kg.
+M Space-occupying lesion: dexamethasone 0.5 mg/kg 12 hourly (max 12 mg).
+M If meningitis not excluded, treat it.
+A!@13.11 No lumbar puncture with coma, focal signs, instability, purpura or coagulopathy.
+E Neurosurgery as needed.
+
+= paed-cerebral-palsy | Cerebral palsy | Neurology | 13.13
+~ CP; spasticity | delayed milestones; stiffness
+> Team care; look for the complications.
+x phc-cp-spinal
+A Not sitting by 8 months or walking by 18; no loss of skills.
+M Screen hearing, vision, speech, swallow and growth.
+M Look for pain, epilepsy, reflux, constipation, hips.
+E Medicines for spasticity or dystonia.

@@ -1,0 +1,14 @@
+= paed-adolescent-care | Adolescents: transition and dosing | Adolescent health | 24.1
+~ Tanner stage; transition clinic | teenager with chronic disease
+> Plan transfer; dose by puberty stage.
+A Tanner 1–3: paediatric doses; Tanner 4–5: adult doses.
+A Promote adherence; screen for depression and anxiety.
+A Check interactions, e.g. rifampicin with oral contraceptives.
+E Cognitive or mental health problems.
+
+= paed-adolescent-pregnancy | Adolescent contraception and teratogens | Adolescent health | 24.2
+~ teenage pregnancy | sexually active teenager
+> Offer education and contraception; review teratogenic medicines.
+A Offer sex education early and often.
+A Full range of contraception where needed.
+E Pregnant teenager on chronic medicine; early scan.

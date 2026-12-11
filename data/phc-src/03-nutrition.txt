@@ -1,0 +1,62 @@
+= phc-anaemia | Anaemia and iron deficiency | Nutrition and blood | 3.1
+~ low Hb; iron | pallor; tiredness
+> Classify by MCV; replace iron and find the cause.
+x anaemia-iron anaemia-other
+A Anaemia: Hb below 12 in women (11 pregnant), 13 in men, 10 at 1–5 years, 11 over 5.
+A Low MCV: iron deficiency. High: folate or B12. Normal: systemic disease or haemolysis.
+M@3.1.1 Adults: ferrous sulfate 170 mg or fumarate 200 mg 12 hourly; continue 3–6 months after Hb is normal.
+M@3.1.1 Under 5: elemental iron 1–2 mg/kg 8 hourly, and deworm.
+F@3.1.1 Hb should rise 2 g/dL in 4 weeks (adults).
+E@3.1.1 Iron deficiency in men, non-menstruating women or children over 5: look for blood loss.
+E Symptomatic, bleeding, organ enlargement, child with Hb 7 or less, or no response.
+M@3.1.2 Folate deficiency: folic acid 5 mg daily; exclude B12 deficiency, which folate can mask.
+
+= phc-sam | Severe acute malnutrition | Emergency | 3.2.1 | em
+~ SAM; kwashiorkor; marasmus | wasting; swollen feet
+> Complicated cases: keep warm, feed, glucose, antibiotic and refer urgently.
+A! SAM: WHZ below -3, arm circumference below 11.5 cm, or oedema of both feet.
+A! Complicated: under 6 months or 4 kg, oedema, poor appetite or any danger sign.
+M!@3.2.1.1 Keep warm; feed 30–50 mL F-75, breastmilk or sugar water 2 hourly.
+M!@3.2.1.1 Glucose below 3: 10% glucose 10 mL/kg by tube or 2 mL/kg IV.
+M!@3.2.1.1 No danger signs: amoxicillin 45 mg/kg. With danger signs: ceftriaxone 80 mg/kg IM.
+M!@3.2.1.1 Shock: sodium chloride 0.9% 10 mL/kg an hour, watching for overload.
+E! Urgent: all complicated SAM.
+
+= phc-malnutrition | Uncomplicated and moderate malnutrition, poor growth | Nutrition and blood | 3.2.2
+~ MAM; failure to thrive | not growing well
+> Supplements, vitamin A, deworm, test for TB and HIV, follow up.
+A MAM: WHZ -2 to -3 or arm circumference 11.5–12.5 cm.
+A Assess for TB and HIV and check feeding.
+M Ready-to-use food, daily multivitamin, vitamin A, deworm.
+F Until WHZ above -2 at two visits a month apart; follow 6 months.
+E No weight gain, oedema, danger signs or developmental delay.
+E@3.2.1.2 Uncomplicated SAM: refer if supplements or follow-up are impossible.
+
+= phc-obesity | Overweight and obesity | Nutrition and blood | 3.3
+~ BMI | weight gain
+> Diet, activity and screening for risk.
+A Overweight BMI 25 or more; obese 30 or more.
+M Low-fat, high-fibre diet; 150 minutes of brisk walking a week.
+A Screen for hypertension, diabetes and lipids.
+E Dietitian and support group.
+
+= phc-vitamin-a | Vitamin A deficiency and supplements | Nutrition and blood | 3.4
+~ retinol; Bitot spot | night blindness
+> Six-monthly doses to age 5; pre-referral dose for eye signs.
+M Every 6 months: 100 000 IU at 6–11 months, 200 000 IU at 1–5 years.
+M Extra dose in severe malnutrition, persistent diarrhoea or measles (under 6 months 50 000 IU).
+M! Eye signs: give the age dose before referral.
+M Leave at least a month between doses.
+E All with clinical signs.
+
+= phc-vitamin-b | Pellagra, pyridoxine and thiamine deficiency | Nutrition and blood | 3.5.1
+~ B vitamins; Wernicke | neuropathy; confusion; dermatitis
+> Replace the vitamin; thiamine before glucose in those at risk.
+x dementia-wernicke
+M Pellagra, adults: nicotinamide 100 mg 8 hourly until skin heals (mild: daily for a week).
+M@3.5.2 Pyridoxine deficiency: 25 mg daily for 3 weeks (child 12.5 mg).
+M@3.5.2 Medicine neuropathy, adults: this section gives 200 mg daily for 3 weeks, then 25 mg. Section 23.1.3 (TB) gives 50 mg and says avoid over 100 mg.
+M@23.1.3 TB treatment neuropathy: pyridoxine 50 mg daily.
+M@15.10.3 Section 15.10.3 differs again: on isoniazid, 25–50 mg 8 hourly for 3 weeks, then 25–50 mg daily.
+M@3.5.3 Thiamine 100 mg daily; give thiamine before IV glucose if at risk.
+E@3.5.3 Encephalopathy, eye muscle weakness or heart failure.

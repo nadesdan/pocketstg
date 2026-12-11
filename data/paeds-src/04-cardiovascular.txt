@@ -1,0 +1,134 @@
+= paed-tachyarrhythmia | Tachyarrhythmia | Emergency | 4.1 | em
+~ SVT; VT; adenosine | very fast heart rate; palpitations
+> Unstable: cardiovert 1 then 2 J/kg. Stable SVT: vagal then adenosine.
+x phc-tachydysrhythmia svt-atrial-flutter wide-complex-tachycardia
+A! SVT usually over 200; wide QRS over 120 ms is likely ventricular.
+M! Heart failure or shock: synchronised cardioversion 1 J/kg, then 2 J/kg.
+M Stable narrow complex: ice to face or Valsalva; no eyeball or carotid pressure.
+M Adenosine 0.1 mg/kg rapid IV (infants start 0.2), flush; up to 0.5 mg/kg, max 12 mg (with specialist).
+M Broad complex: cardiologist; amiodarone 5 mg/kg over 20 minutes; torsades magnesium 25–50 mg/kg.
+M! Pulseless: treat as ventricular fibrillation.
+E All after acute treatment.
+
+= paed-bradycardia | Bradycardia and heart block | Emergency | 4.1 | em
+~ slow pulse | low heart rate
+> Look for hypoxia first.
+x phc-bradycardia bradycardia-heart-block
+M! Unstable: treat as impending arrest; adrenaline 0.01 mg/kg IV/IO.
+M! No sustained response: adrenaline infusion 0.05–2 mcg/kg/minute.
+M Vagal cause: atropine 0.02 mg/kg (max 0.5 mg), repeat in 5 minutes.
+E Unresponsive or heart block.
+
+= paed-cyanotic-spell | Hypercyanotic spell | Emergency | 4.2.1 | em
+~ tet spell; tetralogy of Fallot | sudden worsening blueness
+> Knee-chest, calm, oxygen, fluid, morphine.
+x paed-cyanotic-newborn
+M! Knee-chest position on the mother's lap; oxygen 100%.
+M! Sodium chloride 0.9% 20 mL/kg over 5 minutes.
+M! Morphine 0.1–0.2 mg/kg IV once.
+M pH under 7.2: sodium bicarbonate 4.2% 2 mL/kg. Still blue: ketamine 0.5–1 mg/kg.
+F After: propranolol 0.5–1 mg/kg 6 hourly (max 5 mg/kg a day).
+E Urgent if not settling; refer all.
+
+= paed-congenital-heart | Congenital heart disease | Cardiovascular | 4.2
+~ VSD; PDA; ASD; Fallot | murmur; sweating with feeds; cyanosis
+> Refer all; treat overcirculation with diuretic.
+x phc-heart-failure-child
+M@4.2.3 Left-to-right shunt: furosemide 1 mg/kg 8–12 hourly with potassium; add spironolactone 1 mg/kg 12 hourly.
+M@4.2.3 Captopril only with cardiologist.
+M@4.2.2 Tetralogy: iron 1 mg/kg 8 hourly, folic acid, propranolol 0.5–1 mg/kg 6 hourly.
+A No ACE inhibitor in obstructive lesions.
+E@4.2.3 All.
+
+= paed-endocarditis | Infective endocarditis | Cardiovascular | 4.3
+~ SBE | fever with heart disease
+> Cultures first; refer.
+x infective-endocarditis
+A! Suspect in any child with heart disease and fever; 3 cultures before antibiotic.
+M No culture result: benzylpenicillin 50 000 units/kg and cloxacillin 50 mg/kg 6 hourly 4–6 weeks.
+M Plus gentamicin 3 mg/kg a day for 2 weeks.
+M Dental prophylaxis if high risk: amoxicillin 50 mg/kg (max 2 g) 1 hour before.
+M Penicillin allergy: azithromycin 10 mg/kg.
+E All suspected.
+
+= paed-rheumatic-fever | Acute rheumatic fever | Cardiovascular | 4.4
+~ carditis; Jones criteria | joint pain; fever; chorea
+> Notifiable; penicillin, then long prophylaxis.
+x phc-rheumatic-fever rheumatic-heart-disease
+A Streptococcal evidence plus 2 major, or 1 major and 2 minor; chorea alone suffices.
+M Benzathine penicillin once: 600 000 IU (under 30 kg) or 1.2 million units.
+M Arthritis: ibuprofen 10 mg/kg 8 hourly; no anti-inflammatory for carditis alone.
+F Prophylaxis every 3–4 weeks, or phenoxymethylpenicillin 250 mg 12 hourly.
+F To age 21 without valve disease, 35 with.
+E All for echocardiography.
+
+= paed-myocarditis | Myocarditis and cardiomyopathy | Emergency | 4.5 | em
+~ dilated cardiomyopathy | breathless after viral illness; shock
+> Oxygen, restrict fluid, diurese, refer.
+x phc-heart-failure-child
+M! Fluids 75% of requirement; furosemide 1 mg/kg 8 hourly IV.
+M Spironolactone 1–3 mg/kg daily with cardiologist.
+A Immunoglobulin not recommended.
+E! ICU if inotropes needed; all with paediatrician.
+E@4.6 Cardiomyopathy: all for assessment.
+
+= paed-pericardial | Pericardial effusion, tamponade and pericarditis | Emergency | 4.7 | em
+~ tamponade; TB pericarditis | distended neck veins; muffled heart sounds
+> Drain tamponade; look for TB.
+x tuberculosis
+M! Tamponade: urgent ultrasound-guided pericardiocentesis.
+M Purulent: cloxacillin 50 mg/kg 6 hourly plus ceftriaxone 100 mg/kg daily, 4 weeks.
+M TB: 6 months treatment plus prednisone 6 weeks from 2 mg/kg a day, tapering.
+M@4.8 Viral: ibuprofen 5 mg/kg 6 hourly.
+E All after stabilising.
+
+= paed-heart-failure-acute | Acute heart failure with pulmonary oedema | Emergency | 4.9.1 | em
+~ cardiac failure | breathless; gallop; big liver
+> Sit up, oxygen, furosemide, dobutamine.
+x phc-pulmonary-oedema acute-heart-failure
+M! Sit up; oxygen; restrict fluid.
+M! Furosemide 1 mg/kg IV 8 hourly, or infusion 0.1–1 mg/kg/hour.
+M Hypotensive: dobutamine 2–15 mcg/kg/minute, in ICU.
+M Stable: captopril 0.5–1 mg/kg a day in 3 doses, building to 3–5.
+A No ACE inhibitor if obstructive lesion.
+
+= paed-heart-failure | Heart failure: maintenance | Cardiovascular | 4.9.2
+~ chronic cardiac failure | poor feeding; sweating
+> Diuretic, then ACE inhibitor, then spironolactone.
+x phc-heart-failure-child chronic-heart-failure
+M Furosemide 1–2 mg/kg 12 hourly.
+M Captopril to 3–5 mg/kg a day (max 4 under 1 year), or enalapril 0.2–1 mg/kg a day.
+M Still symptomatic: spironolactone 1–3 mg/kg daily.
+F Monitor potassium and urea.
+E Unknown cause or deterioration.
+
+= paed-hypertensive-emergency | Acute severe hypertension | Emergency | 4.11.1 | em
+~ hypertensive crisis; encephalopathy | headache; convulsions; high BP
+> Lower slowly: a third of the excess in 8 hours.
+x phc-severe-hypertension hypertensive-emergency
+A! Not below the 95th percentile in the first 24 hours.
+M! ICU; BP every 10 minutes.
+M! Furosemide 1–2 mg/kg slowly (max 5 mg/kg if oliguric).
+M! Labetalol 0.5–3 mg/kg/hour.
+M Inadequate: add amlodipine 0.2 mg/kg.
+E! Urgent.
+
+= paed-hypertension | Hypertension in children | Cardiovascular | 4.11.2
+~ high blood pressure | raised BP
+> Confirm on 3 occasions with the right cuff; look for a cause.
+x phc-hypertension-child
+A@4.11 95th percentile for age, sex, height; over 13 years over 130/90.
+A@4.11 Cuff bladder at least 80% around the arm.
+M Medicines for stage 2, or stage 1 with risk factors.
+M Enalapril 0.04 mg/kg 12 hourly; under 10 kg captopril 0.1 mg/kg 8 hourly.
+M Others: amlodipine 0.1–0.2 mg/kg daily, atenolol 0.5–1 mg/kg, hydrochlorothiazide 0.5–1 mg/kg.
+E All for diagnosis.
+
+= paed-prosthetic-valve | Prosthetic heart valve and warfarin | Cardiovascular | 4.12
+~ INR; anticoagulation | mechanical valve
+> INR 2–3; watch interactions.
+x anticoagulant-poisoning
+M Warfarin 0.1 mg/kg a day, plus aspirin 1 mg/kg if low bleeding risk.
+M INR 1.5–1.9: raise 10%. INR 3.1–4: consider one dose off, reduce 10%.
+M INR over 4.5: stop, check daily, restart 20% lower.
+A Rifampicin and carbamazepine lower effect; metronidazole and macrolides raise it.

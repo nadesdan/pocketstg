@@ -1,0 +1,37 @@
+= phc-sexual-assault | Sexual assault and rape | Emergency | 21.3.6.2 | em
+~ rape; PEP after rape; emergency contraception | sexual assault
+> Treat injuries, HIV PEP within 72 hours, hepatitis B, emergency contraception within 5 days, STI prophylaxis.
+x sexual-assault sexual-assault-care
+A! Assess life-threatening injuries first. Offer the first PEP dose in all suspected rape; test for HIV before the full course.
+M! HIV PEP only within 72 hours and if HIV-negative or unknown. Adults and children from 10 years and 30 kg: same regimen as occupational PEP.
+M! Child under 10 and under 30 kg: AZT, 3TC (4 mg/kg 12 hourly) and DTG by weight for 28 days.
+M Declines testing: 3-day starter pack and encourage testing.
+A Pregnancy test in all women and pubertal girls before contraception and STI prophylaxis; refer if pregnant.
+M! Emergency contraception within 5 days: copper IUCD, or levonorgestrel 1.5 mg once. Repeat if vomited within 2 hours.
+M On enzyme inducers, over 80 kg or BMI 30 or more: prefer copper IUCD, otherwise double the levonorgestrel dose.
+M Adult STI prophylaxis: ceftriaxone 250 mg IM, azithromycin 1 g and metronidazole 2 g, all once.
+M Child under 45 kg: azithromycin 20 mg/kg once and refer.
+E! Refer severe injuries, all children after starting PEP, pregnancy, bleeding, multiple injuries, abdominal pain or foreign object use.
+F Follow up with the same blood tests as occupational exposure; condoms for 4 months; psychosocial support; police and J88 as required.
+
+= phc-trauma | Major trauma and wounds | Emergency | 21.3.7 | em
+~ soft tissue injury; laceration; primary survey | accident; fall; stab; wound
+> ABCDE primary survey, stabilise, tetanus, refer major and moderate injuries.
+A! Primary survey: airway, breathing, circulation, disability (Glasgow Coma Scale), exposure. Immobilise the spine if injury is possible.
+M! Tension pneumothorax (distended neck veins, shifted trachea, hypoxia, low BP): needle thoracostomy.
+M! Adult systolic BP below 90: sodium chloride 0.9% up to 2 L to reach 90; if actively bleeding 80 is acceptable.
+M! Child: 20 mL/kg boluses; stop if breathing worsens. Keep systolic BP above 70 + (2 × age).
+M Prevent hypothermia; splint fractures; secondary survey only once stable.
+M Crushed or bitten devitalised wound: dress with povidone-iodine and refer for debridement.
+M Clean uncomplicated wound under 4 cm: tissue glue; not over joints, mouth, hairy or moist areas, bites or punctures.
+M Lidocaine without adrenaline, maximum 3 mg/kg. Tetanus toxoid 0.5 mL IM if not immunised within 5 years.
+E! Urgent: all major and moderate injuries once stable, and infected wounds. Repeat ABCD at least hourly while waiting.
+
+= phc-sprains | Sprains and strains | Musculoskeletal | 21.3.8
+~ soft tissue strain | twisted ankle; muscle pain
+> Immobilise, analgesia, refer warning features.
+M Firm bandage or temporary splint.
+M Paracetamol 500 mg to 1 g 4 to 6 hourly, maximum 4 g a day (child 10 to 15 mg/kg 6 hourly).
+M Over 12 years: add ibuprofen 200 to 400 mg 8 hourly with food.
+A In children consider non-accidental injury.
+E Refer severe or progressive pain or swelling, deformity, bony tenderness, marked limitation, no response, recurrence or bleeding disorder.

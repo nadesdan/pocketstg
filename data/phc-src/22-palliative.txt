@@ -1,0 +1,28 @@
+= phc-palliative-gut | Palliative care: bowel and nausea | Pain and palliative | 22.1.1
+~ end of life symptoms | constipation; diarrhoea; vomiting
+> Prevent opioid constipation; treat reversible causes.
+x palliative-gi
+M Adults: sennosides 13.5 mg at night (up to 2) and/or lactulose 10–30 mL 12–24 hourly.
+M@22.1.2 Diarrhoea: exclude impaction; loperamide 4 mg then 2 mg, max 16 mg a day.
+M@22.1.3 Nausea: metoclopramide 10 mg 8 hourly (renal impairment 5 mg).
+E Suspected obstruction, unrelieved constipation or cannot swallow.
+
+= phc-palliative-mind | Palliative care: anxiety, delirium and depression | Pain and palliative | 22.2.1
+~ agitation; low mood | anxious; confused
+> Treat contributors first; use medicines cautiously.
+x palliative-agitation palliative-mood-wounds
+A Look for pain, breathlessness, infection, retention, medicines.
+M Anxiety: fluoxetine 20 mg alternate days, then daily; acute: diazepam 2.5–5 mg up to 10 days.
+M!@22.2.2 Severe agitation: diazepam 2.5–5 mg IV, or midazolam 1–5 mg IM; resuscitation kit ready.
+M@22.2.3 Depression: fluoxetine or citalopram 10 mg; amitriptyline from 25 mg if sedation wanted.
+E All children.
+
+= phc-palliative-breath | Breathlessness and end of life care | Pain and palliative | 22.4.1
+~ dyspnoea; dying | short of breath
+> Low-dose morphine for breathlessness; stop what no longer helps.
+x palliative-breathlessness
+M Adults: oral morphine 2.5–5 mg 4 hourly as needed (renal failure 1–2 mg).
+M Child over 12 months: 0.2–0.4 mg/kg 4–6 hourly.
+M Fan, positioning, treat the cause.
+M@22.6 Last days: stop unnecessary medicines, feed for comfort only, plan place of death.
+E Hypoxia, needs for IV or tube treatment, or carers unable to cope.

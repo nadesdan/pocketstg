@@ -1,0 +1,11 @@
+{
+  "name": "Adult Hospital Care",
+  "short_name": "Hospital Care",
+  "description": "Reference for South African primary, adult and paediatric care. Draft.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f9",
+  "theme_color": "#0b5c6b",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

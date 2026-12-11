@@ -1,0 +1,15 @@
+{
+  "name": "adult-hospital-care",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Mobile-first reference for South African adult hospital care. DRAFT, not clinically reviewed.",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test \"test/*.test.js\"",
+    "check:links": "node tools/check-links.mjs",
+    "check:links:strict": "node tools/check-links.mjs --strict",
+    "check:links:online": "node tools/check-links.mjs --online",
+    "build:sw": "node tools/build-sw.mjs"
+  }
+}

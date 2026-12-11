@@ -1,0 +1,91 @@
+= phc-aggression | Aggressive or disruptive behaviour | Emergency | 16.1.2 | em
+~ agitation; rapid tranquillisation | violent patient
+> De-escalate, look for medical causes, oral sedation first.
+x acute-agitation
+A! Exclude delirium, head injury, intoxication and withdrawal.
+M! Calm approach, back-up ready; resuscitation equipment before sedating.
+M! Oral diazepam 5 mg, or buccal midazolam 7.5–15 mg.
+M! Refused or inadequate after 30–60 minutes: olanzapine 5–10 mg IM (elderly 2.5–5 mg).
+M! Never give IM olanzapine and IM benzodiazepine together.
+M! Alcohol suspected: thiamine 300 mg daily for 14 days.
+M! Breathing below 12: ventilate and call a doctor.
+M!@16.1.3 Child 6 and over: midazolam 0.1–0.15 mg/kg IM; under 6 consult a specialist.
+E! All cases.
+
+= phc-antipsychotic-reactions | Antipsychotic side effects | Mental health | 16.2.1
+~ dystonia; neuroleptic malignant syndrome | stiff neck on antipsychotic; fever with rigidity
+> Anticholinergic for dystonia; stop everything for malignant syndrome.
+M! Adult dystonia: biperiden 2.5 mg IM (up to 3 doses a day) or promethazine 50 mg IM.
+M Parkinsonism: orphenadrine 50 mg 8 hourly until review.
+A!@16.2.2 Fever, rigidity, confusion, unstable BP: neuroleptic malignant syndrome.
+M!@16.2.2 Stop all antipsychotics, cool, hydrate; admit urgently.
+E All children urgently; all for medicine review.
+
+= phc-anxiety | Anxiety disorders | Mental health | 16.3
+~ panic attack; phobia | worry; palpitations
+> Psychotherapy or an SSRI; short benzodiazepine only for severe panic.
+x anxiety-trauma-insomnia
+A Exclude medical causes and substances; ask about suicide.
+M Fluoxetine 20 mg alternate days 2–4 weeks, then daily (doctor prescribed).
+M Or citalopram 10 mg, then 20 mg.
+M Panic: diazepam 2.5–5 mg, at most 10 days.
+F Continue 12 months after remission; longer if recurrent.
+E Risk of harm, poor response, repeated panic, children.
+
+= phc-depression | Depression | Mental health | 16.4.1
+~ low mood | sleeplessness; tiredness; sadness
+> Screen for suicide and bipolar disorder before an antidepressant.
+x depression
+A Exclude thyroid disease, anaemia, HIV, TB, substances.
+M! Suicidal thoughts: refer before starting an SSRI.
+M Fluoxetine 20 mg alternate days 2 weeks, then daily (doctor prescribed).
+M Sedating option: amitriptyline 25 mg at night, up to 150 mg; dangerous in overdose.
+M Continue at least 9 months after remission.
+E Suicidal ideas, psychosis, bipolar, no response in 8 weeks, pregnancy, children.
+
+= phc-bipolar | Bipolar disorder | Mental health | 16.4.2
+~ mania | elated; not sleeping
+> Specialist diagnosis; stop antidepressants in mania.
+x bipolar
+M! Mania: stop antidepressants; manage disturbed behaviour.
+M@16.6 Lithium: level and eGFR 6 monthly, TSH and calcium yearly.
+M@16.6 No valproate or carbamazepine where pregnancy is possible.
+E All patients.
+
+= phc-psychosis | Psychosis and schizophrenia | Mental health | 16.5
+~ schizophrenia | hearing voices; delusions
+> Refer new or active psychosis; maintain stable patients on haloperidol or depot.
+x psychosis
+E! All active or new psychosis.
+M@16.5.2 Haloperidol 1.5 mg daily up to 5 mg (elderly 0.75 mg twice daily).
+M@16.5.2 Depot: flupenthixol 10–40 mg or zuclopenthixol 100–400 mg every 4 weeks.
+M@16.5.2 Risperidone 2 mg daily, up to 4 mg, if depot fails.
+F@16.6 Mental state, risk, adherence, weight, BP, glucose, HIV and TB.
+E@16.5.2 Relapse, no response, pregnancy, children, elderly, high risk.
+
+= phc-suicide | Suicide risk and self-harm | Emergency | 16.7 | em
+~ self-harm; overdose | wants to die
+> Treat injury, assess imminent risk, remove means, refer.
+A! Ask about thoughts, intent, plan, means and past attempts.
+M! Treat the injury or poisoning first.
+M! Remove means, including paracetamol, amitriptyline, firearms, pesticides.
+F Weekly contact for 2 months.
+E! Serious attempt, imminent risk or high suspicion.
+
+= phc-substance | Substance misuse | Mental health | 16.9.1
+~ tik; mandrax; cannabis | drug use
+> Most can be managed as outpatients; refer high-risk withdrawal.
+x substance-withdrawal
+M Severe anxiety or insomnia: diazepam 5–10 mg once or 12 hourly for 3–5 days.
+M! Seizure: diazepam 10 mg slow IV.
+M@16.9.3 Substance psychosis: calm setting; refer to hospital.
+E Seizure history, delirium tremens, pregnancy, over 60 or under 12, opioids, no support.
+
+= phc-alcohol-withdrawal | Alcohol withdrawal | Mental health | 16.9.4
+~ detox; delirium tremens | shakes after stopping drinking
+> Thiamine and a tapering diazepam course.
+x alcohol-withdrawal
+M Thiamine 300 mg daily for 14 days.
+M Diazepam 10 mg, then 5 mg 6 hourly 3 days, 12 hourly 2 days, daily 2 days, stop.
+A Look for infection.
+E Complicated withdrawal, seizures despite treatment, delirium.

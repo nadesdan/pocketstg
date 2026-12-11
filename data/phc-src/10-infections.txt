@@ -1,0 +1,107 @@
+= phc-fever | Fever | Infections | 10.5
+~ pyrexia; febrile child | temperature
+> Find the cause; no antibiotics for unexplained fever except the young infant at risk.
+A Fever is 38 or more; test for malaria if exposed in the past 12 weeks.
+M Fluids; paracetamol only for distress; no aspirin in children; no sponging.
+M! Under 2 months with serious infection signs: ceftriaxone 80 mg/kg IM and refer.
+E! Under 2 months with fever or danger signs; meningism, confusion, jaundice, convulsion, not feeding.
+E Fever over 2 days without a cause, or recurring.
+
+= phc-chickenpox | Chickenpox | Infections | 10.2
+~ varicella | itchy blisters
+> Symptomatic; antivirals for severe or high-risk disease.
+x varicella-zoster
+A Infectious until all lesions crust; isolate from pregnant and immunocompromised people.
+M Calamine; chlorphenamine; no aspirin under 16.
+M Aciclovir if immunocompromised, severe, pregnant, or adult within 48 hours: 800 mg 6 hourly for 7 days.
+M Child: aciclovir 20 mg/kg 6 hourly for 7 days (doctor prescribed).
+E Pneumonia, encephalitis, severely ill, pregnant, affected newborn.
+
+= phc-shingles | Shingles | Infections | 10.13
+~ herpes zoster | painful blistering band
+> Early aciclovir and good pain control.
+x varicella-zoster zoster-ophthalmicus
+A Offer HIV test.
+M Within 72 hours (or any active lesions if immunocompromised): aciclovir 800 mg five times daily for 7 days.
+M Paracetamol, tramadol if severe; amitriptyline 25 mg at night, up to 75 mg, for neuralgia.
+E Eye involvement (tip of nose), dissemination, neurological signs, uncontrolled pain, all children.
+
+= phc-malaria | Malaria | Emergency | 10.7.1 | em
+~ falciparum | fever after travel
+> Test every fever from a malaria area; artesunate before referring severe disease.
+x malaria-severe
+A! Test by smear or rapid test; one negative does not exclude it.
+A!@10.7.2 Severe: prostration, confusion, breathing difficulty, jaundice, shock, vomiting, low glucose, Hb below 7, dark urine.
+M Uncomplicated: artemether/lumefantrine 20/120 mg with fatty food; over 35 kg 4 tablets, 8 hours later, then 12 hourly (6 doses).
+M!@10.7.2 Severe: artesunate 2.4 mg/kg IM (under 20 kg: 3 mg/kg), correct glucose, transfer within 6 hours.
+E After first dose: under 2 years, pregnant, over 65, comorbidity; no response in 48 hours.
+E!@10.7.2 All severe malaria.
+
+= phc-malaria-prophylaxis | Malaria prophylaxis | Infections | 10.7.3
+~ travel | going to a malaria area
+> Bite avoidance plus doxycycline.
+M Nets, repellent, long clothing dusk to dawn.
+M Doxycycline 100 mg daily from 2 days before until 4 weeks after (over 8 years: 2 mg/kg).
+M Not in pregnancy or under 8 years.
+
+= phc-measles | Measles, mumps and rubella | Infections | 10.8
+~ rash with fever; parotitis | measles; swollen jaw
+> Notify measles, give vitamin A, isolate.
+A Measles: fever, blotchy rash and cough, runny nose or red eyes.
+M Under 5: vitamin A 200 000 IU (6–11 months 100 000), repeat next day.
+M Treat pneumonia or otitis with amoxicillin 45 mg/kg.
+E Adults, under 6 months, malnourished, immunocompromised, TB or complications.
+M@10.10 Mumps: fluids, paracetamol; isolate until swelling settles.
+E@10.10 Abdominal pain, swollen testes, meningitis.
+E!@10.11 Rubella in, or contact with, a pregnant woman.
+
+= phc-bilharzia | Bilharzia | Infections | 10.12
+~ schistosomiasis | blood in urine; bloody stool
+> Single dose praziquantel.
+x schistosomiasis
+M Praziquantel 40 mg/kg once.
+A Exclude glomerulonephritis before empirical treatment.
+M Acute infection suspected: praziquantel can harm; consult first.
+E Under 2 years, blood in urine at 60 days, suspected acute disease.
+
+= phc-tick-bite | Tick bite fever | Infections | 10.14
+~ rickettsia; eschar | black scab; fever; rash
+> Treat on suspicion.
+x tick-bite-fever
+M 45 kg and over: doxycycline 100 mg 12 hourly until 3 days after fever (max 7 days).
+M Under 45 kg: azithromycin 10 mg/kg daily for 3 days.
+M Pregnancy: doxycycline for 2 days, then azithromycin 500 mg daily for 3 days.
+E Severe disease, complications, cannot swallow, fever after 48 hours.
+
+= phc-eptb | TB outside the lungs | TB | 10.17
+~ TB meningitis; TB spine | lymph nodes; weight loss; night sweats
+> Refer immediately on suspicion.
+x tuberculosis tb-cryptococcal-meningitis
+A Night sweats, fever over 2 weeks, weight loss over 1.5 kg a month.
+A Matted nodes, one-sided effusion, back pain with weakness, ascites, meningism.
+E! All suspected cases.
+
+= phc-vhf | Viral haemorrhagic fever | Emergency | 10.18 | em
+~ Ebola; Crimean-Congo | fever with bleeding
+> Isolate, call the NICD, give ceftriaxone, arrange transfer.
+x viral-haemorrhagic-fever
+A! Ask about travel, outbreak areas and contacts in the last 21 days.
+M! Isolate with full contact precautions.
+M! NICD 011 386 6000, outbreak hotline 082 883 9920.
+M! Ceftriaxone 2 g IV (child 80 mg/kg IM).
+E! All, after discussion; list contacts.
+
+= phc-covid | COVID-19 | Infections | 10.19.1
+~ SARS-CoV-2 | cough; loss of smell
+> Home care if mild; oxygen and referral if severe.
+x covid-19
+A Mild: saturation 95% or more, breathing under 25, pulse under 120, alert.
+M Paracetamol; no antibiotics; no steroids unless on oxygen.
+E! Breathing over 25, saturation below 94%, pulse over 120 or confusion: oxygen and refer.
+
+= phc-disinfection | Antiseptics and disinfectants | Infections | 10.1
+~ wound cleaning | disinfect
+> Clean first; use the right solution.
+M Dirty wounds: chlorhexidine 0.05%. Clean wounds: saline or sterile water.
+M Surfaces: fresh chlorine solution, discard after 24 hours; never on skin.
+M Povidone iodine: avoid on large wounds or iodine allergy.

@@ -1,0 +1,52 @@
+= phc-conjunctivitis | Conjunctivitis | Eye | 18.1
+~ pink eye; allergic eye | red itchy eyes; discharge
+> Treat by cause; refer one-sided, painful or vision-affecting disease.
+x conjunctivitis-dry-eye
+A Itch and watering: allergic. Pus: bacterial. Watery with node: viral.
+M@18.1.1 Allergic, over 6: oxymetazoline 0.025% 6 hourly up to 7 days; then cromoglycate 2% (doctor initiated).
+M@18.1.2 Bacterial: chloramphenicol 1% ointment 6 hourly for 7 days.
+M@18.1.4 Viral: cold compresses; self-limiting.
+M!@18.1.2 Gonococcal (sudden, copious pus): ceftriaxone 250 mg IM and azithromycin 1 g; refer.
+M!@18.1.2 Child 1 month to 11 years under 45 kg: ceftriaxone 125 mg.
+E@18.1.2 One-sided, vision loss, cloudy cornea, irregular pupil, or no response in 5 days.
+
+= phc-newborn-eye | Conjunctivitis of the newborn | Eye | 18.1.3 | em
+~ ophthalmia neonatorum | sticky eyes in baby
+> Pus needs ceftriaxone at once; treat the parents.
+M Prevention: chloramphenicol ointment to every newborn after birth.
+M Sticky without pus: chloramphenicol 6 hourly for 7 days.
+M! Pus: saline washes 2–3 hourly and ceftriaxone 50 mg/kg IM.
+M! Abundant pus or swollen lids: hourly washes, ceftriaxone, refer.
+M Treat both parents: ceftriaxone 250 mg IM and azithromycin 1 g.
+E! Severe disease, or no response in 2 days.
+
+= phc-eye-injury | Eye injuries | Emergency | 18.3.1 | em
+~ chemical burn; foreign body; trauma | something in eye
+> Irrigate chemicals immediately; shield penetrating injury.
+M! Chemical: irrigate at least 30 minutes until pH about 7.4.
+M! Tetracaine 1% if needed (never to take home); chloramphenicol ointment.
+E! All chemical burns within 12 hours.
+M!@18.3.3 Penetrating: eye shield, no pressure pad; refer immediately.
+M@18.3.3 If delayed: atropine 1% and chloramphenicol ointment.
+M@18.3.2 Superficial foreign body: irrigate or lift with moist swab; chloramphenicol 5 days.
+E@18.3.2 Embedded, penetrating, welding or grinding injury, or cannot remove.
+
+= phc-red-eye | Painful red eye, corneal ulcer and glaucoma | Emergency | 18.5 | em
+~ keratitis; acute glaucoma | one painful red eye; halos
+> One painful red eye is urgent.
+x acute-glaucoma keratitis-endophthalmitis
+A! Consider ulcer, glaucoma, foreign body, orbital cellulitis.
+E! All, within 12–24 hours.
+M!@18.2 Ulcer: pad eye; chloramphenicol 6 hourly if referral delayed.
+A!@18.4 Glaucoma: severe pain, vomiting, hazy cornea, fixed mid-dilated pupil, halos.
+M!@18.4 Acetazolamide 500 mg then 250 mg 6 hourly (doctor prescribed); ophthalmologist within 12 hours.
+
+= phc-vision | Visual problems and lid abnormalities | Eye | 18.7
+~ cataract; squint; refraction | blurred vision
+> Measure acuity; pinhole and red reflex guide referral.
+A Snellen chart; below 6/12 try pinhole (improves: refractive error).
+A Absent red reflex: cataract, haemorrhage or detachment.
+E! Sudden loss, one red eye, hazy cornea in a child: within 24 hours.
+E New squint, white pupil, glaucoma: within days.
+E Cataract and refraction: routine.
+E@18.6 Ingrowing lashes, lid turning, ptosis: refer.

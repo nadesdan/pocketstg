@@ -1,0 +1,214 @@
+= phc-miscarriage | Miscarriage and early pregnancy bleeding | Pregnancy and gynaecology | 6.2 | em
+~ abortion; ectopic | bleeding in early pregnancy
+> Exclude ectopic and sepsis; oxytocin or misoprostol; anti-D if Rh negative.
+x miscarriage
+A! Septic: unstable vital signs, offensive products, uterus 12 weeks or more, history of interference.
+A!@6.10 Think of ectopic: missed period, pain, bleeding, dizziness, shoulder tip pain.
+M! Inevitable or incomplete: oxytocin 20 units in 1000 mL saline at 125 mL an hour (not if threatened).
+M! Septic: ceftriaxone 1 g IV and metronidazole 400 mg before referral.
+M@6.2.1 Incomplete first trimester: misoprostol 800 mcg sublingual, vaginal or buccal; repeat after 24 hours if needed.
+M Rh negative, 13 to 22 weeks: anti-D 50 mcg IM within 72 hours.
+E! Urgent: septic miscarriage, suspected ectopic, previous miscarriage or incompetent cervix.
+F@6.2.1 Review at 1 week; pregnancy test 3 weeks after medical treatment.
+
+= phc-aph | Antepartum haemorrhage | Pregnancy and gynaecology | 6.2.2 | em
+~ placenta praevia; abruption | bleeding from 22 weeks
+> No digital examination; saline and urgent referral.
+A! No vaginal examination until praevia is excluded by ultrasound.
+M! Treat shock; sodium chloride 0.9% IV.
+E! Urgent: all patients.
+
+= phc-top | Termination of pregnancy | Pregnancy and gynaecology | 6.3
+~ TOP; mifepristone | unwanted pregnancy
+> On request to 12 weeks; mifepristone then misoprostol.
+x termination-of-pregnancy
+A On request up to 12 weeks 0 days; later only on legal grounds.
+A@6.3.1 Confirm pregnancy and gestation; check HIV, Hb and Rh.
+M@6.3.1 Mifepristone 200 mg once, then 24 to 48 hours later misoprostol 800 mcg sublingual.
+M@6.3.1 No expulsion in 4 hours: further misoprostol 400 mcg. Over 9 weeks take misoprostol at the facility.
+M@6.3.1 Aspiration: misoprostol 400 mcg vaginally 3 hours before.
+M@6.3.1 Start contraception before the woman leaves.
+F@6.3.1 Review in 7 days; persisting bleeding needs urgent ultrasound.
+E@6.3.1 Over 12 weeks, uncertain dates, ectopic signs, significant disease or sepsis.
+
+= phc-antenatal-supplements | Antenatal supplements | Pregnancy and gynaecology | 6.4.1
+~ folate; iron; calcium; aspirin | booking visit
+> Folic acid early, iron, calcium for all, aspirin if at risk.
+M Folic acid 5 mg daily before conception and in the first trimester; throughout if high risk.
+M Ferrous sulfate 170 mg 12 hourly, or ferrous fumarate 200 mg daily.
+M Calcium 1 g daily, 4 hours apart from iron.
+M At risk of pre-eclampsia: aspirin 150 mg at night from 6 weeks (before 16) until 36 weeks.
+M Valproate is contraindicated in pregnancy and women who may become pregnant.
+
+= phc-pre-eclampsia | High blood pressure and pre-eclampsia | Pregnancy and gynaecology | 6.4.2 | em
+~ gestational hypertension; PET | raised BP; headache; epigastric pain
+> Methyldopa for mild; magnesium, nifedipine and urgent referral if severe.
+x preeclampsia
+A! Severe: BP 160/110 or more, platelets below 100 000, severe epigastric pain or headache, visual change, creatinine 120 or more, pulmonary oedema.
+M@6.4.2.1 Chronic or mild gestational hypertension: methyldopa 250 mg 8 hourly, up to 750 mg 8 hourly.
+M!@6.4.2.4 Severe: magnesium sulfate 4 g IV in 200 mL saline over 20 minutes, then 5 g IM in each buttock, then 5 g every 4 hours.
+M!@6.4.2.4 Stop magnesium if knee reflexes are lost, urine below 100 mL in 4 hours or respiratory rate below 16.
+M!@6.4.2.4 Respiratory depression: calcium gluconate 10% 10 mL slowly.
+M!@6.4.2.4 BP 160/110 or more: nifedipine 10 mg by mouth, repeat after 30 minutes if still high.
+E! Urgent: severe features. Pre-eclampsia without them within 24 hours.
+E@6.4.2.1 Chronic hypertension: within 2 days.
+E@6.4.2.2 Gestational hypertension: for delivery at 38 weeks.
+
+= phc-eclampsia | Eclampsia | Emergency | 6.4.2.5 | em
+~ fits in pregnancy | convulsion in pregnancy
+> Airway, left lateral, magnesium sulfate, urgent referral.
+x preeclampsia
+M! Airway, left lateral position, oxygen, urinary catheter.
+M! Magnesium sulfate 4 g IV in 200 mL saline over 20 minutes and 5 g IM in each buttock; then 5 g every 4 hours.
+M! Fits again: magnesium 2 g in 100 mL over 10 minutes.
+M! Check reflexes, urine output and breathing; calcium gluconate 10% 10 mL for depression.
+M! Alert and BP 160/110 or more: nifedipine 10 mg by mouth.
+E! Urgent: all cases.
+
+= phc-anaemia-pregnancy | Anaemia in pregnancy | Pregnancy and gynaecology | 6.4.3
+~ iron deficiency | low Hb in pregnancy
+> Treat below 10 g/dL; refer by level and gestation.
+x antenatal-problems
+A Anaemia is Hb below 11; check at booking, 28 to 32 weeks and about 36 weeks.
+M Hb below 10: ferrous sulfate 170 mg or fumarate 200 mg 12 hourly, for 3 months after Hb is normal.
+E! Same day: Hb below 6, or 6 to 7.9 with symptoms.
+E Within a week: 6 to 7.9 without symptoms. Below 10 at 36 weeks: transfer.
+
+= phc-syphilis-pregnancy | Syphilis in pregnancy | Pregnancy and gynaecology | 6.4.4
+~ congenital syphilis | positive test in pregnancy
+> Test at booking and about 32 weeks; penicillin; check the baby.
+x pregnancy-infections
+A Test at booking; repeat about 32 weeks. Treat while waiting for the RPR.
+M@12.8 Treat with benzathine benzylpenicillin; allergy needs desensitisation.
+M Well baby of a mother not fully treated more than 1 month before delivery: benzathine penicillin 50 000 units/kg IM once, never IV.
+E Baby: refer if mother untreated, under 3 doses, treated within 4 weeks, or baby has signs.
+
+= phc-uti-pregnancy | Urine infection and listeriosis in pregnancy | Pregnancy and gynaecology | 6.4.5
+~ pyelonephritis; cystitis | dysuria; loin pain; fever
+> Culture urine; pyelonephritis gets ceftriaxone and referral.
+x pregnancy-infections
+M@6.4.5.1 Cystitis: send urine culture and treat as for urinary infection while waiting.
+A@6.4.5.2 Pyelonephritis: fever 38 or more, loin tenderness, vomiting, shock.
+M!@6.4.5.2 Pyelonephritis: ceftriaxone 1 g IV (no calcium fluids), fluids.
+E!@6.4.5.2 Refer all pyelonephritis.
+E@6.4.6 Flu-like illness suggesting listeriosis: refer all.
+
+= phc-preterm | Preterm labour and ruptured membranes | Pregnancy and gynaecology | 6.4.7 | em
+~ PTL; PPROM; PROM | contractions before 37 weeks; water breaking
+> Steroids and nifedipine at 26 to 34 weeks; antibiotics for ruptured membranes.
+x preterm-labour
+A!@6.4.7.2 Confirm rupture with a sterile speculum; no digital examination.
+M!@6.4.7.1 26 to 34 weeks: betamethasone 12 mg IM, 2 doses 24 hours apart (or dexamethasone 8 mg, 3 doses 8 hourly).
+M!@6.4.7.1 Tocolysis: 200 mL saline, nifedipine 20 mg, 10 mg after 30 minutes, then 10 mg 4 hourly for up to 24 hours.
+M!@6.4.7.2 Preterm rupture: ampicillin 1 g IV 6 hourly for 48 hours, then amoxicillin 500 mg 8 hourly 5 days, and azithromycin 1 g once.
+M!@6.4.7.3 Term rupture over 12 hours: ampicillin 1 g IV and metronidazole 400 mg, then refer.
+E!@6.4.7.1 Under 26 weeks refer without tocolysis; refer all before 34 weeks.
+
+= phc-labour | Labour and delivery | Pregnancy and gynaecology | 6.5
+~ intrapartum; oxytocin; fetal distress | in labour
+> Partogram, pain relief, oxytocin after birth.
+M Chart progress on the partogram.
+M Pain: morphine 0.1 mg/kg IM (maximum 10 mg) 4 hourly, or nitrous oxide with oxygen.
+M! Fetal distress: left lateral, salbutamol 250 mcg IV over 2 minutes (not in heart disease), refer.
+M Third stage: exclude twins, oxytocin 10 units IM, clamp cord after 1 minute, controlled cord traction.
+M Rh negative mother, baby positive or unknown: anti-D 100 mcg IM within 72 hours.
+E! Prolonged labour, fetal distress, haemorrhage, retained placenta.
+
+= phc-newborn | Routine newborn care | Pregnancy and gynaecology | 6.6.1
+~ vitamin K; Apgar | baby just born
+> Dry, warm, breastfeed; vitamin K, eye ointment and birth vaccines.
+M Dry, skin to skin, clamp cord after 1 minute, breastfeed early.
+M Vitamin K 1 mg IM and chloramphenicol 1% eye ointment.
+M BCG and oral polio before going home.
+M@6.6.5 Mother with hepatitis B: immunoglobulin 0.5 mL and vaccine 0.5 mL within 12 hours.
+E Needed resuscitation, Apgar below 8 at 5 minutes, or weight below 2.0 kg.
+
+= phc-neonatal-resus | Newborn resuscitation | Emergency | 6.6.2 | em
+~ birth asphyxia | baby not breathing
+> Follow the algorithm in the guideline pages; ventilate first.
+M! Not breathing well: clamp the cord and ventilate by bag and mask, starting with room air.
+M! Follow each step of the algorithm in the guideline excerpt.
+M! Heart rate below 60: adrenaline 1:10 000, 0.1 mL/kg IV.
+M! Maternal opioid and apnoea: naloxone 0.1 mg/kg.
+M! Low glucose: dextrose 10% 2.5 to 5 mL/kg. Shock: saline 10 to 20 mL/kg.
+E! Refer all who are not completely normal.
+
+= phc-sick-neonate | Sick or small newborn | Emergency | 6.6.3 | em
+~ neonatal sepsis; hypoglycaemia; jaundice | not feeding; convulsions; floppy
+> Warm, check glucose, ceftriaxone and urgent referral.
+A! Danger: convulsions, lethargy, cannot feed, fast breathing over 60, indrawing, jaundice on day 1, abnormal temperature.
+M! Keep warm; treat glucose below 2.6 with a feed and recheck in 15 minutes.
+M! Below 1.4 or still low: dextrose 10% 2 mL/kg, then 3 mL/kg an hour.
+M! Suspected infection: ceftriaxone 80 mg/kg IM, even if jaundiced.
+M! Grunting or indrawing: oxygen 1 L a minute.
+E! Urgent: possible serious infection, early jaundice, small and not feeding.
+
+= phc-pph | Postpartum haemorrhage | Emergency | 6.7.1 | em
+~ PPH | heavy bleeding after birth
+> Massage, two lines, oxytocin, tranexamic acid, then ergometrine.
+x postpartum-haemorrhage
+M! Massage the uterus, empty the bladder, two wide-bore lines, compress bimanually.
+M! Oxytocin 20 units in 1000 mL saline at 250 mL an hour; saline fast in the other line.
+M! Tranexamic acid 1 g IV over 10 minutes (nurse needs a doctor's approval).
+M! No response: ergometrine 0.5 mg IM or oxytocin/ergometrine (avoid in hypertension or heart disease).
+M! Still bleeding: condom catheter balloon with 400 to 500 mL saline.
+E! Urgent: all cases.
+
+= phc-postpartum-infection | Puerperal sepsis and mastitis | Pregnancy and gynaecology | 6.7.2
+~ breast abscess; cracked nipples | fever after birth; painful breast
+> Sepsis is referred after antibiotics; keep breastfeeding with mastitis.
+x postpartum-fever
+A! Fever 38 or more with offensive lochia or pain.
+M! Sepsis: ceftriaxone 1 g IV and metronidazole 400 mg, then refer.
+M@6.7.4 Mastitis: flucloxacillin 500 mg 6 hourly for 5 days (allergy azithromycin 500 mg daily 3 days).
+M@6.7.3 Cracked nipples: correct attachment, zinc and castor oil ointment.
+E@6.7.4 Abscess or no improvement in 2 days.
+
+= phc-hiv-pregnancy | HIV in pregnancy | Pregnancy and gynaecology | 6.8
+~ PMTCT; vertical transmission | positive test in pregnancy
+> Same-day TLD unless TB symptoms; viral load at booking, 3 months and delivery.
+x art-regimens
+A Negative: retest at every visit, in labour and while breastfeeding.
+M Start TDF 300 mg, 3TC 300 mg, DTG 50 mg daily the same day; investigate TB symptoms first.
+M Creatinine above 85: replace TDF with abacavir 600 mg (doctor).
+M On ART: continue and do a viral load.
+M Diagnosed in labour: nevirapine 200 mg once and start TLD.
+M Cotrimoxazole 160/800 mg daily if CD4 200 or less or stage 3 or 4.
+E Creatinine above 85, ALT above 100, or CrAg positive without LP, symptomatic or in the first trimester.
+
+= phc-perinatal-mental | Mental health in pregnancy and after birth | Pregnancy and gynaecology | 6.9
+~ postnatal depression; puerperal psychosis | low mood; odd behaviour
+> Screen, support, do not stop stable treatment; psychosis is an emergency.
+A@6.9.1 Suicide risk is highest from 6 weeks before to 12 weeks after birth.
+M@6.9.1 Do not stop psychiatric medicine in a stable patient.
+M@6.9.1 Moderate to severe depression or anxiety: an SSRI is usually needed.
+A!@6.9.2 Psychosis: emergency; exclude delirium from puerperal sepsis.
+E!@6.9.2 Suicide risk, psychosis or risk to the infant: admit. All bipolar and psychotic patients: refer.
+
+= phc-ectopic | Ectopic pregnancy | Emergency | 6.10 | em
+~ tubal pregnancy | pain and missed period; collapse
+> Resuscitate and refer every suspected case.
+x ectopic-pregnancy
+A! Missed period, sudden pelvic pain, bleeding, dizziness, shock, shoulder tip pain.
+M! Treat shock; sodium chloride 0.9% IV.
+E! Urgent: all suspected cases.
+
+= phc-vaginal-bleeding | Abnormal and postmenopausal bleeding, dysmenorrhoea | Pregnancy and gynaecology | 6.11
+~ menorrhagia | heavy periods; period pain
+> Exclude pregnancy and disease; hormones and ibuprofen.
+x abnormal-uterine-bleeding menstrual-fertility
+A@6.11.1 Exclude pregnancy, cervical cancer and fibroids.
+M@6.11.1 Combined oral contraceptive for 3 to 6 months; ibuprofen 400 mg 8 hourly for 2 to 3 days.
+M@6.11.1 Anaemia: iron.
+E@6.11.2 Postmenopausal bleeding: refer all.
+E@6.11.1 Girl under 12 before puberty, no improvement or severe anaemia.
+M@6.12 Period pain: ibuprofen; add the combined pill if needed.
+
+= phc-menopause | Menopausal hormone therapy | Pregnancy and gynaecology | 6.13
+~ HRT; HT | hot flushes
+> Short-term for severe symptoms after checking contraindications.
+x menopause-incontinence
+A Not with breast or endometrial cancer, coronary disease, thrombosis, liver disease, undiagnosed bleeding or age 60 or more.
+M Doctor initiated; lowest effective dose, no longer than 5 years, review yearly.
+M With a uterus add a progestogen; without one estrogen alone.
+E Menopause before 40, bleeding, or need beyond 5 years.
