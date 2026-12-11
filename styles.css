@@ -324,3 +324,7 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#8a4b00}
   .linked a[data-guide=adult]{--brand:#4fb3c6}
   .guides button[aria-pressed=true]{color:#06242b}
 }
+
+/* Calculator results can run over several lines; child tools carry a label. */
+.calc-out{white-space:pre-line}
+.kidtag{display:inline-block;margin:.2rem 0;padding:.1rem .5rem;border:2px solid currentColor;border-radius:6px;font-weight:700;font-size:.85rem}

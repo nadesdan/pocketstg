@@ -1,0 +1,230 @@
+= paed-chart-survey | Flow chart: primary survey of a sick child | Emergency | 1.90 | em
+~ ABCDE; APLS summary; normal vital signs; AVPU | collapsed child; very ill child
+> Safe approach, then ABCDE; delay the secondary survey until stable.
+x paed-triage paed-cardiac-arrest
+A! Safe approach, stimulate, shout for help; no response: consider the arrest protocol.
+A! Airway and cervical spine: chin lift (jaw thrust if trauma); look, listen, feel.
+A Breathing: rate, recession, flare, air entry, cyanosis, oximetry.
+A Circulation: heart rate, pulse volume, capillary refill, bleeding. IV access and bloods (2 lines in trauma).
+A Disability: AVPU, pupils, posture, glucose. Exposure: rash, temperature, poisoning.
+A AVPU: V about GCS 12–13; P is GCS 8 or less.
+A Under 1 year: breaths 30–40, pulse 110–160. 1–2 years: 25–35, 100–150.
+A 2–5 years: 25–30, 95–140. 5–12 years: 20–25, 80–120. Over 12: 15–20, 60–100.
+M Weight in kg: age in years x 3, plus 7 (birth 3.5 kg), from 1 year.
+M ETT 1–10 years: age divided by 4, plus 4 mm; neonates usually 3–3.5 mm.
+M! Fluid 20 mL/kg; adrenaline 1:10 000 0.1 mL/kg; shock 4 J/kg; dextrose 10% 2 mL/kg.
+
+= paed-chart-arrest | Flow chart: cardiac arrest | Emergency | 1.91 | em
+~ CPR algorithm; Resuscitation Council | unresponsive; not breathing; no pulse
+> Breathing and pulse decide the arm; compress if pulse under 60 in a child.
+x paed-cardiac-arrest paed-chart-post-arrest
+A! Safe scene; unresponsive? breathing or gasping? pulse? Call for help and a defibrillator.
+M Pulse and breathing: recovery position, keep reassessing.
+M! Pulse, no effective breathing: a breath every 3 seconds (child), 2 seconds (infant).
+M! No pulse, unsure, or under 60: compressions 100–120 a minute, full recoil.
+M! 30:2 alone; 15:2 with two rescuers. Advanced airway: continuous compressions, 1 breath every 6 seconds.
+M! Shockable (VF or pulseless VT): 4 J/kg, resume CPR at once for 2 minutes.
+M! Not shockable (PEA or asystole): CPR 2 minutes; adrenaline as soon as there is access.
+M Adrenaline 0.01 mg/kg every 3–5 minutes.
+M VF or pulseless VT: amiodarone 5 mg/kg, or lidocaine 1.5 mg/kg then 0.5 mg/kg (max 3 mg/kg).
+A Causes: hypoxia, hypovolaemia, hypothermia, acidosis, potassium, glucose, pneumothorax, tamponade, toxins, trauma, thrombosis.
+
+= paed-chart-post-arrest | Flow chart: care after return of circulation | Emergency | 1.92 | em
+~ post resuscitation; ROSC | pulse returned
+> Protect brain and organs; find the cause.
+x paed-cardiac-arrest
+M! Maintain the airway; ventilate every 6 seconds if needed.
+M! Saturation 92–98%, CO2 35–45 mmHg; tidal volume 6 mL/kg, PEEP 5 or more, pH over 7.20.
+M Watch heart rate, BP, refill, urine and lactate; adrenaline infusion from 0.05 mcg/kg/minute.
+M Avoid temperature over 36.5 for 24 hours.
+M Glucose 8–10 mmol/L; avoid hypoglycaemia.
+M Treat seizures; consider EEG and brain imaging.
+F Wait at least 72 hours after normal temperature before judging outcome.
+
+= paed-chart-newborn-resus | Flow chart: newborn resuscitation | Emergency | 19.90 | em
+~ golden minute; birth asphyxia | newborn not breathing; floppy baby
+> Warm, dry, ventilate within the first minute.
+x paed-neonatal-resus
+A Term, breathing, good tone: routine care with mother.
+M! Otherwise warm, dry, stimulate, clear airway if needed. Under 30 weeks: plastic wrap, do not dry.
+M! Gasping, apnoea or heart rate under 100: ventilate with air, 30–40 a minute; preterm start 30–40% oxygen.
+A Recheck every 30–60 seconds. Heart rate still under 100: add oxygen as needed.
+M! Heart rate under 60: consider intubation; compressions 3:1 with breaths, each cycle 2 seconds.
+M! Still under 60: adrenaline 1:10 000 IV 0.1–0.3 mL/kg, repeat after 3–5 minutes (ETT 1 mL/kg only without access).
+M Hypovolaemia: saline 10 mL/kg over 5–10 minutes. Check glucose; think of pneumothorax.
+A Right-hand saturation: over 60% at 1 minute, 70% at 3, 80% at 5; 90–95% after 10 minutes.
+F Temperature 36.5–37.5; saturation 90–95%.
+
+= paed-chart-hiv-unknown | Flow chart: abandoned infant, HIV exposure unknown | HIV | 9.90
+~ foundling; unknown maternal status | abandoned baby
+> Treat as high-risk exposed while testing.
+x paed-hiv-exposed paed-hiv-testing
+M! HIV PCR and rapid test; nevirapine daily and zidovudine twice daily, both 6 weeks.
+A PCR negative: repeat at 10 weeks of age or 4 weeks after stopping nevirapine; negative again: manage as exposed.
+M! PCR positive: stop prophylaxis, start ART, confirm with a second PCR or viral load.
+
+= paed-chart-hiv-high-vl | Flow chart: high maternal viral load after delivery | HIV | 9.91
+~ maternal viraemia; new maternal diagnosis | mother unsuppressed while breastfeeding
+> Test the baby now; prophylaxis depends on recent breastfeeding.
+x paed-hiv-exposed
+M! Mother: re-suppress urgently, or start ART if newly diagnosed.
+A! Immediate infant PCR in all.
+M! Breastfed in the last week: zidovudine twice daily 6 weeks, nevirapine at least 12 weeks.
+M Continue nevirapine until maternal viral load is under 50; PCR 6 weeks after it stops.
+M Not breastfed for over a week: no prophylaxis; routine tests at 10 weeks, 6 months, after breastfeeding, 18 months.
+M! Any positive PCR: confirm, stop prophylaxis, start ART and co-trimoxazole.
+
+= paed-chart-art-neonate-term | Flow chart: newborn ART, 2 kg or more and 35 weeks or more | HIV | 9.92
+~ neonatal ART doses | HIV-positive newborn
+> Zidovudine, lamivudine, nevirapine until 4 weeks and 3 kg.
+x paed-hiv-neonate paed-chart-art-neonate-preterm
+M! Birth to under 4 weeks: zidovudine + lamivudine + nevirapine.
+M! 2 to under 3 kg, each dose twice daily: zidovudine 10 mg (1 mL), lamivudine 5 mg (0.5 mL), nevirapine 15 mg (1.5 mL).
+M! 3 to under 4 kg: zidovudine 15 mg, lamivudine 8 mg, nevirapine 20 mg, twice daily.
+M! 4 to under 5 kg: zidovudine 20 mg, lamivudine 10 mg, nevirapine 30 mg, twice daily.
+A Baseline: confirmatory PCR or viral load, CD4, FBC; resistance test if mother failing TLD2 or a protease inhibitor.
+F Review after 1 week, then every 1–2 weeks.
+M 4 weeks old and 3 kg or more: switch to abacavir + lamivudine + dolutegravir.
+M 4 weeks old but under 3 kg: zidovudine 12 mg/kg, lamivudine 4 mg/kg, nevirapine 6 mg/kg, twice daily.
+
+= paed-chart-art-neonate-preterm | Flow chart: newborn ART, under 2 kg or under 35 weeks | HIV | 9.93
+~ preterm ART doses | HIV-positive preterm baby
+> Weight-based doses by gestation and age; 10 mg/mL solutions.
+x paed-hiv-neonate paed-chart-art-neonate-term
+M! Under 30 weeks, birth to 4 weeks old: zidovudine, lamivudine, nevirapine each 2 mg/kg twice daily.
+M Under 30 weeks, 4–8 weeks: zidovudine 3 mg/kg, lamivudine and nevirapine 4 mg/kg, twice daily.
+M Under 30 weeks, 8–10 weeks: zidovudine 12 mg/kg, lamivudine 4 mg/kg, nevirapine 6 mg/kg.
+M! 30 to under 35 weeks, under 2 weeks old: all three 2 mg/kg twice daily.
+M 30–35 weeks, 2–4 weeks: zidovudine 3 mg/kg, lamivudine 2 mg/kg, nevirapine 4 mg/kg.
+M 30–35 weeks, 4–6 weeks: zidovudine 3 mg/kg, lamivudine 4 mg/kg, nevirapine 6 mg/kg.
+M 30–35 weeks, 6–8 weeks: zidovudine 12 mg/kg, lamivudine 4 mg/kg, nevirapine 6 mg/kg.
+F Adjust doses for weight; switch to abacavir + lamivudine + dolutegravir at 4 weeks or more and 3 kg.
+
+= paed-chart-art-regimens | Flow chart: first ART regimen by age and weight | HIV | 9.94
+~ first line ART | new child with HIV
+> Regimen changes at 3 kg and again at 30 kg and 10 years.
+x paed-hiv-child
+M Neonates (from 2 kg, under 4 weeks): zidovudine + lamivudine + nevirapine.
+M From 4 weeks and 3 kg, under 10 years: abacavir + lamivudine + dolutegravir.
+M 10 years and 30 kg: tenofovir + lamivudine + dolutegravir after checking kidney function.
+A No viral load needed before these changes.
+
+= paed-chart-art-switch | Flow chart: switching to a dolutegravir regimen | HIV | 9.95
+~ DTG switch; TLD switch | on efavirenz or protease inhibitor
+> Most switch regardless of viral load.
+x paed-chart-art-pi paed-hiv-child
+M On efavirenz, AZT/3TC/DTG, or a protease inhibitor under 2 years: switch whatever the viral load.
+M TLD if over 10 years, over 30 kg and kidneys normal; otherwise abacavir/lamivudine/DTG.
+M No tenofovir and abacavir hypersensitivity: zidovudine/lamivudine/DTG.
+A Protease inhibitor over 2 years with viral load under 1000: switch.
+A Two viral loads 1000 or more, adherence under 80% (adolescent or adult): switch, no resistance test.
+E Same but adherence over 80%: HIV expert for resistance test.
+A Under 10 years or under 30 kg: use the child protease inhibitor chart.
+
+= paed-chart-art-pi | Flow chart: child on a protease inhibitor switching to dolutegravir | HIV | 9.96
+~ lopinavir switch | child on lopinavir/ritonavir
+> Under 10 years or 30 kg and never on dolutegravir.
+x paed-chart-art-switch
+M On a protease inhibitor under 2 years: switch to abacavir + lamivudine + dolutegravir.
+M 2 years or more with viral load under 1000: switch.
+A Two viral loads 1000 or more and adherence under 80%: tablets, switch.
+M Same on solution or pellets: consider 4-in-1 capsules; repeat viral load in 2–3 months.
+A Repeat under 1000: switch to dolutegravir.
+E Adherence over 80%, or repeat 1000 or more: HIV expert.
+F Viral load over 50 before the change: repeat 3 months after.
+
+= paed-chart-art-failure | Flow chart: virological failure on TLD | HIV | 9.97
+~ TLD resistance | viral load 1000 or more on TLD
+> Adherence first; resistance testing is rarely needed.
+x paed-chart-art-vl
+A On TLD under 2 years, or adherence under 80%: repeat viral load in 6 months and fix adherence.
+A At least 2 years, adherence over 80%, never failed before (TLD1): resistance test not usually indicated.
+E Previous regimen failed (TLD2): HIV expert for resistance test and individual regimen.
+E TLD1 with doubtful history, perinatal infection or interacting drugs: discuss.
+M CD4 every 6 months; under 200: discuss; consider co-trimoxazole.
+F Repeat viral load 3 months after a new regimen.
+
+= paed-chart-art-vl | Flow chart: raised viral load on ART | HIV | 9.98
+~ viral load monitoring; ABCDE | viral load 50 or more
+> Find the cause, support adherence, repeat in 3 months.
+x paed-chart-art-failure
+A Viral load under 50: routine monitoring.
+A 50 or more: adherence, infections, wrong dose, drug interactions, resistance (over 2 years on ART).
+M Enhanced adherence support; condoms and contraception.
+F Repeat in 3 months.
+A Still over 50, on TLD under 2 years, or poor adherence or 50–999 persisting: repeat in 6 months.
+E On TLD 2 years or more with two loads 1000 or more and good adherence, or one with CD4 under 200 or opportunistic infection: failure chart.
+
+= paed-chart-tb-newborn | Flow chart: newborn exposed to TB | Tuberculosis | 10.90
+~ TB exposure at birth | mother with TB
+> Exclude disease, then decide on preventive therapy.
+x paed-tb-perinatal paed-tb-preventive
+A! Assess for TB disease (chest X-ray if available); BCG at discharge.
+E! Looks like TB: phone an expert, investigate or refer.
+M Disease confirmed or clinical: treat; ART or prophylaxis if indicated; monthly follow-up; repeat BCG after.
+A Mother infectious if under 2 months of treatment, not improving, or not converted.
+M Not infectious: no preventive therapy.
+M Infectious, drug-susceptible or unknown: baby on nevirapine, dolutegravir or lopinavir: 6H; otherwise 3RH.
+E Drug-resistant mother: expert.
+F Check weight, doses, side effects and symptoms; repeat BCG when done.
+
+= paed-chart-asthma-acute-under6 | Flow chart: acute asthma under 6 years | Emergency | 15.90 | em
+~ preschool asthma attack | wheeze; tight chest; silent chest
+> Grade by the worst feature.
+x paed-asthma-acute paed-chart-asthma-acute-6to11
+A Mild or moderate: saturation 94% or more, phrases, rate 40 or less.
+A! Severe: saturation 90–94%, words, agitated, rate over 40; heart rate over 150 (4–5 years), over 180 (3 and under).
+A! Life-threatening: saturation under 90%, drowsy, silent chest, rate over 60 or feeble.
+M Mild or moderate: salbutamol 2–4 puffs by spacer (max 10), or nebuliser 0.5 mL plus saline 3.5 mL; every 20 minutes for an hour.
+M! Severe: oxygen to 94%; salbutamol 0.5 mL + ipratropium 2 mL + saline 1.5 mL every 20 minutes for 2 hours.
+M! Life-threatening: salbutamol 1 mL + ipratropium 2 mL + saline 1 mL every 15 minutes; high care.
+M! Prednisone 1 mg/kg (max 20 mg under 2, 30 mg 2–5 years); cannot swallow: hydrocortisone 4 mg/kg 6 hourly (max 100 mg).
+M! Over 2 years not responding: with paediatrician, magnesium 50 mg/kg in saline 20 mL over 20 minutes (max 2 g).
+A Check hourly; response: breathing rate under 30, normal speech, flow up over 20%.
+E! No response: exclude airway obstruction, prepare to intubate, refer.
+F Improved: repeat 2–4 hourly as needed; prednisone daily 5 days (max 40 mg).
+
+= paed-chart-asthma-acute-6to11 | Flow chart: acute asthma 6 to 11 years | Emergency | 15.91 | em
+~ school-age asthma attack | wheeze; tight chest; silent chest
+> Grade by the worst feature.
+x paed-asthma-acute paed-chart-asthma-acute-under6
+A Mild or moderate: saturation 94% or more, phrases, rate 30 or less, flow over 50% predicted.
+A! Severe: saturation 90–94%, words, rate over 30, pulse over 120, flow 50% or less.
+A! Life-threatening: saturation under 90%, drowsy, silent chest, pulse under 60, cannot blow.
+M Mild or moderate: salbutamol 2–4 puffs by spacer (max 10), or nebuliser 1 mL plus saline 3 mL; every 20 minutes for an hour.
+M! Severe: oxygen to 94%; salbutamol 1 mL + ipratropium 2 mL + saline 1 mL every 20 minutes for 2 hours.
+M! Life-threatening: same mixture every 15 minutes; high care.
+M! Prednisone 1 mg/kg (max 40 mg); cannot swallow: hydrocortisone 4 mg/kg 6 hourly (max 100 mg).
+M! Not responding: with paediatrician, magnesium 50 mg/kg in saline 20 mL over 20 minutes (max 2 g).
+E! No response: exclude airway obstruction, prepare to intubate, refer.
+F Improved: repeat 2–4 hourly as needed; prednisone daily 5 days (max 40 mg).
+
+= paed-chart-asthma-chronic | Flow chart: chronic asthma, diagnose, treat, review | Respiratory | 15.92
+~ asthma control score; step up; step down | recurrent wheeze; night cough
+> Score control over 4 weeks and adjust the step.
+x paed-asthma-under6 paed-asthma-6to11
+A Under 6: recurrent wheeze, no other cause, and response to treatment. Peak flow cannot diagnose.
+A 6–11: reversible FEV1 over 12%, peak flow improving over 15%, or variability over 10%.
+M Under 6: step 1 salbutamol as needed; step 2 beclometasone 100 mcg daily; step 3 12 hourly; step 4 refer.
+M 6–11: budesonide/formoterol 80/4.5 mcg as needed (steps 1–2), plus daily (step 3), 12 hourly (step 4).
+F Score 1 each: day symptoms over twice a week, night waking, reliever over twice a week, limited activity.
+F 0 well controlled; 1–2 partly; 3–4 uncontrolled.
+F Step down after more than 3 months of control with no attack in a year.
+F Before stepping up check adherence, technique, exposures, other illness and medicines.
+
+= paed-chart-sodium-low | Flow chart: working out low sodium | Intensive care | 23.90
+~ hyponatraemia causes; SIADH | sodium under 135
+> Osmolality, then volume, then urine sodium.
+x paed-chart-sodium-high
+A Osmolality 280–295: pseudohyponatraemia. Over 295: high glucose or hypertonic fluid.
+A Under 280 and dry: urine sodium over 20 renal loss; 20 or less other loss.
+A Normal volume, urine sodium over 20: SIADH, glucocorticoid deficiency, diuretics.
+A Overloaded: urine sodium over 20 renal failure; 20 or less heart failure, cirrhosis, nephrotic.
+
+= paed-chart-sodium-high | Flow chart: working out high sodium | Intensive care | 23.91
+~ hypernatraemia causes | sodium over 145
+> Assess volume first.
+x paed-chart-sodium-low
+A Dry: urine sodium over 20 renal (diuretics, kidney disease); under 20 sweat, burns, diarrhoea, fistula.
+A Normal volume: diabetes insipidus, poor drinking, skin or lung loss.
+A Overloaded, urine sodium over 20: salt gain (hypertonic fluid, bicarbonate, salt tablets, Cushing, aldosterone).

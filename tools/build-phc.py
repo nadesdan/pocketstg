@@ -55,7 +55,7 @@ if GUIDE == 'paeds':
                 'Nephrology and urology', 'Endocrine system', 'Infectious diseases', 'HIV and AIDS', 'Tuberculosis', 'Surgical prophylaxis',
                 'Rheumatology', 'Central nervous system', 'Child and adolescent psychiatry', 'Respiratory system', 'Eye conditions',
                 'Ear, nose and throat', 'Poisoning', 'Neonatal conditions', 'Pain control', 'Palliative care', 'Anaesthetics',
-                'Paediatric intensive care', 'Adolescence', 'Drug allergies']
+                'Paediatric intensive care', 'Adolescence', 'Drug allergies', 'Annexures']
 
 index = json.load(open(f'guidelines/{GUIDE}/index.json', encoding='utf-8'))
 by_n = {s['n']: s for s in index}
@@ -71,7 +71,9 @@ def doc(name):
 def span(n):
     """Pages of a section: to the next section that is not its child."""
     s = by_n[n]
-    same = [x for x in index if x['file'] == s['file']]
+    if 'pages' in s:
+        return s['file'], s['pages']
+    same = [x for x in index if x['file'] == s['file'] and 'pages' not in x]
     later = [x for x in same[same.index(s) + 1:] if not x['n'].startswith(n + '.') and x['pdfPage'] >= s['pdfPage']]
     end = later[0]['pdfPage'] if later else s['pdfPage'] + 3  # last section of a file
     if GUIDE != 'phc' and later and int(later[0]['n'].split('.')[0]) - int(n.split('.')[0]) not in (0, 1):
@@ -86,6 +88,10 @@ def source(n):
     ch = int(n.split('.')[0])
     version, url = NEWER.get(ch, (UPDATED, CONSOLIDATED))
     page = s['page'] or f'{ch}.?'
+    if 'url' in s:  # annexure: its own file and version, not a chapter
+        return {'chapterNo': ch, 'chapter': CHAPTERS[ch], 'chapterPdf': s['url'], 'chapterVersion': s['version'], 'errata': [],
+                'section': s['label'], 'page': page, 'pdfPage': s['pdfPage'], 'chapterUpdated': s['version'], 'newer': None,
+                'update': None, 'verified': True}
     return {'chapterNo': ch, 'chapter': CHAPTERS[ch], 'chapterPdf': url, 'chapterVersion': version, 'errata': [],
             'section': f"{n} {s['title'][0]}{s['title'][1:].lower()}", 'page': page, 'pdfPage': s['pdfPage'],
             'chapterUpdated': version, 'newer': url if ch in NEWER else None, 'update': None, 'verified': True}
@@ -161,7 +167,8 @@ for t in topics:
         sections[sec].append(step)
         name, pages = span(n)
         have = numbers(' '.join(doc(name)[p - 1].get_text() for p in pages))
-        lost = sorted(numbers(text) - have)
+        # a chart page is a picture: its numbers were read by eye and cannot be checked here
+        lost = [] if by_n[n].get('image') else sorted(numbers(text) - have)
         if lost:
             misses.append(f"{t['id']} [{n}] {', '.join(lost)} | {text}")
     out.append({'id': t['id'], 'guide': GUIDE, 'title': t['title'], 'specialty': t['specialty'], 'emergency': t['em'],

@@ -35,3 +35,13 @@ export const TOOL_LINKS = {
   gcs: ['stroke', 'status-epilepticus'],
   benzoEquiv: ['substance-withdrawal'],
 };
+
+// Child calculators, linked from paediatric hospital topics.
+export const KID_TOOL_LINKS = {
+  kidEmergency: ['paed-cardiac-arrest', 'paed-chart-survey', 'paed-chart-arrest', 'paed-triage'],
+  kidAnaphylaxis: ['paed-anaphylaxis'],
+  kidAsthma: ['paed-asthma-acute', 'paed-chart-asthma-acute-under6', 'paed-chart-asthma-acute-6to11'],
+  kidRehydration: ['paed-diarrhoea-shock'],
+  kidPef: ['paed-annex-asthma-monitoring', 'paed-asthma-6to11', 'paed-chart-asthma-chronic'],
+  kidPefVariability: ['paed-annex-asthma-monitoring'],
+};
