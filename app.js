@@ -420,7 +420,7 @@ function stepsHtml(topic, steps) {
 }
 
 function origHtml(topic) {
-  const rows = Object.entries(topic.sources).map(([k, s], i) => `<tr data-src="${k}"><td>§${i + 1}</td><td>Ch ${s.chapterNo}${s.chapter ? `: ${esc(s.chapter)}` : ''}<br><span class="muted">${esc(s.section)}</span></td><td>${s.page ? `${esc(s.page)}<br><span class="muted">PDF p.${s.pdfPage}</span>` : '<span class="badge-warn">n/a</span>'}</td><td>${s.errata?.length ? s.errata.map((e) => esc(e.title)).join('<br>') : 'none listed'}${s.verified ? '' : ' <span class="badge-warn">not in STG text</span>'}</td></tr>`).join('');
+  const rows = Object.entries(topic.sources).map(([k, s], i) => `<tr data-src="${k}"><td>§${i + 1}</td><td>${typeof s.chapterNo === 'number' ? 'Ch ' : ''}${s.chapterNo}${s.chapter ? `: ${esc(s.chapter)}` : ''}<br><span class="muted">${esc(s.section)}</span></td><td>${s.page ? `${esc(s.page)}<br><span class="muted">PDF p.${s.pdfPage}</span>` : '<span class="badge-warn">n/a</span>'}</td><td>${s.errata?.length ? s.errata.map((e) => esc(e.title)).join('<br>') : 'none listed'}${s.verified ? '' : ' <span class="badge-warn">not in STG text</span>'}</td></tr>`).join('');
   const first = Object.values(topic.sources)[0];
   return `<section class="orig" id="orig"><h2>${esc(first.section)}, p.${esc(first.page || '')}</h2>
     <p><strong>${esc(GUIDES[guideOf(topic)].edition.title)}</strong>, ${esc(GUIDES[guideOf(topic)].edition.edition)}<br><span class="muted">${esc(GUIDES[guideOf(topic)].edition.publisher)}</span></p>

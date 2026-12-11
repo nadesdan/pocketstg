@@ -1,0 +1,29 @@
+= paed-mac | Mycobacterium avium complex (MAC) infection | Infections | 8.15
+~ MAC; atypical mycobacteria; disseminated MAC | HIV; enlarged abdominal lymph nodes; low blood counts
+> Specialist-started combination of a macrolide, ethambutol and rifampicin.
+A Occurs in extremely immunocompromised children. In HIV it is usually disseminated, often with enlarged abdominal lymph nodes and low blood counts; lung, gut or skin disease is less common.
+A MAC may be grown from blood, bone marrow, lymph node or other sterile fluids. Confirm with a biopsy for histology and culture, or 2 culture-positive sputa or gastric aspirates; it often colonises the lungs without causing disease.
+A If the diagnosis is in doubt, consult a paediatric infectious disease specialist or microbiologist before starting treatment.
+M Single enlarged peripheral lymph node: excision is therapeutic.
+M Specialist initiated: find and treat the cause of the immune suppression; use at least 3 medicines.
+M Macrolide: clarithromycin 7.5 mg/kg/dose oral 12 hourly, or azithromycin 10 mg/kg/day oral if the child is on efavirenz.
+M Plus ethambutol 20–25 mg/kg oral once daily.
+M Plus rifampicin 10–20 mg/kg oral once daily, maximum 600 mg.
+E Poor response: refer to consider a quinolone, amikacin or rifabutin.
+
+= paed-toxoplasmosis | Toxoplasmosis | Infections | 8.22
+~ toxoplasma encephalitis | headache and focal neurological signs
+> Rare in children; refer every case.
+A Rare in children. Usually encephalitis with focal neurological signs and headache; eye and lung disease also occur.
+A Diagnose with blood and CSF serology; CSF PCR may help. CT brain usually shows multiple bilateral, focal ring-enhancing lesions.
+E! Refer all cases.
+
+= paed-necrotic-spider | Necrotic spider bites | Emergency | 18.2.5.2
+~ violin spider; recluse; sac spider; Loxosceles; Cheiracanthium | painless bite with a spreading skin sore
+> Supportive care and pain relief; debride large necrotic lesions once margins are clear.
+A Violin (Loxosceles) and sac (Cheiracanthium) spiders can cause local necrotic skin lesions.
+A Bites are initially painless. Skin lesions range from mild redness to blistering, bluish discolouration and frank necrosis.
+A Occasional systemic effects: nausea, vomiting, fever, chills, joint pain, haemolysis, low platelets, haemoglobinuria and kidney failure.
+M Supportive care. Surgical debridement may be needed once clear margins form around the necrotic area.
+M Pain: paracetamol 15 mg/kg/dose oral 6 hourly as required.
+M Antibiotics for septic lesions.

@@ -5,6 +5,14 @@ const idx = JSON.parse(readFileSync('guidelines/index.json', 'utf8'));
 const man = JSON.parse(readFileSync('guidelines/manifest.json', 'utf8'));
 // topic -> { sourceKey: section number }
 const MAP = {
+  'peak-flow-asthma-monitoring': { main: 'A5' },
+  'inhaler-spacer-devices': { main: 'A6' },
+  'cv-risk-assessment-tools': { main: 'A7' },
+  'statin-ics-comparative-doses': { main: 'A8' },
+  'inhalation-anaesthesia-fluids': { main: '12.2.2', fluids: '12.5' },
+  'implant-not-found': { main: '5.14.2' },
+  'icu-patient-safety': { main: '23.11.1' },
+  'hbv-hcc-caregivers': { main: '24.1.5' },
   'atrial-fibrillation': { main: '3.3.1.1', anticoag: '3.3.1.1' },
   'chest-pain-acs': { main: '3.2', emerg: '20.4' },
   'acute-heart-failure': { main: '3.4', emerg: '20.10' },

@@ -1,0 +1,54 @@
+= phc-barrier-contraception | Condoms and barrier methods | Family planning | 7.3
+~ male condom; female condom; dual protection | condoms; barrier contraception
+> Condoms alone are the least effective method; use them with another method and for protection against HIV and STIs.
+M Male and female condoms alone are the least effective contraceptive method; use them with another method, for example a copper IUCD.
+M Condoms are recommended to reduce the risk of getting HIV and other STIs.
+M Condoms or other barrier methods may be an option for contraception when other methods are contraindicated.
+
+= phc-hiv-developmental-delay | Developmental delay in a child with HIV | HIV | 11.9
+~ developmental delay; neurodevelopmental | learning problems; motor delay
+> Refer for assessment and neurodevelopmental rehabilitation.
+E Refer children with cognitive (learning) problems and motor delays for assessment and neurodevelopmental rehabilitation.
+
+= phc-substance-mood | Mood disorder caused by substance use | Mental health | 16.9.2
+~ substance-induced mood disorder; drug-induced depression | low mood after drugs or alcohol
+> Remove the substance and detoxify; treat the mood disorder only if it lasts beyond 2 weeks.
+A Mood disorder secondary to substance use or withdrawal, for example alcohol, cannabis and methamphetamines.
+M Generally treated by removal of the causative substance.
+M Acute detoxification is needed, then maintenance treatment.
+M If mood symptoms last more than 2 weeks, consider treating the mood disorder as in Section 16.4.
+
+= phc-mental-special-groups | Mental health: intellectual disability, older people, sexuality | Mental health | 16.8.1
+~ learning disability; older patient; sexual health; transgender | behaviour change in intellectual disability
+> Look for pain, constipation and other physical causes; use the lowest drug doses; involve family and social workers.
+A Intellectual disability: difficulty communicating can lead to over-diagnosis of psychiatric conditions; allow more consultation time and take the history from family members.
+A Intellectual disability: pain or constipation may show as emotional distress; fear, anxiety or depression may cause aggression or odd behaviour.
+A Intellectual disability: consider anxiety, depression and epilepsy before psychosis.
+A! Intellectual disability: high risk of sexual and physical violence from family, neighbours or strangers; keep a high suspicion of abuse.
+M Intellectual disability: a supportive, caring and secure environment is essential; work with social workers, occupational therapists, counsellors and the social development and education departments.
+M Intellectual disability: use the lowest possible medicine doses to achieve the desired effect.
+E Intellectual disability: residential placement may be needed; refer to a social worker (may need MHCA Form 04 and two Form 05s).
+A@16.8.2 Older patients (45 years and over): new psychiatric diagnoses are uncommon; actively exclude medical causes such as anaemia, pain, constipation, dementia, chronic kidney disease, COPD and malignancy.
+M@16.8.2 Older patients are very sensitive to side effects: use the lowest possible dose to achieve the desired effect.
+M@16.8.2 Educate family or carers about the condition and how to manage behaviour at home; refer them to a social worker or counsellor.
+A@16.8.3 Sexual problems are more frequent in people with mental illness: low sex drive, anorgasmia or impotence can come from the illness, medicine side effects (for example fluoxetine) or substance use.
+A@16.8.3 Hypersexuality may occur in intellectual disability, manic or psychotic states, emotional dysregulation or substance use.
+E@16.8.3 Specific sexual disorders such as vaginismus need specialist treatment; refer for assessment.
+M@16.8.3 Mental illness is more common in people with alternative sexual orientations or who are transgender; disclosure depends on a non-judgemental, accepting environment; refer to a counsellor or social worker and counsel family members and caregivers.
+E@16.8.4 Maternal mental health: see Section 6.9 of this guide and Chapter 15 of the Adult Hospital STGs.
+
+= phc-diabetes-obesity-bp | Obesity and high blood pressure in diabetes | Endocrine | 9.5.1
+~ weight; hypertension in diabetes | waist circumference; BMI
+> Lose weight, treat lipids, blood pressure and glucose together.
+A Abdominal obesity: waist circumference over 94 cm in men and over 80 cm in women.
+A BMI 18.5–24.9 normal; 25.0–29.9 overweight; 30.0–34.9 mildly obese; 35.0–39.9 moderately obese; over 40 extremely obese.
+M Lower food intake and more physical activity are crucial to losing weight.
+M Treat the metabolic risk factors: dyslipidaemia, hypertension and hyperglycaemia.
+A@9.5.3 Hypertension is confirmed when blood pressure stays above 140/90 mmHg on two separate days; lowering it reduces cardiovascular risk; see Section 4.7.
+
+= phc-pep-non-occupational | PEP after non-occupational exposure | HIV | 21.3.6.3
+~ post-exposure prophylaxis; human bite; shared needles; burst condom | bite; needle sharing; contact sport blood
+> Manage as for occupational exposure; human bites need hepatitis B but not HIV prophylaxis.
+A Exposures include human bites (hepatitis B prophylaxis, not HIV), sharing needles in recreational drug use, consensual sex with a burst condom, and contact sport with blood exposure.
+M Manage inadvertent HIV and hepatitis B exposure as for occupational exposure; see Section 21.3.6.1.
+M Sexual exposure, for example a burst condom: consider emergency contraception and STI prophylaxis case by case, as in Section 21.3.6.2.

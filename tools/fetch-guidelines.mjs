@@ -61,6 +61,8 @@ text.forEach((p, i) => {
     if (m && m[2] === m[2].toUpperCase()) sections.push({ n: m[1], title: m[2].replace(/\s+/g, ' '), pdfPage: i + 1, page: printed, chapterUpdated: upd });
   }
 });
+// Appendices V, VI, VII and VIII are not numbered sections; give them keys A5 to A8 (page labels from their footers)
+for (const [n, title, pdfPage, page] of [['A5', 'ASTHMA MONITORING', 849, 'AV.1'], ['A6', 'DEVICES FOR RESPIRATORY CONDITIONS', 852, 'AVI.1'], ['A7', 'CARDIOVASCULAR RISK ASSESSMENT', 856, 'AVII.1'], ['A8', 'COMPARATIVE DOSE TABLES', 861, 'AVIII.1']]) sections.push({ n, title, pdfPage, page, chapterUpdated: '14 August 2026' });
 writeFileSync(resolve(out, 'index.json'), JSON.stringify(sections, null, 1));
 writeFileSync(manifestPath, JSON.stringify({ fetchedAt: new Date().toISOString(), source: PAGE, url: consolidated, errata, pdfPages: text.length, sections: sections.length }, null, 1));
 console.log(`OK ${consolidated}\npages ${text.length}, sections ${sections.length}, errata links ${errata.length}`);

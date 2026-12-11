@@ -13,7 +13,9 @@ test('library has at least 20 unique topics with valid specialties', () => {
 
 test('every topic has all four sections, urgent actions and a source', () => {
   for (const t of TOPICS) {
-    for (const k of Object.keys(SECTION_LABELS)) assert.ok(t.sections[k]?.length, `${t.id}/${k}`);
+    // reference topics (appendix tables and one-paragraph sections) hold only the sections the guideline gives
+    if (t.reference) assert.ok(Object.values(t.sections).flat().length, `${t.id} has no steps`);
+    else for (const k of Object.keys(SECTION_LABELS)) assert.ok(t.sections[k]?.length, `${t.id}/${k}`);
     if (!t.routine) assert.ok(urgentSteps(t).length, `${t.id} urgent`);
     assert.ok(t.sources.main, `${t.id} source`);
     for (const st of Object.values(t.sections).flat()) assert.ok(t.sources[st.src || 'main']);

@@ -2,6 +2,86 @@
 // Edition URL: https://www.health.gov.za/wp-content/uploads/2026/09/Hospital-Level-Adult-Standard-Treatment-Guidelines-and-Essential-Medicines-List-2024-Edition-Updated-3-September-2026.pdf
 // Fetched: 2026-12-09T12:36:12.297Z
 export const CITATIONS = {
+  "peak-flow-asthma-monitoring": {
+    "main": {
+      "n": "A5",
+      "title": "ASTHMA MONITORING",
+      "page": "AV.1",
+      "pdfPage": 849,
+      "chapterUpdated": "14 August 2026"
+    }
+  },
+  "inhaler-spacer-devices": {
+    "main": {
+      "n": "A6",
+      "title": "DEVICES FOR RESPIRATORY CONDITIONS",
+      "page": "AVI.1",
+      "pdfPage": 852,
+      "chapterUpdated": "14 August 2026"
+    }
+  },
+  "cv-risk-assessment-tools": {
+    "main": {
+      "n": "A7",
+      "title": "CARDIOVASCULAR RISK ASSESSMENT",
+      "page": "AVII.1",
+      "pdfPage": 856,
+      "chapterUpdated": "14 August 2026"
+    }
+  },
+  "statin-ics-comparative-doses": {
+    "main": {
+      "n": "A8",
+      "title": "COMPARATIVE DOSE TABLES",
+      "page": "AVIII.1",
+      "pdfPage": 861,
+      "chapterUpdated": "14 August 2026"
+    }
+  },
+  "inhalation-anaesthesia-fluids": {
+    "main": {
+      "n": "12.2.2",
+      "title": "INHALATION AGENTS",
+      "page": "12.2",
+      "pdfPage": 414,
+      "chapterUpdated": "26 February 2026"
+    },
+    "fluids": {
+      "n": "12.5",
+      "title": "INTRAVENOUS FLUIDS",
+      "page": "12.9",
+      "pdfPage": 421,
+      "chapterUpdated": "26 February 2026"
+    }
+  },
+  "implant-not-found": {
+    "main": {
+      "n": "5.14.2",
+      "title": "IMPLANTS",
+      "page": "5.21",
+      "pdfPage": 21,
+      "chapterUpdated": "30 November 2026",
+      "file": "ch5"
+    }
+  },
+  "icu-patient-safety": {
+    "main": {
+      "n": "23.11.1",
+      "title": "PATIENT SAFETY",
+      "page": "23.41",
+      "pdfPage": 751,
+      "chapterUpdated": "26 March 2024"
+    }
+  },
+  "hbv-hcc-caregivers": {
+    "main": {
+      "n": "24.1.5",
+      "title": "MANAGEMENT OF CLOSE CONTACTS OF",
+      "page": "24.5",
+      "pdfPage": 773,
+      "chapterUpdated": "7 November 2024"
+    }
+  },
   "atrial-fibrillation": {
     "main": {
       "n": "3.3.1.1",

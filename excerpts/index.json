@@ -1,4 +1,74 @@
 {
+ "peak-flow-asthma-monitoring": {
+  "file": "excerpts/peak-flow-asthma-monitoring.pdf",
+  "pages": [
+   849,
+   850,
+   851
+  ],
+  "bytes": 363992
+ },
+ "inhaler-spacer-devices": {
+  "file": "excerpts/inhaler-spacer-devices.pdf",
+  "pages": [
+   852,
+   853,
+   854,
+   855
+  ],
+  "bytes": 149199
+ },
+ "cv-risk-assessment-tools": {
+  "file": "excerpts/cv-risk-assessment-tools.pdf",
+  "pages": [
+   856,
+   857,
+   858,
+   859,
+   860
+  ],
+  "bytes": 525001
+ },
+ "statin-ics-comparative-doses": {
+  "file": "excerpts/statin-ics-comparative-doses.pdf",
+  "pages": [
+   861,
+   862
+  ],
+  "bytes": 217131
+ },
+ "inhalation-anaesthesia-fluids": {
+  "file": "excerpts/inhalation-anaesthesia-fluids.pdf",
+  "pages": [
+   414,
+   421,
+   422
+  ],
+  "bytes": 171047
+ },
+ "implant-not-found": {
+  "file": "excerpts/implant-not-found.pdf",
+  "pages": [
+   21,
+   22
+  ],
+  "bytes": 113117
+ },
+ "icu-patient-safety": {
+  "file": "excerpts/icu-patient-safety.pdf",
+  "pages": [
+   751
+  ],
+  "bytes": 245316
+ },
+ "hbv-hcc-caregivers": {
+  "file": "excerpts/hbv-hcc-caregivers.pdf",
+  "pages": [
+   773,
+   774
+  ],
+  "bytes": 148869
+ },
  "atrial-fibrillation": {
   "file": "excerpts/atrial-fibrillation.pdf",
   "pages": [
@@ -114,7 +184,7 @@
    335,
    336
   ],
-  "bytes": 207033
+  "bytes": 207037
  },
  "hospital-acquired-pneumonia": {
   "file": "excerpts/hospital-acquired-pneumonia.pdf",
@@ -180,7 +250,7 @@
    348,
    349
   ],
-  "bytes": 140972
+  "bytes": 140977
  },
  "varicella-zoster": {
   "file": "excerpts/varicella-zoster.pdf",
@@ -349,7 +419,7 @@
    392,
    393
   ],
-  "bytes": 219901
+  "bytes": 219900
  },
  "pep-occupational": {
   "file": "excerpts/pep-occupational.pdf",
@@ -1608,7 +1678,7 @@
    701,
    702
   ],
-  "bytes": 192594
+  "bytes": 192593
  },
  "cancer-treatment-toxicity": {
   "file": "excerpts/cancer-treatment-toxicity.pdf",
@@ -1695,7 +1765,7 @@
    423,
    424
   ],
-  "bytes": 221672
+  "bytes": 221668
  },
  "induction-relaxants": {
   "file": "excerpts/induction-relaxants.pdf",
@@ -1776,7 +1846,7 @@
    436,
    437
   ],
-  "bytes": 212185
+  "bytes": 212184
  },
  "osteoarthritis-spondylo": {
   "file": "excerpts/osteoarthritis-spondylo.pdf",
@@ -2011,9 +2081,28 @@
   "pages": [
    800,
    801,
-   802
+   802,
+   803,
+   804,
+   805,
+   806,
+   807,
+   808,
+   809,
+   810,
+   811,
+   812,
+   813,
+   814,
+   815,
+   816,
+   817,
+   818,
+   819,
+   820,
+   821
   ],
-  "bytes": 238388
+  "bytes": 605718
  },
  "surgical-prophylaxis": {
   "file": "excerpts/surgical-prophylaxis.pdf",
@@ -2197,7 +2286,7 @@
    674,
    675
   ],
-  "bytes": 250989
+  "bytes": 250988
  },
  "sepsis": {
   "file": "excerpts/sepsis.pdf",

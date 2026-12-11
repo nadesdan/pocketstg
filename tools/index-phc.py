@@ -51,6 +51,10 @@ for ch, name in NEWER.items():
     index += sections(d, name, 0, len(d), only=ch)
 
 index.sort(key=lambda s: [int(x) for x in s['n'].split('.')])
+# 7.3 Contraception, barrier methods sits on pdf page 248; the heading found first (pdf 235) is the unnumbered introduction table
+for s in index:
+    if s['n'] == '7.3':
+        s.update({'title': 'CONTRACEPTION, BARRIER METHODS', 'pdfPage': 248, 'page': '7.16'})
 json.dump(index, open('guidelines/phc/index.json', 'w', encoding='utf-8'), indent=1)
 by = {}
 for s in index:
