@@ -328,3 +328,9 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#8a4b00}
 /* Calculator results can run over several lines; child tools carry a label. */
 .calc-out{white-space:pre-line}
 .kidtag{display:inline-block;margin:.2rem 0;padding:.1rem .5rem;border:2px solid currentColor;border-radius:6px;font-weight:700;font-size:.85rem}
+
+/* medicines */
+.item small{display:block}
+.medline ul{margin:.2rem 0 .6rem;padding-left:1.1rem}
+.medline li{margin:.35rem 0}
+.medline p{margin:.5rem 0 .2rem}

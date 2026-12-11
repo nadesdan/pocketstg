@@ -20,6 +20,7 @@ import { pushRecent } from './js/recents.js';
 import { CAUTIONS } from './data/cautions.js';
 import { SECTIONS, CHAPTERS } from './data/sections.js';
 import { searchSections, sectionFile } from './js/sections.js';
+import { viewMedicines, EML_PAGE } from './js/medicines-view.js';
 initOffline();
 const applySize = (v) => { document.documentElement.style.fontSize = v + '%'; };
 applySize(getSize());
@@ -79,6 +80,7 @@ function route() {
   const section = parts[0] === 'section' && SECTIONS.find((s) => s.n === parts[1]);
   if (section) { nav('library'); return viewSection(section); }
   if (parts[0] === 'saved') { nav('saved'); return viewLibrary({ savedOnly: true }); }
+  if (parts[0] === 'medicines') { nav('medicines'); return viewMedicines({ app: $app, esc, guide, slug: parts[1], topics: ALL_TOPICS }); }
   if (parts[0] === 'tools') { nav('tools'); return viewTools(parts[1], q.get('open')); }
   if (parts[0] === 'about') { nav('about'); return viewAbout(); }
   nav('library');
@@ -680,7 +682,7 @@ function viewAbout() {
   $app.innerHTML = `<h1>Sources and review</h1>
     <div class="banner urgent"><h2>Review status</h2><ul><li>All ${TOPICS.length} topics are drafts. None has been reviewed by an independent clinician.</li><li>Wording of all ${TOPICS.length} topics was reconciled by the app authors with the ${esc(EDITION.edition)}. ${unver} of ${rows.length} source rows are author notes not found in the STG text (shown as unverified).</li></ul></div>
     <h2>Official guideline</h2>${officialLinks(EDITION)}<h2>Guideline edition</h2><p>${esc(editionStatus(EDITION.updated).text)}</p><p>${esc(EDITION.title)}<br>${esc(EDITION.edition)}<br>Updates / errata recorded: ${EDITION.updates.length || 'none yet'}</p>
-    <h2>Reuse permissions</h2><ul>${REUSE.filter((r) => !r.item.includes("APC")).map((r) => `<li><strong>${esc(r.item)}</strong>: ${esc(r.status)}. ${esc(r.note)}</li>`).join('')}</ul>`;
+    <h2>Medicines list</h2><p>The Medicines section comes from the Department of Health consolidated EML spreadsheet (V3.0, 30 September 2026): <a href="${EML_PAGE}" target="_blank" rel="noopener">${EML_PAGE.replace('https://', '')}</a>. It lists which medicines are approved in the public sector, not how to use them. Each line shows its spreadsheet row number.</p><h2>Reuse permissions</h2><ul>${REUSE.filter((r) => !r.item.includes("APC")).map((r) => `<li><strong>${esc(r.item)}</strong>: ${esc(r.status)}. ${esc(r.note)}</li>`).join('')}</ul>`;
 }
 
 route();
