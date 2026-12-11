@@ -2,6 +2,7 @@
   "name": "pocketstg",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Mobile-first reference for South African adult hospital care. DRAFT, not clinically reviewed.",
   "scripts": {

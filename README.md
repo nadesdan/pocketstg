@@ -1,6 +1,8 @@
-# Adult Hospital Care (draft)
+# PocketSTG (draft)
 
-Mobile-first reference for SA adult hospital clinicians, plus a separate Adult Primary Care (APC) demo app. No dependencies, no build.
+Mobile-first clinical reference built from the South African National Department of Health Standard Treatment Guidelines and Essential Medicines List. Three guides in one app: Primary care, Adult hospital, Paediatric hospital. Every line cites a guideline page. No dependencies, no build.
+
+**Not for patient care.** Draft, not reviewed by a clinician. Always check the original guideline.
 
 ```
 npm start              # http://localhost:5173/  (APC at /apc/)
@@ -33,3 +35,8 @@ APC step `handover.topic` → `../index.html#/topic/<id>?from=apc&back=<apc step
 
 ## Layout
 `js/` pure engines (flow, search, handover) · `data/` topics, flows, cases, figures, sources · `apc/` separate app · `test/` · `tools/`
+
+## License
+Code: MIT, see `LICENSE`.
+
+Guideline content (`data/`, `excerpts/`) is derived from the NDoH STG/EML and remains under the NDoH's terms, not the MIT license. It is reused under the permission in the guideline copyright page (free, not for profit, citation kept). Get the original documents from https://www.health.gov.za/nhi-edp-stgs-eml/. Downloaded guideline PDFs are not in this repository.
