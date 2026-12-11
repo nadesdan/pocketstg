@@ -1,6 +1,6 @@
 {
-  "name": "Adult Hospital Care",
-  "short_name": "Hospital Care",
+  "name": "PocketSTG",
+  "short_name": "PocketSTG",
   "description": "Reference for South African primary, adult and paediatric care. Draft.",
   "start_url": "./",
   "scope": "./",

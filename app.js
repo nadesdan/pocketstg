@@ -101,8 +101,8 @@ function setGuide(g) {
   try { localStorage.setItem('ahc.guide', g); } catch { /* private mode */ }
   document.body.dataset.guide = g;
   document.querySelector('.brand').textContent = GUIDES[g].brand;
-  document.querySelector('.basis').textContent = GUIDES[g].basis;
-  document.title = GUIDES[g].brand;
+  document.querySelector('.basis').textContent = `${GUIDES[g].name}. ${GUIDES[g].basis}`;
+  document.title = `${GUIDES[g].brand}: ${GUIDES[g].name}`;
 }
 // Short names so list rows fit one line on a phone; the opened page keeps the full title.
 const SHORT = {

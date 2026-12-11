@@ -40,7 +40,7 @@ export const isEmergency = (t) => (guideOf(t) === 'adult' ? adultEmergency(t) : 
 export const GUIDES = {
   phc: {
     name: 'Primary care',
-    brand: 'Primary Care',
+    brand: 'PocketSTG',
     basis: 'Based on SA Primary Healthcare STG/EML, 2024',
     edition: PHC_EDITION,
     specialties: specialtiesOf(PHC_TOPICS),
@@ -49,7 +49,7 @@ export const GUIDES = {
   },
   adult: {
     name: 'Adult hospital',
-    brand: 'Adult Hospital Care',
+    brand: 'PocketSTG',
     basis: 'Based on SA Adult Hospital STG/EML, 2024',
     edition: EDITION,
     specialties: SPECIALTIES,
@@ -58,7 +58,7 @@ export const GUIDES = {
   },
   paeds: {
     name: 'Paediatric hospital',
-    brand: 'Paediatric Hospital',
+    brand: 'PocketSTG',
     basis: 'Based on SA Paediatric Hospital STG/EML, 2026',
     edition: PAEDS_EDITION,
     specialties: specialtiesOf(PAEDS_TOPICS),
