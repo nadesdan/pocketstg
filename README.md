@@ -1,4 +1,4 @@
-# PocketSTG (draft)
+# Wardza (draft)
 
 Mobile-first clinical reference built from the South African National Department of Health Standard Treatment Guidelines (STG) and Essential Medicines List (EML). Every line cites a guideline page or a spreadsheet row. No dependencies, no build step.
 
