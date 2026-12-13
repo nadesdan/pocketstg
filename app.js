@@ -8,7 +8,7 @@ import { walk, setAnswer, visibleBlocks } from './js/flow.js';
 import { TOOL_LINKS, KID_TOOL_LINKS } from './data/tool-links.js';
 import { kidCalcs, PAEDS_GROUP, DOSE_GROUP } from './js/kid-calc.js';
 import { parseHandover } from './js/handover.js';
-import { highlight, markTrailingJoin } from './js/highlight.js';
+import { highlight, markTrailingJoin, isBareJoin } from './js/highlight.js';
 import { splitDoses } from './js/doses.js';
 import { initOffline } from './js/offline.js';
 import { calcs, CALC_GROUPS } from './js/calc.js';
@@ -418,13 +418,16 @@ function viewLibrary({ savedOnly = false }) {
   void marks;
 }
 
+// Opens a PDF without the viewer's thumbnail and bookmark panel (Chrome and Edge read navpanes, Firefox pagemode).
+const NO_PANEL = 'navpanes=0&pagemode=none';
+
 // ---- guideline section without a summary ----
 function viewSection(s) {
   const { file, page } = sectionFile(CHAPTERS, s);
   $app.innerHTML = `<p class="muted crumb"><span><a href="#/">Library</a> › Guideline section ${s.n}</span></p>
     <h1>${esc(s.t)}</h1>
     <p>This app has no summary of this section. Read the original guideline pages.</p>
-    <p><a class="btn primary" href="${file}#page=${page}" target="_blank" rel="noopener">Open original pages</a></p>
+    <p><a class="btn primary" href="${file}#page=${page}&${NO_PANEL}" target="_blank" rel="noopener">Open original pages</a></p>
     <p class="muted">Adult Hospital Level STG/EML 2024, section ${s.n}, page ${s.p}. The file is the whole chapter: if it opens at the start, go to page ${page}.</p>
     ${officialLinks()}`;
 }
@@ -433,7 +436,7 @@ function viewSection(s) {
 function figureHtml(id) {
   const f = FIGURES[id]; if (!f) return '';
   if (f.kind === 'svg') return `<figure class="fig"><strong>${esc(f.title)}</strong>${f.svg}<figcaption>${esc(f.caption)}</figcaption></figure>`;
-  if (f.kind === 'table') return `<figure class="fig"><strong>${esc(f.title)}</strong><table><thead><tr>${f.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${f.rows.map((r, i) => `<tr>${r.map((c, j) => `<td>${j === r.length - 1 && f.pages?.[i] ? `<a href="${EXCERPTS[f.excerpt].file}#page=${f.pages[i]}" target="_blank" rel="noopener">${esc(c)} (PDF p. ${f.pages[i]})</a>` : hl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table><figcaption>${esc(f.caption)}</figcaption></figure>`;
+  if (f.kind === 'table') return `<figure class="fig"><strong>${esc(f.title)}</strong><table><thead><tr>${f.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${f.rows.map((r, i) => `<tr>${r.map((c, j) => `<td>${j === r.length - 1 && f.pages?.[i] ? `<a href="${EXCERPTS[f.excerpt].file}#page=${f.pages[i]}&${NO_PANEL}" target="_blank" rel="noopener">${esc(c)} (PDF p. ${f.pages[i]})</a>` : hl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table><figcaption>${esc(f.caption)}</figcaption></figure>`;
   return `<figure class="fig placeholder"><strong>${esc(f.title)}</strong><p class="muted">${esc(f.where)}</p><figcaption>${esc(f.caption)}</figcaption></figure>`;
 }
 
@@ -442,7 +445,7 @@ function stepText(st) {
   const rows = splitDoses(st.t);
   if (!rows) return hl(st.t);
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
-  return `<span class="doses">${rows.map((r) => `<span class="rx">${r.pre ? `<span class="when">${markTrailingJoin(hl(r.pre))}</span>` : ''}<b>${esc(cap(r.n))} <span class="amt">${esc(r.d)}</span></b> ${hl(r.m).replace(/\([^()]*\)/g, '<span class="aside">$&</span>')}</span>`).join('')}</span>`;
+  return `<span class="doses">${rows.map((r) => `<span class="rx">${r.pre ? `<span class="when${isBareJoin(r.pre) ? ' inline' : ''}">${markTrailingJoin(hl(r.pre))} </span>` : ''}<b>${esc(cap(r.n))} <span class="amt">${esc(r.d)}</span></b> ${hl(r.m).replace(/\([^()]*\)/g, '<span class="aside">$&</span>')}</span>`).join('')}</span>`;
 }
 
 function stepsHtml(topic, steps) {
@@ -456,14 +459,14 @@ function origHtml(topic) {
     <p><strong>${esc(GUIDES[guideOf(topic)].edition.title)}</strong>, ${esc(GUIDES[guideOf(topic)].edition.edition)}<br><span class="muted">${esc(GUIDES[guideOf(topic)].edition.publisher)}</span></p>
     ${[...new Map(Object.values(topic.sources).filter((s) => s.newer).map((s) => [s.newer, s])).values()].map((s) => `<p class="newer">Chapter ${s.chapterNo} here is from a newer chapter file (${esc(s.chapterVersion)}) that replaces the edition above. <a href="${s.newer}" target="_blank" rel="noopener">Open it</a></p>`).join('')}
     <table><thead><tr><th>Ref</th><th>Chapter / section</th><th>Page</th><th>Errata</th></tr></thead><tbody>${rows}</tbody></table>
-    ${EXCERPTS[topic.id] ? `<p><button class="btn primary" id="view-pages">View original pages</button> <a class="btn" href="${EXCERPTS[topic.id].file}" target="_blank" rel="noopener">Open PDF</a></p><p class="muted">Excerpt: ${EXCERPTS[topic.id].pages.length} pages (${Math.round(EXCERPTS[topic.id].bytes / 1024)} KB), cut from the STG. Adapted under the NDoH free, not-for-profit reuse notice.</p><div id="pages"></div>` : ''}</section>`;
+    ${EXCERPTS[topic.id] ? `<p><button class="btn primary" id="view-pages">View original pages</button> <a class="btn" href="${EXCERPTS[topic.id].file}#${NO_PANEL}" target="_blank" rel="noopener">Open PDF</a></p><p class="muted">Excerpt: ${EXCERPTS[topic.id].pages.length} pages (${Math.round(EXCERPTS[topic.id].bytes / 1024)} KB), cut from the STG. Adapted under the NDoH free, not-for-profit reuse notice.</p><div id="pages"></div>` : ''}</section>`;
 }
 
 document.addEventListener('click', (e) => {
   if (!e.target.closest('#view-pages')) return;
   const box = document.querySelector('#pages'); const id = location.hash.split('/')[2]?.split('?')[0];
   if (!box || !EXCERPTS[id]) return;
-  box.innerHTML = box.innerHTML ? '' : `<iframe class="pdfview" title="Original STG pages" src="${EXCERPTS[id].file}#view=FitH"></iframe>`;
+  box.innerHTML = box.innerHTML ? '' : `<iframe class="pdfview" title="Original STG pages" src="${EXCERPTS[id].file}#view=FitH&${NO_PANEL}"></iframe>`;
 });
 
 function bindReport(topic) {

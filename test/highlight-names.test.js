@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { highlight, markTrailingJoin } from '../js/highlight.js';
+import { highlight, markTrailingJoin, isBareJoin } from '../js/highlight.js';
 
 test('every medicine in a line with several is marked', () => {
   const out = highlight('Atenolol 50 mg if stable, rosuvastatin; enalapril if heart failure.');
@@ -33,4 +33,10 @@ test('and, plus and + are set apart between treatments, not inside formulas', ()
   assert.equal(count('Osmolarity = 2(Na + K) + glucose + urea'), 0);
   assert.equal(count('increase by 25 mcg and review'), 0);
   assert.ok(!highlight('Assess ABC first').includes('mark'));
+});
+
+test('a bare joining word stays on the medicine line, a condition does not', () => {
+  for (const w of ['or', 'With', '(or', 'followed by']) assert.ok(isBareJoin(w), w);
+  assert.ok(!isBareJoin('Severe penicillin allergy:'));
+  assert.ok(highlight('amoxicillin/clavulanate').includes('<mark class="drug">amoxicillin/clavulanate</mark>'));
 });
