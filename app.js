@@ -512,7 +512,7 @@ function headerHtml(topic, active) {
 // Same condition in the other guide. Doses can differ between levels of care, so the guide is always named.
 function linkedHtml(topic) {
   const list = linkedTopics(topic);
-  return list.length ? `<p class="linked">${list.map((t) => `<a href="#/topic/${t.id}" data-guide="${guideOf(t)}"><small>${GUIDES[guideOf(t)].name}</small> ${esc(t.title)}</a>`).join('')}</p>` : '';
+  return list.length ? `<h2 class="sechead">Same topic in other guides</h2><p class="linked">${list.map((t) => `<a href="#/topic/${t.id}" data-guide="${guideOf(t)}"><small>${GUIDES[guideOf(t)].name}</small> ${esc(t.title)}</a>`).join('')}</p>` : '';
 }
 
 function cautionsHtml(id) {
@@ -542,12 +542,12 @@ function viewTopic(topic, query) {
     ${ho ? `<div class="banner handover"><strong>Hospital-level guidance.</strong> You came from Adult Primary Care: ${esc(ho.label)}.<br><span class="muted">This page is written for doctors at hospital level and includes drugs, procedures and monitoring that are outside nurse and basic-clinician scope. At clinic level, follow the APC pathway and your referral protocol.</span><div class="actions"><a class="btn primary" href="${esc(ho.back)}">← Back to APC: ${esc(ho.label)}</a></div></div>` : ''}
     ${headerHtml(topic, 'summary')}
     <p class="muted lead">${hl(topic.summary)}</p>
-    ${linkedHtml(topic)}
     ${cautionsHtml(topic.id)}
     ${urgent.length ? `<div class="banner urgent" role="region" aria-label="Urgent actions"><h2>Urgent actions first</h2><ul class="todo">${urgent.map((u) => `<li>${stepText(u)}</li>`).join('')}</ul></div>` : ''}
     ${toolLinksHtml(topic.id)}
     <div id="acc">${secKeys.map((k) => { const rest = topic.sections[k].filter((x) => !x.urgent); const on = k === 'management'; return `<section class="acc"><button id="b-${k}" aria-expanded="${on}" aria-controls="p-${k}" data-sec="${k}">${SECTION_LABELS[k]}</button><div class="body" id="p-${k}" role="region" aria-labelledby="b-${k}" ${on ? '' : 'hidden'}>${stepsHtml(topic, rest)}</div></section>`; }).join('')}</div>
     ${(topic.figures || []).map(figureHtml).join('')}
+    ${linkedHtml(topic)}
     <p class="printsrc">Source: ${esc(GUIDES[guideOf(topic)].edition.title)}, ${esc(GUIDES[guideOf(topic)].edition.edition)}, ${esc(Object.values(topic.sources)[0].section)}.</p>
     <p class="reportrow"><button class="link" id="report">Report an error</button></p><div id="reportbox"></div>`;
   const open = (key) => secKeys.forEach((k) => {
