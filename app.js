@@ -19,6 +19,10 @@ import { editionStatus } from './js/edition.js';
 import { caseSummary } from './js/summary.js';
 import { pushRecent, getRecents } from './js/recents.js';
 import { getTheme, setTheme, applyTheme } from './js/theme.js';
+import { setPatient, getPatient, clearPatient, touchPatient, fillFor } from './js/patient.js';
+import { explain } from './js/problem.js';
+import { viewHospital, localBox } from './js/hospital-view.js';
+import { buildIndex, searchMeds } from './js/eml.js';
 import { CAUTIONS } from './data/cautions.js';
 import { SECTIONS, CHAPTERS } from './data/sections.js';
 import { searchSections, sectionFile } from './js/sections.js';
@@ -48,6 +52,14 @@ const showSize = (v) => { document.getElementById('sz-val').textContent = v + '%
 const sz = (d) => { const v = setSize(stepSize(getSize(), d)); applySize(v); showSize(v); };
 document.getElementById('open-settings').onclick = () => { showSize(getSize()); settings.showModal(); };
 document.getElementById('sz-minus').onclick = () => sz(-1);
+const emergencies = document.getElementById('emergencies');
+document.getElementById('open-emergencies').onclick = () => {
+  emergencies.querySelector('h2').textContent = `Emergencies: ${GUIDES[guide].name}`;
+  emergencies.querySelector('.emerg').innerHTML = GUIDES[guide].emergencies.filter(([id]) => byId(id)).map(([id, label]) => `<a href="#/topic/${id}">${label}</a>`).join('');
+  emergencies.showModal();
+};
+emergencies.addEventListener('click', (e) => { if (e.target.closest('a')) emergencies.close(); });
+document.getElementById('about-link').onclick = () => settings.close();
 document.getElementById('sz-plus').onclick = () => sz(1);
 document.getElementById('sz-reset').onclick = () => { const v = setSize(100); applySize(v); showSize(v); };
 document.addEventListener('click', (e) => {
@@ -94,7 +106,8 @@ function route() {
   if (parts[0] === 'saved') { nav('saved'); return viewLibrary({ savedOnly: true }); }
   if (parts[0] === 'medicines') { nav('medicines'); return viewMedicines({ app: $app, esc, guide, slug: parts[1], topics: ALL_TOPICS }); }
   if (parts[0] === 'tools') { nav('tools'); return viewTools(parts[1], q.get('open')); }
-  if (parts[0] === 'about') { nav('about'); return viewAbout(); }
+  if (parts[0] === 'hospital') { nav('hospital'); return viewHospital({ app: $app, esc, redraw: route }); }
+  if (parts[0] === 'about') return viewAbout();
   nav('library');
   return viewLibrary({});
 }
@@ -353,6 +366,33 @@ const SHORT = {
   'sepsis-shock': 'Septic shock: first hour',
 };
 
+const SEARCH_KEY = 'ahc.searches.v1';
+const getSearches = () => { try { return JSON.parse(localStorage.getItem(SEARCH_KEY) || '[]'); } catch { return []; } };
+const putSearches = (list) => { try { localStorage.setItem(SEARCH_KEY, JSON.stringify(list)); } catch { /* private mode */ } };
+function remember(e) {
+  const q = libState.q.trim();
+  if (q.length > 1 && e.target.closest('#results a, #others a, #extras a')) putSearches([q, ...getSearches().filter((x) => x !== q)].slice(0, 5));
+}
+
+// Calculators, tables and medicines that match the words typed.
+let meds = null;
+async function paintExtras() {
+  const box = document.getElementById('extras');
+  const q = libState.q.trim().toLowerCase();
+  if (!box) return;
+  if (q.length < 3) { box.innerHTML = ''; return; }
+  const words = q.split(/\s+/);
+  const tools = toolItems().filter((i) => words.every((w) => i.title.toLowerCase().includes(w))).slice(0, 5);
+  const list = (title, rows) => (rows.length ? `<h2 class="sechead">${title}</h2><ul class="list">${rows.join('')}</ul>` : '');
+  const toolHtml = list('Calculators and tables', tools.map((i) => `<li class="item"><a href="#/tools${i.key.startsWith('r:') ? '/ref' : ''}?open=${i.key.slice(2)}">${esc(i.title)}</a></li>`));
+  box.innerHTML = toolHtml;
+  meds ||= import('./data/eml.js').then(({ EML }) => buildIndex(EML)).catch(() => { meds = null; return null; });
+  const index = await meds;
+  if (!index || libState.q.trim().toLowerCase() !== q) return;
+  const found = searchMeds(index, q, guide).filter((m) => m.name.toLowerCase().includes(words[0])).slice(0, 5);
+  box.innerHTML = toolHtml + list('Medicines', found.map((m) => `<li class="item"><a href="#/medicines/${m.slug}">${esc(m.name)}</a></li>`));
+}
+
 // Recently opened and saved items of the guide in use only, so a tap never lands in another guide.
 function mineHtml() {
   const mine = (ids) => ids.map(byId).filter((t) => t && guideOf(t) === guide);
@@ -362,7 +402,9 @@ function mineHtml() {
   const favs = getToolFavs();
   const tools = favs.length ? toolItems().filter((i) => favs.includes(i.key))
     .map((i) => chip(`#/tools${i.key.startsWith('r:') ? '/ref' : ''}?open=${i.key.slice(2)}`, SHORT[i.key.slice(2)] || i.title)) : [];
-  return row('Recent', mine(getRecents()).slice(0, 4).map(topic)) + row('Saved', [...mine(getMarks()).slice(0, 6).map(topic), ...tools.slice(0, 6)]);
+  const searches = getSearches();
+  const searched = searches.length ? `<h2 class="sechead">Recent searches <button class="link" data-clear-searches>Clear</button></h2><p class="mine">${searches.map((q) => `<button data-search="${esc(q)}">${esc(q)}</button>`).join('')}</p>` : '';
+  return searched + row('Recent', mine(getRecents()).slice(0, 4).map(topic)) + row('Saved', [...mine(getMarks()).slice(0, 6).map(topic), ...tools.slice(0, 6)]);
 }
 
 function viewLibrary({ savedOnly = false }) {
@@ -375,6 +417,7 @@ function viewLibrary({ savedOnly = false }) {
     <ul class="list" id="results"></ul>
     <div id="others"></div>
     <div id="sections"></div>
+    <div id="extras"></div>
     ${savedOnly ? '' : `<p class="muted basis">${esc(GUIDES[guide].name)}. ${esc(GUIDES[guide].basis)}</p>`}
     ${(() => { const e = editionStatus(GUIDES[guide].edition.updated); return e.stale && !savedOnly ? `<p class="edition stale">${esc(e.text)}</p>` : ''; })()}`;
   $app.querySelectorAll('[data-guide-pick]').forEach((b) => (b.onclick = () => { setGuide(b.dataset.guidePick); viewLibrary({}); }));
@@ -419,7 +462,17 @@ function viewLibrary({ savedOnly = false }) {
   function paint() {
     const m = getMarks();
     const em = $app.querySelector('.emerg'); if (em) em.hidden = Boolean(libState.q || libState.specialty);
-    const mine = $app.querySelector('#mine'); if (mine) { mine.hidden = Boolean(libState.q || libState.specialty); mine.innerHTML = mineHtml(); }
+    const mine = $app.querySelector('#mine');
+    if (mine) {
+      mine.hidden = Boolean(libState.q || libState.specialty);
+      mine.innerHTML = mineHtml();
+      mine.onclick = (e) => {
+        if (e.target.closest('[data-clear-searches]')) { putSearches([]); paint(); }
+        const again = e.target.closest('[data-search]');
+        if (again) { libState.q = again.dataset.search; $app.querySelector('#q').value = libState.q; paint(); }
+      };
+    }
+    paintExtras();
     const wantEm = !savedOnly && libState.specialty === 'Emergency';
     const found = search(savedOnly ? ALL_TOPICS : topicsIn(guide), savedOnly ? '' : libState.q, { specialty: savedOnly || wantEm ? null : libState.specialty, ids: savedOnly ? m : null });
     const res = wantEm ? found.filter(isEmergency) : found;
@@ -454,6 +507,8 @@ function viewLibrary({ savedOnly = false }) {
   }
   paint();
   if (savedOnly) $app.append(savedTools());
+  // A search is remembered once it has led somewhere.
+  $app.addEventListener('click', remember);
   void marks;
 }
 
@@ -586,6 +641,7 @@ function viewTopic(topic, query) {
     ${toolLinksHtml(topic.id)}
     <div id="acc">${secKeys.map((k) => { const rest = topic.sections[k].filter((x) => !x.urgent); const on = k === 'management'; return `<section class="acc"><button id="b-${k}" aria-expanded="${on}" aria-controls="p-${k}" data-sec="${k}">${SECTION_LABELS[k]}</button><div class="body" id="p-${k}" role="region" aria-labelledby="b-${k}" ${on ? '' : 'hidden'}>${stepsHtml(topic, rest)}</div></section>`; }).join('')}</div>
     ${(topic.figures || []).map(figureHtml).join('')}
+    ${localBox(topic.id, esc)}
     ${linkedHtml(topic)}
     <p class="printsrc">Source: ${esc(GUIDES[guideOf(topic)].edition.title)}, ${esc(GUIDES[guideOf(topic)].edition.edition)}, ${esc(Object.values(topic.sources)[0].section)}.</p>
     <p class="reportrow"><button class="link" id="report">Report an error</button></p><div id="reportbox"></div>`;
@@ -696,9 +752,65 @@ function toolRow(item, favs, changed) {
     changed();
   };
   const form = el.querySelector('.calc');
+  if (form) form.addEventListener('focusin', () => offerPatient(form));
+  if (form) offerPatient(form);
   form?.addEventListener('input', () => {
-    form.querySelector('output').textContent = allCalcs[form.dataset.calc].run(Object.fromEntries(new FormData(form))) ?? 'Enter values';
+    const calc = allCalcs[form.dataset.calc];
+    const values = Object.fromEntries(new FormData(form));
+    form.querySelector('output').textContent = calc.run(values) ?? explain(calc.fields, values);
+    touchPatient();
   });
+  return el;
+}
+
+const CHILD_GROUPS = [PAEDS_GROUP, DOSE_GROUP, PHC_GROUP, PAEDS_DOSE_GROUP, PHC_DOSE_GROUP];
+
+// Patient values go into a calculator only when the button is tapped.
+function offerPatient(form) {
+  const calc = allCalcs[form.dataset.calc];
+  form.querySelector('.patfill')?.remove();
+  const patient = getPatient();
+  const { values, blocked } = fillFor(calc.fields, CHILD_GROUPS.includes(calc.group), patient);
+  if (!patient || (!blocked && !Object.keys(values).length)) return;
+  const el = document.createElement('p');
+  el.className = 'patfill';
+  if (blocked) el.textContent = blocked;
+  else {
+    el.innerHTML = `<button type="button" class="btn">Use patient: ${esc(patient.ageText)}, ${patient.kg} kg</button>`;
+    el.firstChild.onclick = () => {
+      for (const [name, value] of Object.entries(values)) {
+        const field = form.elements[name];
+        if (field) field.value = value;
+      }
+      form.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+  }
+  form.prepend(el);
+}
+
+function patientBox(changed) {
+  const el = document.createElement('details');
+  el.className = 'patient';
+  const paint = () => {
+    const p = getPatient();
+    el.innerHTML = `<summary>${p ? `Patient: ${esc(p.ageText)}, ${p.kg} kg${p.sex ? `, ${p.sex === 'm' ? 'male' : 'female'}` : ''}${p.cr ? `, creatinine ${p.cr}` : ''}` : 'Patient details (optional)'}</summary>
+      <form class="calc" autocomplete="off">
+      <label>Age <input name="age" type="number" step="any" min="0" inputmode="decimal"><select name="unit" aria-label="Age unit"><option>years</option><option>months</option><option>days</option></select></label>
+      <label>Weight <span class="muted">kg</span><input name="kg" type="number" step="any" min="0" inputmode="decimal"></label>
+      <label>Creatinine <span class="muted">µmol/L</span><input name="cr" type="number" step="any" min="0" inputmode="decimal"></label>
+      <label class="pick">Sex <select name="sex"><option value="">Not given</option><option value="m">Male</option><option value="f">Female</option></select></label>
+      <p class="err" role="alert"></p>
+      <p><button class="btn primary">Use for this patient</button> <button type="button" class="btn" data-clear>New patient</button></p>
+      <p class="muted src">Held in memory only, never saved. Cleared after 15 minutes without use or when the app is closed.</p></form>`;
+    el.querySelector('form').onsubmit = (e) => {
+      e.preventDefault();
+      const problem = setPatient(Object.fromEntries(new FormData(e.target)));
+      if (problem) { el.querySelector('.err').textContent = problem; return; }
+      el.open = false; paint(); changed();
+    };
+    el.querySelector('[data-clear]').onclick = () => { clearPatient(); paint(); changed(); };
+  };
+  paint();
   return el;
 }
 
@@ -732,6 +844,10 @@ function viewTools(tab, openKey) {
   };
   const rows = items.map((i) => ({ ...i, el: toolRow(i, favs, () => place()) }));
   place();
+  if (!refs) $app.querySelector('h1').after(patientBox(() => {
+    // A new patient must never inherit the last one's numbers.
+    $app.querySelectorAll('form[data-calc]').forEach((f) => { f.reset(); f.querySelector('output').textContent = 'Enter values'; offerPatient(f); });
+  }));
   const card = rows.find((r) => r.key === `c:${openKey}` || r.key === `r:${openKey}`)?.el;
   if (card) { card.querySelector('details').open = true; requestAnimationFrame(() => card.scrollIntoView({ block: 'start' })); }
 }

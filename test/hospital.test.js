@@ -47,3 +47,13 @@ test('only approved items of this hospital are shown, and overdue ones are flagg
   assert.deepEqual(found.map((f) => [f.item.id, f.overdue]), [['p1', true]]);
   assert.deepEqual(localFor(null, 'topic', 'hypertension', '2027-07-01'), []);
 });
+
+test('the Edenvale templates are sound and none is presented as approved', async () => {
+  const { HOSPITALS } = await import('../data/hospitals.js');
+  for (const pack of HOSPITALS) {
+    assert.deepEqual(validatePack(pack, now), []);
+    assert.ok(pack.items.every((i) => i.status === 'draft' && !i.body));
+    assert.deepEqual(localFor(pack, 'topic', 'burns', '2027-01-01'), []);
+  }
+  assert.equal(HOSPITALS[0].items.length, 20);
+});

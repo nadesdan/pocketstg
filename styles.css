@@ -350,3 +350,27 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#3b4cb8}
 .mine a{display:inline-flex;align-items:center;min-height:44px;padding:.2rem .75rem;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:600;font-size:.9rem;text-decoration:none}
 #settings .theme{margin:0 0 1rem}
 #settings .theme button{font-size:.85rem}
+
+/* emergencies from any screen */
+.emergbtn{margin-left:auto;min-height:40px;padding:.2rem .7rem;border:2px solid #fff;border-radius:10px;background:#b3261e;color:#fff;font-weight:800;font-size:.85rem;cursor:pointer}
+.emergbtn+.gear{margin-left:.2rem}
+#emergencies{width:min(26rem,calc(100vw - 2rem));max-height:85vh;border:2px solid var(--urgent);border-radius:var(--r);padding:1rem;background:var(--card);color:var(--ink)}
+#emergencies::backdrop{background:rgba(0,0,0,.6)}
+#emergencies h2{margin-top:0;font-size:1rem}
+#emergencies .emerg{margin-bottom:.8rem}
+#emergencies .emerg a{min-height:48px}
+.mine button{min-height:44px;padding:.2rem .75rem;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:600;font-size:.9rem}
+.sechead .link{min-height:32px;text-transform:none}
+.patient{border:2px dashed var(--line);border-radius:var(--r);padding:0 .8rem;margin:.6rem 0}
+.patient>summary{cursor:pointer;font-weight:700;min-height:44px;padding:.7rem 0}
+.patient select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.patfill{margin:.3rem 0;font-weight:600}
+.local,.hosp{margin:.7rem 0}
+.local{border:2px solid #6a3d9a;border-left-width:8px;border-radius:var(--r);padding:0 .8rem}
+.local>summary{cursor:pointer;font-weight:700;min-height:44px;padding:.7rem 0}
+.hosp{display:block;font-weight:700}
+.hosp select{display:block;width:100%;min-height:48px;margin-top:.3rem;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 .5rem}
+.tpl{padding:.7rem .8rem}
+.tpl small{display:block}
+.tpl a{display:inline-flex;min-height:44px;align-items:center}
+@media print{.emergbtn,.patient,.patfill{display:none}}
