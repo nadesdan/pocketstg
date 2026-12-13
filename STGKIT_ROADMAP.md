@@ -1,6 +1,6 @@
 # STGkit roadmap
 
-Last updated 13 December 2026. Branch `stgkit`. Address: https://stgkit.vercel.app (old pocketstg.vercel.app still works). Both still serve `main` until STGkit is deployed to production.
+Last updated 13 December 2026. Branch `stgkit`. Address: https://stgkit.vercel.app (old pocketstg.vercel.app still works). STGkit is live at both (commit ab29e50, 13 December 2026).
 Status words: **Done**, **Partial**, **Planned**. Latest preview (commit 27e7ee9): https://pocketstg-2rpcq2cfp-drdan.vercel.app
 
 ## Assessment
