@@ -7,4 +7,6 @@ export const REVIEWS = {
   'phc-hypertension': checked('2026-12-13', 'stepwise medicines, spironolactone precautions and monitoring against PHC STG pages 4.15 to 4.21', ''),
   'diabetic-ketoacidosis': checked('2026-12-13', 'fluids, potassium, insulin, monitoring and endpoints against Adult STG pages 8.14 to 8.17', 'The source does not say whether to delay insulin when potassium is below 3.5 mmol/L, and gives both 24 and 48 hours for replacing the deficit.'),
 };
+// Adult emergencies, compared step by step with the text of their cited sections.
+for (const id of ['chest-pain-acs', 'acute-wheeze', 'acute-heart-failure', 'anaphylaxis', 'sepsis', 'hypoglycaemia', 'hyperkalaemia', 'upper-gi-bleed', 'status-epilepticus', 'stroke', 'poisoning-approach', 'cardiac-arrest', 'post-cardiac-arrest', 'angioedema', 'delirium', 'rapid-sequence-intubation', 'shock-hypovolaemic', 'shock-cardiogenic-neurogenic', 'burns']) REVIEWS[id] = checked('2026-12-13', 'summary steps against the text of the cited Adult STG sections; drawn charts and figures were not read', '');
 export const reviewFor = (id) => REVIEWS[id] || DRAFT;

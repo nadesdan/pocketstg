@@ -96,6 +96,7 @@ export const TOPICS = [
       ],
       management: [
         u('STEMI (ST elevation or LBBB) within 6 hours, or later with ongoing pain, and no contraindication: thrombolysis. Streptokinase 1.5 million units in 100 mL sodium chloride 0.9% over 30–60 minutes (no heparin with streptokinase); if unavailable, alteplase (maximum 100 mg).'),
+        u('Streptokinase may drop blood pressure: slow the infusion, but still finish within 60 minutes. Do not give it again from 5 days to 12 months after the first dose.'),
         u('Aspirin 150 mg chewed or dissolved immediately, then 150 mg daily.'),
         u('STEMI: clopidogrel 75 mg daily for one month, with aspirin.'),
         s('Thrombolysis, absolute contraindications: streptokinase in the last year or previous allergy (alteplase: prior streptokinase is not a contraindication); confirmed CVA within 3 months; recent major trauma; bleeding within the last month; aneurysm; brain or spinal surgery or head injury within the last month; major surgery within 3 weeks; active bleeding or known bleeding disorder; aortic dissection.'),
@@ -216,6 +217,7 @@ export const TOPICS = [
         s('Then a nitrate if not hypotensive: isosorbide dinitrate 5 mg SL every 5–10 minutes if needed, or glyceryl trinitrate IV 5–200 mcg/minute titrated (must be diluted; start low, increase by 5 mcg/minute every 5 minutes up to 20 mcg/minute, then by 20 mcg/minute until response; monitor BP).', 'emerg'),
         s('No fluid overload: nitrate first, then furosemide. Hypotensive: consider dobutamine 5–20 mcg/kg/minute.', 'emerg'),
         s('Chronic therapy for LV systolic dysfunction: ACE-inhibitor, beta-blocker and spironolactone reduce mortality; digoxin improves symptoms only. Mild overload with normal renal function: hydrochlorothiazide 25–50 mg daily.'),
+        s('Spironolactone: not if eGFR below 30; potassium monitoring is essential with an ACE inhibitor or other potassium-sparing medicine, or in the elderly.'),
       ],
       escalation: [
         s('Consider ventilation (non-invasive or invasive) if respiratory failure persists.', 'emerg'),
@@ -549,6 +551,7 @@ export const TOPICS = [
       assessment: [
         u('Convulsive status: 5 minutes of continuous generalised tonic-clonic seizure, or 2 or more with incomplete recovery between. Treat at 5 minutes; irreversible brain injury is likely after 30 minutes.'),
         s('Follow the ABCDE approach. Check glucose and treat hypoglycaemia; check electrolytes (calcium, sodium, potassium, magnesium, urea).'),
+        u('Safety: lateral position, nothing in the mouth, nil by mouth. Keep the airway open and give oxygen to keep SpO₂ 95% or more; intubate if it cannot be maintained.'),
         s('Look for the cause: meningitis or encephalitis, eclampsia, stroke or trauma, poisoning (e.g. isoniazid, theophylline, tricyclics, cocaine), alcohol or benzodiazepine withdrawal, missed antiseizure medicine.'),
         s('Non-convulsive status (subtle, confirmed on EEG) is treated the same way.'),
       ],
@@ -559,6 +562,7 @@ export const TOPICS = [
         u('Do not use phenytoin for suspected drug- or toxin-induced seizures, or suspected phenytoin toxicity: go to refractory treatment and address the poisoning.'),
         s('No IV access: levetiracetam 60 mg/kg (maximum 4500 mg) crushed via nasogastric tube.'),
         s('Refractory (30–60 minutes): propofol 1–2 mg/kg bolus then 1.2 mg/kg/hour infusion, or midazolam 0.1–0.2 mg/kg bolus then 0.05–0.5 mg/kg/hour. Continue 12–24 hours after the last seizure, then wean.'),
+        u('Propofol: if needed raise by 0.3–0.6 mg/kg/hour every 5 minutes. Maximum 12 mg/kg/hour, and no more than 4 mg/kg/hour over 48 hours.'),
       ],
       escalation: [
         u('Benzodiazepines cause respiratory depression: monitor, bag-valve mask (1 breath every 3–5 seconds) if needed, and transfer to high care.'),
