@@ -86,6 +86,7 @@ E Corneal ulcer, reduced consciousness, ICU need.
 ~ meningococcus; pneumococcus | fever; stiff neck; bulging fontanelle
 > Ceftriaxone at once; defer LP if contraindicated.
 x phc-meningitis bacterial-meningitis
+A! Lumbar puncture; if contraindicated, defer it and give antibiotics at once.
 M! Ceftriaxone 100 mg/kg daily.
 M Duration: meningococcus 5 days, pneumococcus and Haemophilus 10, other gram-negative 21.
 M Shunt infection: add vancomycin 15 mg/kg 6 hourly and rifampicin.
@@ -179,7 +180,9 @@ E@8.26 Complications or disseminated zoster.
 ~ septicaemia; meningococcaemia; MRSA | fever; shock; petechiae
 > Culture, ceftriaxone, treat shock, drain pus.
 x phc-shock sepsis
-M! Ceftriaxone 100 mg/kg daily.
+A! Blood culture and look for the focus; test for malaria where relevant.
+A! Petechial rash (meningococcus): do not lumbar puncture; petechial scrape and blood culture; isolate 24 hours after starting antibiotics; notify.
+M! Ceftriaxone 100 mg/kg daily for 7 days.
 M! Meningococcus: benzylpenicillin 100 000 units/kg 4 hourly for 7 days.
 M Staphylococcus likely: add cloxacillin 50 mg/kg 6 hourly.
 M@8.28 MRSA: vancomycin 15 mg/kg 6 hourly; trough levels.

@@ -15,7 +15,7 @@ x phc-anaphylaxis anaphylaxis
 M! Adrenaline 1:1000 IM 0.01 mL/kg (max 0.5 mL), every 5 minutes if needed.
 M! Lie flat; secure airway; oxygen, 15 L a minute if severe.
 M! Sodium chloride 0.9% or Ringer's 20 mL/kg rapidly, up to 60 mL/kg.
-M! No response to several IM doses: adrenaline infusion 0.02 mcg/kg/minute.
+M! No response to several IM doses: adrenaline infusion 0.02 mcg/kg/minute (0.06 mg/kg in 50 mL dextrose 5%; 1 mL/hour gives that rate).
 M Stridor: nebulise adrenaline 1 mL in 1 mL saline every 15–30 minutes.
 M Bronchospasm: nebulised salbutamol 1 mL in 3 mL saline at 20-minute intervals.
 M Adjuncts: hydrocortisone 5 mg/kg 4–6 hourly; promethazine 0.25–0.5 mg/kg (not under 2 years).
@@ -31,6 +31,7 @@ M! Call for help; open airway; bag with oxygen 15 L a minute.
 M! Compressions 100–120 a minute; 30:2 alone, 15:2 with two rescuers (not neonates).
 M! IV or intra-osseous access.
 M! Asystole or PEA: adrenaline 1:10 000 0.1 mL/kg, every 4 minutes.
+M! 1:10 000 is 1 mL of 1:1000 made up with 9 mL saline; 0.1 mL = 10 mcg. Follow each dose with a saline flush.
 M! VF or pulseless VT: shock 4 J/kg, CPR 2 minutes, recheck rhythm.
 M! After the third shock: adrenaline 0.1 mL/kg of 1:10 000, then after every second shock.
 M! Preceding shock: 20 mL/kg bolus.
@@ -48,6 +49,7 @@ A Think of it in unilateral wheeze or pneumonia that does not respond.
 M! Coughing and breathing well: oxygen, urgent referral with a skilled escort.
 M! Cannot cough or breathe: 5 back slaps then 5 chest compressions (infant) or 5 Heimlich (child).
 M! Unresponsive: CPR.
+M! Never sweep the mouth blindly with a finger.
 E All cases for visualisation and removal.
 
 = paed-shock | Shock | Emergency | 1.1.8 | em

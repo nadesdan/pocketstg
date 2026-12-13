@@ -63,10 +63,13 @@ E Persistent vomiting, rising glucose, confusion or heavy ketones.
 x phc-dka diabetic-ketoacidosis
 A Glucose over 11, ketonuria, pH under 7.3 or bicarbonate under 15.
 M! Shock: sodium chloride 0.9% 10–20 mL/kg over 10–30 minutes.
-M! Then maintenance plus deficit over 48 hours (5%: 50 mL/kg; 10%: 100 mL/kg).
-M! Potassium from the start unless anuric: 40 mmol/L.
-M! Insulin 0.05–0.1 units/kg/hour; no bicarbonate without specialist.
-M Add dextrose when glucose reaches 17 or falls over 5 an hour; at 12 or less use 0.45% saline/dextrose.
+M! Then maintenance plus deficit over 48 hours (5%: 50 mL/kg; 10%: 100 mL/kg). Review at least 2 hourly.
+M Maintenance a day: up to 10 kg 100 mL/kg; 11–20 kg 1000 mL plus 50 mL/kg over 10; above 20 kg 1500 mL plus 20 mL/kg over 20. Obese: ideal weight for height.
+M! Potassium 40 mmol/L from the start, even if normal; if anuric or potassium high, start after urine is passed.
+M! Insulin 0.05–0.1 units/kg/hour in its own line, never in the fluid bag; no bicarbonate without specialist.
+M Add dextrose when glucose reaches 17 or falls over 5 an hour; at 12 or less use 0.45% saline/dextrose. Keep insulin running while dextrose is given.
+M! Glucose below 5: dextrose 10% 2 mL/kg and raise the dextrose concentration.
+M Continue IV insulin until base deficit under 5 or bicarbonate 15 or more, no ketonuria and glucose 10 or less.
 M Switch to subcutaneous before a meal; overlap infusion 90 minutes.
 E pH under 7.1, shock, drowsy, under 5 years, or no improvement.
 
@@ -101,9 +104,10 @@ E@7.5.2.5 LDL over 4.9, or over 4.1 with 2 risk factors.
 > Take a sample first, then 10% dextrose.
 x phc-hypoglycaemia hypoglycaemia
 A Glucose under 2.6.
+A Take a blood sample before glucose if possible, without delaying treatment.
 M! Dextrose 10% 2–5 mL/kg.
 M Maintain with dextrose-containing saline; up to 10% dextrose.
-M Hyperinsulinism: glucagon, or diazoxide 5 mg/kg a day.
+M Hyperinsulinism: glucagon IM or SC (under 12 years 0.5 mg; over 12, 1 mg), or diazoxide 5 mg/kg a day in three doses.
 E Unexplained or persistent.
 
 = paed-growth-puberty | Short stature, puberty disorders and PCOS | Endocrine | 7.7

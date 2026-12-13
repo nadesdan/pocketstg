@@ -63,6 +63,8 @@ A No tight control or routine insulin infusion.
 ~ raised ICP; head injury | low GCS; head trauma
 > Avoid hypoxia, hypotension, fever, low glucose, high CO2.
 A! Saturation over 94%; PaCO2 35–40 mmHg; head up 30 degrees.
+A! Avoid low BP, low oxygen, fever, low glucose and high CO2. Isotonic fluids only; no dextrose or half-strength saline in resuscitation.
+A No NSAIDs in the first 24–48 hours.
 M! Raised pressure: sodium chloride 5% 3 mL/kg over 20 minutes, or mannitol 0.5–1 g/kg.
 M Phenytoin 20 mg/kg for early seizure prevention.
 A No corticosteroids.

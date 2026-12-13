@@ -17,10 +17,14 @@ Severity: High (could change treatment), Medium (could confuse), Low.
 | 9 | Medium | Adult DKA fluids | Adult STG pp. 8.15 | Sodium rule did not say 0.9% at 140 or below; deficit replacement time absent | Added | Fixed 2026-12-13 |
 | 10 | High | Adult DKA with potassium below 3.5 mmol/L | Adult STG pp. 8.15 to 8.17 | Source does not say whether to delay insulin. The guided flow now says so and advises senior help | Reviewer to set the rule | Open: source silent |
 | 11 | Low | Adult DKA fluid deficit | Adult STG p. 8.15 | Source gives both 24 and 48 hours | Reviewer to note | Open: source conflict |
+| 12 | High | Adult chest pain, heart failure, status epilepticus | Adult STG sections 3.2.1, 3.4, 14.5.1 | Missing: streptokinase hypotension handling, spironolactone precautions, seizure supportive care, propofol titration and maximums | Added | Fixed 2026-12-13 |
+| 13 | Medium | Adult STG propofol in status epilepticus | p. 14.17 | Source states a maximum total dose of 4 mg/kg/hour over 48 hours as well as a maximum rate of 12 mg/kg/hour | Reviewer to confirm wording | Open: unclear source |
+| 14 | High | 24 paediatric emergency summaries | Cited Paediatric STG sections | Dose maximums, cautions and monitoring steps omitted in several | Added | Fixed 2026-12-13 |
+| 15 | Medium | Neonatal lidocaine toxicity | Paediatric STG 19.6.2 | Lipid emulsion bolus printed as 1.5 mg/kg; likely meant mL/kg. The app says to check the unit | Reviewer to confirm; report to guideline authors | Open: possible source error |
 
 ## Source checks by AI (not clinical review)
 
-2026-12-13: paediatric burns, PHC adult hypertension, adult DKA. Records are in `data/reviews.js`.
+2026-12-13: paediatric burns, PHC adult hypertension, adult DKA, 20 adult emergency topics, 24 paediatric emergency topics (main steps). Records are in `data/reviews.js`.
 
 ## Not yet checked
 - All other topics against current chapters, errata and EML.

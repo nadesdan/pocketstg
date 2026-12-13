@@ -49,7 +49,8 @@ A No prophylactic antibiotics or routine steroids.
 x salicylate-iron-poisoning
 A Over 20 mg/kg elemental iron needs hospital.
 M! Saline 20 mL/kg.
-M Over 60 mg/kg: whole bowel irrigation and desferrioxamine 15 mg/kg/hour.
+A Serum iron 2–6 hours after ingestion. No symptoms for 6 hours and low risk: may go home.
+M Over 60 mg/kg: whole bowel irrigation and desferrioxamine 15 mg/kg/hour until acidosis resolves and urine is no longer pink; watch for hypotension.
 E! Medium and high risk to high care.
 
 = paed-neuroleptic-benzo-ethanol | Dystonia, sedative and alcohol poisoning | Emergency | 18.1.8 | em
@@ -68,6 +69,7 @@ A! Protect staff; remove clothes, wash skin.
 M! Atropine 0.05 mg/kg, double every 3–5 minutes until secretions dry; no maximum.
 M! Then infusion of 10–20% of the loading total per hour; wean over 24 hours or more.
 M Infuse undiluted atropine by syringe driver; without one, keep giving boluses.
+M Agitation or seizures: benzodiazepine.
 M@18.1.19 Amitraz: supportive; atropine only for severe bradycardia.
 E! Severe: ICU. Notifiable.
 
@@ -83,10 +85,12 @@ F Observe at least 12 hours.
 ~ acetylcysteine | overdose of tablets
 > Level at 4 hours; start acetylcysteine without delay if late.
 x paracetamol-overdose
-A Toxic above 200 mg/kg in 24 hours.
+A Toxic above 200 mg/kg or 10 g (the smaller) in 24 hours. Level at least 4 hours after ingestion.
+A! Repeated doses, or presentation after 24 hours: do not use the nomogram; phone the poisons line 0861 555 777.
+A! Time of ingestion unknown: treat if any paracetamol is detectable or AST/ALT raised.
 A Plot on the nomogram only for one acute ingestion.
 M! Result after 8 hours or late presentation: start now.
-M! Acetylcysteine 200 mg/kg over 4 hours, then 100 mg/kg over 16 hours.
+M! Acetylcysteine 200 mg/kg in 7 mL/kg dextrose 5% over 4 hours, then 100 mg/kg in 14 mL/kg over 16 hours.
 E INR over 2 at 24 hours, acidosis, encephalopathy.
 
 = paed-salicylate-poisoning | Aspirin and carbon monoxide poisoning | Emergency | 18.1.13 | em
@@ -129,9 +133,12 @@ A! Be ready for anaphylaxis.
 > Rest limb; antivenom only for clear indications.
 x phc-snakebite
 A! No cutting, sucking or tourniquet.
+M! Immobilise; crepe bandage without cutting off blood supply; limb at heart level; transfer fast to antivenom.
+A Minor or no envenomation: observe; no antivenom. Paracetamol for pain; update tetanus.
 M! Antivenom: rapid swelling, systemic or any neurotoxic signs.
-M! Polyvalent: 50 mL cytotoxic, 80–100 mL neurotoxic; same dose as adults.
-M! Boomslang monovalent only for boomslang coagulopathy.
+M! Polyvalent: 50 mL cytotoxic, 80–100 mL neurotoxic (up to 200 mL for black mamba), diluted in 50–100 mL saline over 30 minutes; same dose as adults.
+A! Be ready to treat anaphylaxis before any antivenom; observe 24 hours after it.
+M! Boomslang monovalent only for boomslang coagulopathy: 10 mL slow IV over 3–5 minutes.
 M Premedicate: adrenaline 1:1000 SC 0.01 mL/kg (max 0.25 mL).
 A No NSAIDs.
 M@18.2.4 Venom in eye: irrigate 15–20 minutes; refer.
