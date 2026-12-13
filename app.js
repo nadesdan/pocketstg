@@ -24,6 +24,9 @@ import { viewMedicines, EML_PAGE } from './js/medicines-view.js';
 import { bookOrder } from './js/toc.js';
 initOffline();
 const applySize = (v) => { document.documentElement.style.fontSize = v + '%'; };
+// The phone nav grows with text size; the guide picker sits on top of it.
+const phoneNav = document.querySelector('.top nav');
+if (globalThis.ResizeObserver && phoneNav) new ResizeObserver(() => document.documentElement.style.setProperty('--navh', phoneNav.offsetHeight + 'px')).observe(phoneNav);
 applySize(getSize());
 // Shown until accepted, and again when the guideline edition changes.
 const warning = document.getElementById('warning');
@@ -331,7 +334,7 @@ const SHORT = {
 function viewLibrary({ savedOnly = false }) {
   const marks = getMarks();
   $app.innerHTML = `
-    ${savedOnly ? '<h1>Saved topics</h1>' : `<div class="guides" role="group" aria-label="Choose guide">${Object.entries(GUIDES).map(([k, g]) => `<button data-guide-pick="${k}" aria-pressed="${k === guide}">${g.name}</button>`).join('')}</div><div class="libbar"><input class="search" type="search" id="q" placeholder="Search topic, symptom or drug" autocomplete="off" enterkeyhint="search" aria-label="Search topics" value="${esc(libState.q)}"><select id="spec" aria-label="Specialty"><option value="">All</option>${GUIDES[guide].specialties.filter((sp) => topicsIn(guide).some((t) => t.specialty === sp)).map((sp) => `<option${libState.specialty === sp ? ' selected' : ''}>${esc(sp)}</option>`).join('')}</select></div>
+    ${savedOnly ? '<h1>Saved topics</h1>' : `<div class="guides pick" role="group" aria-label="Choose guide">${Object.entries(GUIDES).map(([k, g]) => `<button data-guide-pick="${k}" aria-pressed="${k === guide}">${g.name}</button>`).join('')}</div><div class="libbar"><input class="search" type="search" id="q" placeholder="Search topic, symptom or drug" autocomplete="off" enterkeyhint="search" aria-label="Search topics" value="${esc(libState.q)}"><select id="spec" aria-label="Specialty"><option value="">All</option>${GUIDES[guide].specialties.filter((sp) => topicsIn(guide).some((t) => t.specialty === sp)).map((sp) => `<option${libState.specialty === sp ? ' selected' : ''}>${esc(sp)}</option>`).join('')}</select></div>
     <nav class="emerg" aria-label="Emergencies"><h2>Emergencies</h2>${GUIDES[guide].emergencies.filter(([id]) => byId(id)).map(([id, label]) => `<a href="#/topic/${id}">${label}</a>`).join('')}</nav>`}
     ${savedOnly ? '' : `<div class="guides order" role="group" aria-label="List order">${[['az', 'A–Z'], ['book', 'Book order']].map(([k, label]) => `<button data-order="${k}" aria-pressed="${k === listOrder}">${label}</button>`).join('')}</div>`}
     <p class="muted" id="count" aria-live="polite"></p>

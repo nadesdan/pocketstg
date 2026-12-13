@@ -337,3 +337,14 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#8a4b00}
 .medline ul{margin:.2rem 0 .6rem;padding-left:1.1rem}
 .medline li{margin:.35rem 0}
 .medline p{margin:.5rem 0 .2rem}
+
+/* guide picker: docked at the bottom, above the phone nav, so the search box is first on screen */
+.guides.pick{position:fixed;left:0;right:0;bottom:0;z-index:5;justify-content:center;margin:0;padding:.35rem .5rem calc(.35rem + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+.guides.pick button{max-width:16rem;font-size:.85rem;line-height:1.15;padding:.2rem;min-width:0;overflow-wrap:anywhere}
+body:has(.guides.pick){padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+@media (max-width:639px){
+  .guides.pick{bottom:var(--navh,63px);padding-bottom:.35rem}
+  body:has(.guides.pick){padding-bottom:calc(var(--navh,63px) + 60px)}
+  body:has(#q:focus) .guides.pick{display:none}
+}
+@media print{.guides.pick{display:none}}
