@@ -63,7 +63,8 @@ export function scoreTopic(t, qTokens) {
       fieldScore(qt, f.alias, 7, 4, 3),
       fieldScore(qt, f.sym, 6, 3, 2),
       fieldScore(qt, f.body, 2, 1, 0),
-      fieldScore(qt, f.steps, 1, 0, 0),
+      // Drug names often appear only in the steps: find them part-typed, and long ones with one letter wrong.
+      fieldScore(qt, f.steps, 1, qt.length >= 4 ? 1 : 0, qt.length >= 7 ? 1 : 0),
     );
     if (!s) return 0; // AND semantics
     total += s;

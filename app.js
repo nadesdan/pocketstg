@@ -408,6 +408,8 @@ function viewLibrary({ savedOnly = false }) {
     const hits = savedOnly || libState.specialty || guide !== 'adult' ? [] : searchSections(SECTIONS, libState.q);
     if (hits.length && !res.length) { list.innerHTML = ''; $app.querySelector('#count').textContent = ''; }
     const others = savedOnly || libState.specialty || libState.q.trim().length < 3 ? [] : Object.keys(GUIDES).filter((g) => g !== guide).map((g) => [g, search(topicsIn(g), libState.q, {}).slice(0, 4)]).filter(([, r]) => r.length);
+    // Say where the hits are instead of "no topic matches" when only another guide has them.
+    const empty = list.querySelector('.empty'); if (empty && others.length) { empty.textContent = `Not in the ${GUIDES[guide].name} guide. Found in:`; $app.querySelector('#count').textContent = ''; }
     $app.querySelector('#others').innerHTML = others.map(([g, r]) => `<h2 class="sechead">In ${GUIDES[g].name}</h2><ul class="list other" data-guide="${g}">${r.map((t) => `<li class="item"><a href="#/topic/${t.id}"><span class="rt"><strong>${esc(t.title)}</strong></span></a></li>`).join('')}</ul>`).join('');
     $app.querySelector('#sections').innerHTML = hits.length ? `<h2 class="sechead">In the guideline, not summarised</h2><ul class="list">${hits.map((s) => `<li class="item"><a href="#/section/${s.n}"><span class="rt"><strong>${esc(s.t)}</strong><span class="tag">${s.n}</span></span></a></li>`).join('')}</ul>` : '';
   }
