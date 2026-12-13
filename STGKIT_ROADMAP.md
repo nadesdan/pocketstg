@@ -1,7 +1,7 @@
 # STGkit roadmap
 
 Last updated 13 December 2026. Branch `stgkit`. Production (pocketstg.vercel.app) still runs `main`.
-Status words: **Done**, **Partial**, **Planned**.
+Status words: **Done**, **Partial**, **Planned**. Latest preview (commit 27e7ee9): https://pocketstg-2rpcq2cfp-drdan.vercel.app
 
 ## Assessment
 Static site, plain ES modules, no dependencies, no build step, hash routing. Sound base: keep it.
