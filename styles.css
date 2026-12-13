@@ -82,7 +82,7 @@ h2{font-size:1.1rem;margin:1.2rem 0 .5rem}
 .btn.save{flex:none;white-space:nowrap}
 .tabs{display:flex;gap:.3rem;border-bottom:2px solid var(--line);margin:.4rem 0 .8rem}
 .tabs a{padding:.55rem 1rem;border-radius:var(--r) var(--r) 0 0;text-decoration:none;color:var(--mute);font-weight:600;border:2px solid transparent;border-bottom:0;margin-bottom:-2px}
-.tabs a[aria-selected="true"]{color:var(--brand);background:var(--surface);border-color:var(--line);border-bottom:2px solid var(--surface)}
+.tabs a[aria-current="page"]{color:var(--brand);background:var(--surface);border-color:var(--line);border-bottom:2px solid var(--surface)}
 mark.dose,mark.drug{background:none;color:inherit;font-weight:700;padding:0}
 details.orig{padding:.2rem 1rem}
 details.orig>summary{cursor:pointer;font-weight:600;color:var(--brand);padding:.6rem 0}
@@ -374,3 +374,22 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#3b4cb8}
 .tpl small{display:block}
 .tpl a{display:inline-flex;min-height:44px;align-items:center}
 @media print{.emergbtn,.patient,.patfill{display:none}}
+
+/* keyboard and screen reader */
+.skip{position:absolute;left:-999px;top:0;z-index:100;padding:.7rem 1rem;background:var(--surface);color:var(--brand);font-weight:700}
+.skip:focus{left:.5rem}
+main:focus{outline:none}
+.tabs a{min-height:44px;display:inline-flex;align-items:center}
+.emergbtn,.gear{min-height:44px;min-width:44px}
+.sechead .link{min-height:44px}
+#settings h3{font-size:.95rem;margin:.8rem 0 .2rem}
+#settings{max-height:85vh;overflow:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.skip{display:none}}
+.btn[hidden]{display:none}
+.brand{display:inline-flex;align-items:center;min-height:44px}
+.emerg a,.chip,button.chip{min-height:44px}
+.crumb a{display:inline-flex;align-items:center;min-height:44px}
+/* long medicine names wrap instead of widening the page */
+.list{grid-template-columns:minmax(0,1fr)}
+.item,.item>a{min-width:0;overflow-wrap:anywhere}

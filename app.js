@@ -12,6 +12,7 @@ import { parseHandover } from './js/handover.js';
 import { highlight, markTrailingJoin, headsOwnLine } from './js/highlight.js';
 import { splitDoses } from './js/doses.js';
 import { initOffline } from './js/offline.js';
+import { initInstall, buildName } from './js/install.js';
 import { calcs, CALC_GROUPS } from './js/calc.js';
 import { getSize, setSize, stepSize } from './js/prefs.js';
 import { reportText, mailtoHref, FEEDBACK_EMAIL } from './js/report.js';
@@ -112,6 +113,11 @@ function route() {
   nav('library');
   return viewLibrary({});
 }
+// Name the browser tab after the page, and tell screen readers the page has changed.
+function announce() {
+  const heading = $app.querySelector('h1')?.textContent.trim();
+  document.title = heading ? `${heading} | ${GUIDES[guide].brand}` : `${GUIDES[guide].brand}: ${GUIDES[guide].name}`;
+}
 window.addEventListener('hashchange', (ev) => {
   // Looking something up in the Guideline tab must not wipe a half-answered flow.
   keepFlow = /\/guideline(\?|$)/.test(ev.oldURL) && ev.oldURL.includes(`/topic/${location.hash.split('/')[2]?.split('?')[0]}/`) && location.hash.includes('/flow');
@@ -123,6 +129,8 @@ window.addEventListener('hashchange', (ev) => {
   const back = seen === undefined ? null : places.get(seen);
   if (back && !location.hash.startsWith('#/topic/')) { setGuide(back.guide); libState = { q: back.q, specialty: back.specialty }; }
   route();
+  announce();
+  $app.focus({ preventScroll: true });
   window.scrollTo(0, back?.y || 0);
   // Tool pages scroll to an opened card a frame later; put the remembered place back after that.
   if (back) requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, back.y)));
@@ -401,11 +409,14 @@ function mineHtml() {
   const topic = (t) => chip(`#/topic/${t.id}`, SHORT[t.id] || t.title);
   const row = (title, links) => (links.length ? `<h2 class="sechead">${title}</h2><p class="mine">${links.join('')}</p>` : '');
   const favs = getToolFavs();
-  const tools = favs.length ? toolItems().filter((i) => favs.includes(i.key))
-    .map((i) => chip(`#/tools${i.key.startsWith('r:') ? '/ref' : ''}?open=${i.key.slice(2)}`, SHORT[i.key.slice(2)] || i.title)) : [];
+  const use = getToolUse();
+  const items = favs.length || Object.keys(use).length ? toolItems() : [];
+  const toolChip = (i) => chip(`#/tools${i.key.startsWith('r:') ? '/ref' : ''}?open=${i.key.slice(2)}`, SHORT[i.key.slice(2)] || i.title);
+  const tools = items.filter((i) => favs.includes(i.key)).map(toolChip);
+  const often = items.filter((i) => use[i.key] > 1 && !favs.includes(i.key)).sort((a, b) => use[b.key] - use[a.key]).slice(0, 4).map(toolChip);
   const searches = getSearches();
   const searched = searches.length ? `<h2 class="sechead">Recent searches <button class="link" data-clear-searches>Clear</button></h2><p class="mine">${searches.map((q) => `<button data-search="${esc(q)}">${esc(q)}</button>`).join('')}</p>` : '';
-  return searched + row('Recent', mine(getRecents()).slice(0, 4).map(topic)) + row('Saved', [...mine(getMarks()).slice(0, 6).map(topic), ...tools.slice(0, 6)]);
+  return searched + row('Frequent tools', often) + row('Recent', mine(getRecents()).slice(0, 4).map(topic)) + row('Saved', [...mine(getMarks()).slice(0, 6).map(topic), ...tools.slice(0, 6)]);
 }
 
 function viewLibrary({ savedOnly = false }) {
@@ -601,7 +612,7 @@ function headerHtml(topic, active) {
   const saved = getMarks().includes(topic.id);
   return `<p class="muted crumb"><span><a href="#/">Library</a> › ${esc(topic.specialty)}</span><button class="link" id="print" aria-label="Print or save as PDF">Print</button></p>
     <div class="titlerow"><h1>${esc(topic.title)}</h1><span class="titlebtns"><button class="btn save" id="mark" aria-pressed="${saved}" aria-label="${saved ? 'Remove from saved' : 'Save topic'}">${saved ? '★ Saved' : '☆ Save'}</button></span></div>
-    <nav class="tabs" role="tablist" aria-label="Topic views"><a role="tab" href="#/topic/${topic.id}" aria-selected="${active === 'summary'}">Summary</a>${flow ? `<a role="tab" href="#/topic/${topic.id}/flow" aria-selected="${active === 'flow'}">Guided flow</a>` : ''}<a role="tab" href="#/topic/${topic.id}/guideline" aria-selected="${active === 'guideline'}">Guideline</a></nav>`;
+    <nav class="tabs" aria-label="Topic views"><a href="#/topic/${topic.id}" ${active === 'summary' ? 'aria-current="page"' : ''}>Summary</a>${flow ? `<a href="#/topic/${topic.id}/flow" ${active === 'flow' ? 'aria-current="page"' : ''}>Guided flow</a>` : ''}<a href="#/topic/${topic.id}/guideline" ${active === 'guideline' ? 'aria-current="page"' : ''}>Guideline</a></nav>`;
 }
 
 // Same condition in the other guide. Doses can differ between levels of care, so the guide is always named.
@@ -725,6 +736,13 @@ function calcField([f, label, unit, choices]) {
 }
 
 const TOOL_KEY = 'ahc.toolFavs';
+const USE_KEY = 'ahc.toolUse.v1';
+const getToolUse = () => { try { return JSON.parse(localStorage.getItem(USE_KEY) || '{}'); } catch { return {}; } };
+const countUse = (key) => {
+  const use = getToolUse();
+  use[key] = (use[key] || 0) + 1;
+  try { localStorage.setItem(USE_KEY, JSON.stringify(use)); } catch { /* private mode */ }
+};
 const getToolFavs = () => { try { return JSON.parse(localStorage.getItem(TOOL_KEY) || '[]'); } catch { return []; } };
 
 // Every calculator and own-work reference table, in the order Tools lists them.
@@ -745,6 +763,8 @@ function toolRow(item, favs, changed) {
   el.className = 'toolrow';
   el.innerHTML = `${item.html}<button class="star" aria-label="Favourite ${esc(item.title)}"></button>`;
   const star = el.lastElementChild;
+  // Opening a card counts as using it, for the frequent list on the home screen.
+  el.querySelector('details').addEventListener('toggle', (e) => { if (e.target.open) countUse(item.key); });
   const show = () => { const on = favs.has(item.key); star.textContent = on ? '★' : '☆'; star.setAttribute('aria-pressed', on); };
   show();
   star.onclick = () => {
@@ -842,7 +862,7 @@ function viewTools(tab, openKey) {
   const items = toolItems().filter((i) => i.key.startsWith(refs ? 'r:' : 'c:'));
   const groups = [...new Set(items.map((i) => i.group))];
   $app.innerHTML = `<h1>Tools</h1>
-  ${guide === 'phc' ? '<p class="newer">Items named Child are primary care guidance. All other calculators and tables here are adult hospital ones: do not use them for children.</p>' : ''}${guide === 'paeds' ? '<p class="newer">Children only. Adult calculators are not shown in this guide.</p>' : ''}<nav class="tabs" role="tablist" aria-label="Tool type"><a role="tab" href="#/tools" aria-selected="${!refs}">Calculators</a><a role="tab" href="#/tools/ref" aria-selected="${refs}">Reference</a></nav>
+  ${guide === 'phc' ? '<p class="newer">Items named Child are primary care guidance. All other calculators and tables here are adult hospital ones: do not use them for children.</p>' : ''}${guide === 'paeds' ? '<p class="newer">Children only. Adult calculators are not shown in this guide.</p>' : ''}<nav class="tabs" aria-label="Tool type"><a href="#/tools" ${!refs ? 'aria-current="page"' : ''}>Calculators</a><a href="#/tools/ref" ${refs ? 'aria-current="page"' : ''}>Reference</a></nav>
   ${refs ? '' : '<p class="muted">Calculators work from the guideline figures named under each one. Check every result before prescribing. Not yet checked by a clinician.</p>'}
   <section id="favs"><h2>Favourites</h2><div></div></section>
   ${groups.map((g) => `<section data-group="${esc(g)}"><h2>${esc(g)}</h2><div></div></section>`).join('')}`;
@@ -869,7 +889,11 @@ function viewAbout() {
     <p><strong>STGkit</strong>: South African clinical guidelines and bedside tools. Not endorsed by the National Department of Health or any hospital.</p>
     <div class="banner urgent"><h2>Review status</h2><ul><li>All ${TOPICS.length} topics are drafts. None has been reviewed by an independent clinician.</li><li>Wording of all ${TOPICS.length} topics was reconciled by the app authors with the ${esc(EDITION.edition)}. ${unver} of ${rows.length} source rows are author notes not found in the STG text (shown as unverified).</li></ul></div>
     <h2>Official guideline</h2>${officialLinks(EDITION)}<h2>Guideline edition</h2><p>${esc(editionStatus(EDITION.updated).text)}</p><p>${esc(EDITION.title)}<br>${esc(EDITION.edition)}<br>Updates / errata recorded: ${EDITION.updates.length || 'none yet'}</p>
-    <h2>Medicines list</h2><p>The Medicines section comes from the Department of Health consolidated EML spreadsheet (V3.0, 30 September 2026): <a href="${EML_PAGE}" target="_blank" rel="noopener">${EML_PAGE.replace('https://', '')}</a>. It lists which medicines are approved in the public sector, not how to use them. Each line shows its spreadsheet row number.</p><h2>Reuse permissions</h2><ul>${REUSE.filter((r) => !r.item.includes("APC")).map((r) => `<li><strong>${esc(r.item)}</strong>: ${esc(r.status)}. ${esc(r.note)}</li>`).join('')}</ul>`;
+    <h2>Medicines list</h2><p>The Medicines section comes from the Department of Health consolidated EML spreadsheet (V3.0, 30 September 2026): <a href="${EML_PAGE}" target="_blank" rel="noopener">${EML_PAGE.replace('https://', '')}</a>. It lists which medicines are approved in the public sector, not how to use them. Each line shows its spreadsheet row number.</p><p class="muted" id="build"></p><h2>Reuse permissions</h2><ul>${REUSE.filter((r) => !r.item.includes("APC")).map((r) => `<li><strong>${esc(r.item)}</strong>: ${esc(r.status)}. ${esc(r.note)}</li>`).join('')}</ul>`;
+  buildName().then((v) => { const el = document.getElementById('build'); if (el && v) el.textContent = `App version ${v}. Updates load by themselves when you are online.`; });
 }
 
 route();
+announce();
+initInstall(document.getElementById('install'));
+document.querySelector('.skip').onclick = (e) => { e.preventDefault(); $app.focus(); };

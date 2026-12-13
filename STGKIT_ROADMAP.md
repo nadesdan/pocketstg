@@ -37,10 +37,13 @@ Bottom bar: Home, Guidelines, Tools, My Hospital, Saved. Settings, Sources and A
 - Done: excerpt cache is renewed when excerpts change
 - Done: theme switch; back keeps scroll, search and guide; recent and saved items on the home screen
 - Done: bottom bar (Home, Saved, Medicines, Tools, Hospital), emergency button, About in settings
-- Planned: home screen personalisation and frequent calculators
+- Done: frequent calculators on the home screen (counted on this device)
+- Planned: further home screen personalisation
 - Done: search shows topics, calculators, tables and medicines; recent searches with clear
-- Planned: topic layout (immediate actions separated from diagnosis; tables for conditional dosing)
-- Planned: accessibility pass; install instructions; splash screens
+- Done: urgent actions shown above the other sections on every topic
+- Planned: tables for conditional dosing
+- Done: accessibility pass (skip link, page titles, focus on page change, 44px targets, reduced motion); install instructions; app version on the About page
+- Planned: screen reader testing on a real phone; splash screens
 ### Phase 3, clinical accuracy
 - Done: section coverage matrix (`docs/COVERAGE.md`); review status records (`data/reviews.js`)
 - Partial: discrepancy register (`CLINICAL_REVIEW.md`); source checks on three topics
