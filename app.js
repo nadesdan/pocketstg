@@ -8,7 +8,7 @@ import { walk, setAnswer, visibleBlocks } from './js/flow.js';
 import { TOOL_LINKS, KID_TOOL_LINKS } from './data/tool-links.js';
 import { kidCalcs, PAEDS_GROUP, DOSE_GROUP } from './js/kid-calc.js';
 import { parseHandover } from './js/handover.js';
-import { highlight } from './js/highlight.js';
+import { highlight, markTrailingJoin } from './js/highlight.js';
 import { splitDoses } from './js/doses.js';
 import { initOffline } from './js/offline.js';
 import { calcs, CALC_GROUPS } from './js/calc.js';
@@ -440,7 +440,7 @@ function stepText(st) {
   const rows = splitDoses(st.t);
   if (!rows) return hl(st.t);
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
-  return `<span class="doses">${rows.map((r) => `<span class="rx">${r.pre ? `<span class="when">${hl(r.pre)}</span>` : ''}<b>${esc(cap(r.n))} <span class="amt">${esc(r.d)}</span></b> ${hl(r.m).replace(/\([^()]*\)/g, '<span class="aside">$&</span>')}</span>`).join('')}</span>`;
+  return `<span class="doses">${rows.map((r) => `<span class="rx">${r.pre ? `<span class="when">${markTrailingJoin(hl(r.pre))}</span>` : ''}<b>${esc(cap(r.n))} <span class="amt">${esc(r.d)}</span></b> ${hl(r.m).replace(/\([^()]*\)/g, '<span class="aside">$&</span>')}</span>`).join('')}</span>`;
 }
 
 function stepsHtml(topic, steps) {
