@@ -131,7 +131,7 @@ M Fluids: sodium chloride 0.9%/dextrose 5% 60–80 mL/kg a day with potassium.
 M Lactulose 1 g/kg 4–8 hourly to 2–3 soft stools.
 M Vitamin K 2.5–10 mg IV daily; plasma 20 mL/kg only if bleeding or before procedures.
 M Suspected sepsis: ampicillin plus cefotaxime 50 mg/kg 6 hourly.
-M Seizures: diazepam 0.2 mg/kg.
+M Seizures: diazepam 0.2 mg/kg IV, repeat after 5 minutes if needed; sedation is prolonged in liver failure.
 E All.
 
 = paed-sam | Severe acute malnutrition: first days | Emergency | 2.4.1 | em
@@ -146,6 +146,7 @@ M No danger signs: amoxicillin 45 mg/kg 12 hourly for 5 days.
 M Severely ill or not better at 48 hours: ceftriaxone 100 mg/kg daily.
 M F75 130 mL/kg a day 3 hourly (100 mL/kg if gross oedema).
 M No diuretic for oedema; no iron until gaining weight.
+M! No IV infusion unless absolutely necessary: these children are easily volume overloaded.
 E Not improving after 5 days or deteriorating.
 
 = paed-sam-recovery | Severe acute malnutrition: supplements and recovery | Nutrition and blood | 2.4.1

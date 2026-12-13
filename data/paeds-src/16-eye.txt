@@ -16,6 +16,7 @@ M! Chemical: irrigate with at least 2 L; longer for alkali.
 M!@16.6 Penetrating: shield without pressure, no ointment, refer urgently.
 M@16.7 Corneal injury: chloramphenicol ointment 8 hourly 5–10 days.
 M@16.7 Hyphaema: bed rest 5 days; atropine and dexamethasone drops.
+M! Never neutralise alkali with acid.
 E! Epithelial loss, cloudy cornea or blanching.
 
 = paed-rop-visual | White pupil, squint, glaucoma, vision loss and ROP screening | Eye | 16.10
@@ -35,6 +36,7 @@ A@16.8 Screen at 4–6 weeks old or 31–33 weeks corrected, whichever later.
 x phc-eye-injury
 M! Ceftriaxone 50 mg/kg daily; 1 month or younger cefotaxime 50 mg/kg.
 M Preseptal only: amoxicillin/clavulanic acid 45 mg/kg 12 hourly.
+M Amoxicillin part: at most 1.5 g per dose.
 E! Central signs, proptosis, reduced movement or vision, no improvement in 24 hours.
 
 = paed-retropharyngeal | Retropharyngeal and peritonsillar abscess | Emergency | 17.1 | em
@@ -44,6 +46,7 @@ x phc-sore-throat
 M! Amoxicillin/clavulanic acid IV 25 mg/kg.
 M Then oral 45 mg/kg 12 hourly, 14 days (retropharyngeal).
 M@17.3 Peritonsillar: oral course 10 days.
+M! Start antibiotics even if transferring; drainage by ENT. Amoxicillin part at most 1.5 g per dose; care with clavulanate above 15 mg/kg a day.
 A Think of TB.
 E All retropharyngeal.
 
@@ -70,6 +73,7 @@ E Uncontrolled or recurrent.
 x phc-otitis-media
 M! Ceftriaxone 100 mg/kg daily.
 M Then amoxicillin/clavulanic acid; at least 14 days total.
+M Amoxicillin/clavulanic acid 45 mg/kg 12 hourly (at most 1.5 g amoxicillin a dose).
 A CT if neurological signs.
 E! Urgent ENT.
 

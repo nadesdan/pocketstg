@@ -107,6 +107,7 @@ E Uncertain, after a life-threatening attack, or uncontrolled.
 ~ supraglottitis | drooling; stridor; high fever
 > Do not upset the child; secure the airway.
 x epiglottitis-quinsy
+A! Do not lie the child down during transfer.
 M! Leave sitting up; do not look at the throat, X-ray or cannulate before the airway is secure.
 M! Obstructed: bag and mask, intubate, or cricothyroidotomy.
 M Ceftriaxone 50 mg/kg daily for 7 days once airway secure.

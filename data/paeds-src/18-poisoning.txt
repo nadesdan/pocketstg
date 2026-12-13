@@ -15,6 +15,7 @@ x paed-poisoning
 M! Agitation: diazepam 0.1–0.2 mg/kg (max 10 mg).
 M!@18.1.16 Same for stimulants.
 M@18.1.5 Solvents: discharge if no respiratory signs after 6–8 hours.
+M Activated charcoal; cool if hot.
 E Dysrhythmia.
 
 = paed-anticoagulant-poisoning | Rat poison and warfarin ingestion | Emergency | 18.1.2 | em
@@ -24,6 +25,7 @@ x anticoagulant-poisoning
 A Check INR at 36–72 hours after significant ingestion.
 M INR over 2.5: vitamin K1 1–5 mg.
 M! Significant bleeding: plasma 20 mL/kg.
+M! Vitamin K given IV can cause hypersensitivity; prefer oral unless bleeding.
 A Notifiable if an agricultural product.
 
 = paed-tca-poisoning | Tricyclic antidepressant poisoning | Emergency | 18.1.3 | em
@@ -31,6 +33,7 @@ A Notifiable if an agricultural product.
 > Monitor 48 hours; bicarbonate for wide QRS.
 M! Hypotension: saline or Ringer's 20 mL/kg.
 M! QRS over 100 ms, dysrhythmia or seizure: sodium bicarbonate 8.4% 1–2 mmol/kg to pH 7.45–7.55.
+M! ECG monitoring for 48 hours; avoid fluid overload.
 A! No phenytoin.
 E Any arrhythmia.
 
@@ -41,6 +44,7 @@ x phc-poisoning
 A! Stridor means laryngeal injury.
 M! Caustic: nil by mouth; endoscopy if symptomatic.
 M!@18.1.12 Paraffin: no lavage; oxygen; observe 6–8 hours.
+M! Caustic: no lavage, vomiting, charcoal or nasogastric tube.
 A No prophylactic antibiotics or routine steroids.
 
 = paed-iron-poisoning | Iron poisoning | Emergency | 18.1.7 | em
@@ -100,6 +104,7 @@ x salicylate-iron-poisoning
 A Over 150 mg/kg aspirin can be toxic.
 M! pH under 7.3 or high level: sodium bicarbonate 8.4% 1 mL/kg over 1 hour; urine pH over 7.5.
 M!@18.1.21 Carbon monoxide: 100% oxygen; saturation readings mislead.
+M Monitor urine pH hourly and potassium 3 hourly. Carbon monoxide seizures: no phenytoin.
 E pH below 7.2.
 
 = paed-sulfonylurea | Sulfonylurea poisoning | Emergency | 18.1.15 | em
@@ -115,6 +120,7 @@ A No corticosteroids.
 M! Isoniazid with seizures: pyridoxine gram for gram (max 5 g).
 M No symptoms: pyridoxine 70 mg/kg oral.
 M@18.1.18 Theophylline: repeated charcoal; watch potassium.
+M Asymptomatic pyridoxine dose: not more than 5 g.
 A! No phenytoin.
 E@18.1.18 Seizures or very high level: dialysis.
 
@@ -126,6 +132,7 @@ A Thick tail, small pincers is dangerous: observe 12 hours.
 M! Scorpion antivenom 10 mL over 3–5 minutes if systemic signs.
 M Cramps: calcium gluconate 10% 0.5 mL/kg slowly.
 M!@18.2.5.1 Button spider with systemic signs: antivenom 5–10 mL.
+M! Antivenom only for systemic signs; opioids with caution (breathing). Monitor ECG during calcium.
 A! Be ready for anaphylaxis.
 
 = paed-snakebite | Snakebite | Emergency | 18.2.3 | em

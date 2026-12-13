@@ -26,6 +26,7 @@ M! Stop all potentially causative medicines.
 M! High care; fluid balance; watch for shock and sepsis.
 M No silver sulfadiazine if a sulfonamide caused it.
 M Secondary infection: cloxacillin 50 mg/kg 6 hourly; culture first.
+M Do not puncture blisters; daily eye, mouth and genital care. Penicillin allergy: clindamycin 6 mg/kg 6 hourly.
 A Systemic corticosteroids not recommended.
 
 = paed-drug-rash | Drug rashes and urticaria | Skin | 5.3.1

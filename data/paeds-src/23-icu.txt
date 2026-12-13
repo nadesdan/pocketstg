@@ -6,6 +6,8 @@ A! Most experienced clinician intubates; have a failure plan.
 M! Sedative: ketamine 1–2 mg/kg, propofol 1–3.5 mg/kg, or etomidate 0.3 mg/kg.
 M! Paralytic: suxamethonium 1–2 mg/kg or rocuronium 1 mg/kg.
 M Atropine 0.02 mg/kg only if bradycardia risk.
+M Maximum doses: etomidate 20 mg, midazolam 10 mg, atropine 0.5 mg (1 mg adolescents; at least 0.1 mg).
+M No IV or IO: suxamethonium 4 mg/kg IM (max 150 mg).
 A! No suxamethonium with high potassium, myopathy, recent burns or trauma.
 
 = paed-icu-sedation | ICU analgesia and sedation | Intensive care | 23.2
@@ -42,6 +44,8 @@ M! High: calcium gluconate 0.6 mL/kg diluted 1:4, slowly.
 M! Salbutamol nebulised or 4 mcg/kg IV.
 M! Dextrose with insulin 0.1 units/kg.
 M! Sodium bicarbonate 8.5% 1 mL/kg if acidotic.
+M! High: stop all potassium.
+M! K under 2.5: IV 1–2 mmol/kg over 4 hours, specialist first.
 
 = paed-icu-mg-ca-phos | Magnesium, calcium and phosphate in ICU | Intensive care | 23.6.3
 ~ torsades; hypocalcaemia; hypophosphataemia | tetany; arrhythmia
@@ -75,6 +79,7 @@ E! Specialist centre; neurosurgery.
 > Fill first, then choose by physiology.
 M! Adrenaline 0.01–1 mcg/kg/minute.
 M! Dobutamine or dopamine 2–20 mcg/kg/minute.
+M! Fill the circulation before a vasopressor. Phenylephrine is not for septic shock.
 A Peripheral line to start; move to central line.
 A Hydrocortisone benefit in septic shock is unclear.
 

@@ -68,6 +68,7 @@ M!@3.6.2 Factor IX: minor 50 units/kg; major 50–80 units/kg.
 M! No factor: freeze-dried plasma 20 mL/kg.
 M Mouth bleeds: tranexamic acid 15–25 mg/kg 6–8 hourly; not with haematuria.
 M@3.6.1 Prophylaxis: 25 units/kg twice weekly.
+M No freeze-dried plasma: fresh frozen plasma 10–15 mL/kg over 20–30 minutes.
 E All, to a haemophilia centre.
 
 = paed-von-willebrand | Von Willebrand disease | Blood | 3.7
@@ -97,6 +98,8 @@ M!@3.10 HUS/TTP: plasma 30 mL/kg a day in 3–4 doses (specialist).
 M!@3.11 DIC: treat cause; plasma 15 mL/kg if INR or PTT abnormal.
 M@3.11 Low fibrinogen: cryoprecipitate 1 unit per 10 kg.
 M@3.11 Platelets only if bleeding.
+M HUS with infection: ceftriaxone 50–80 mg/kg daily.
+M DIC bleeding with low platelets: platelets 5–10 mL/kg over 20 minutes.
 E! HUS: transfer early.
 
 = paed-vte | Venous thromboembolism | Blood | 3.12

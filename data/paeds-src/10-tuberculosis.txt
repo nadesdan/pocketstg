@@ -40,6 +40,7 @@ M If in doubt treat bacterial meningitis too.
 M Communicating hydrocephalus: acetazolamide 50 mg/kg a day plus furosemide 1 mg/kg a day for a month.
 M Sodium under 130: correct about 4 mmol/L a day, never over 8.
 M@10.1.2.1 Miliary TB: treat as meningitis even if CSF normal.
+M Pyrazinamide at most 2000 mg, ethionamide at most 1000 mg a day.
 E Resistance, complications, non-communicating hydrocephalus.
 
 = paed-tb-resistant | Drug-resistant TB and retreatment | Tuberculosis | 10.2

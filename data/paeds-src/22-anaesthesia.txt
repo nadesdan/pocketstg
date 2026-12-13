@@ -38,8 +38,11 @@ F Continuous saturation monitoring on infusions.
 ~ laryngospasm; malignant hyperthermia; LAST | cannot ventilate; sudden fever; collapse after local
 > Call for help early.
 x local-anaesthetic-toxicity
+A! No suxamethonium with high potassium risk, scoline apnoea, some neuromuscular disease or family history of malignant hyperthermia.
 M! Laryngospasm: positive pressure; propofol 1–2 mg/kg, then suxamethonium 1–2 mg/kg.
 M! Bronchospasm: salbutamol IV 15 mcg/kg; magnesium 30–50 mg/kg (max 2 g).
 M! Opioid apnoea: naloxone 0.01 mg/kg.
 M! Malignant hyperthermia: stop trigger; dantrolene 2.5 mg/kg, then 1 mg/kg (max total 10 mg/kg).
 M! Local anaesthetic toxicity: lipid emulsion 20% 1.5 mL/kg, repeat after 5 minutes; no lignocaine.
+M Naloxone for apnoea: every 2 minutes up to 4 times, at most 0.4 mg; observe until the opioid wears off.
+M! Lipid emulsion: also start an infusion and keep to the maximum dose. The guideline prints both in mg; check the units before use.

@@ -82,10 +82,12 @@ E All.
 = paed-intraosseous | Intra-osseous access | Emergency | 1.1.10 | em
 ~ IO needle | no IV access
 > Use if no IV within 5 minutes.
+A! Use it if IV access is not obtained within 5 minutes.
 M! Tibia: flat medial surface about 2 cm below the tuberosity, needle at 90 degrees.
 M Stop when resistance gives; flush and watch the calf for swelling.
 M Over 40 kg: proximal humerus can be used.
 M Painful infusion: lignocaine 0.5 mg/kg slowly.
+M No circumferential dressing, so the calf stays visible.
 
 = paed-burns | Burns | Emergency | 1.2.1 | em
 ~ scald; inhalation injury | burn

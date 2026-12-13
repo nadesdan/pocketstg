@@ -27,6 +27,7 @@ A Fever 5 days plus 4 of: eyes, mouth, rash, neck node, hands and feet.
 A! Young children may be incomplete.
 M! Immunoglobulin 2 g/kg over 12 hours, ideally by day 10 (specialist).
 M Aspirin 20 mg/kg 6 hourly until fever settles, then 3–5 mg/kg a day.
+M Fever or rash after 24 hours: repeat immunoglobulin once; still febrile: methylprednisolone 30 mg/kg (specialist).
 E All, for echocardiography.
 
 = paed-sle | Systemic lupus erythematosus | Rheumatology | 12.4

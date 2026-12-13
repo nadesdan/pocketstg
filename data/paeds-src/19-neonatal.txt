@@ -134,6 +134,8 @@ A No cooling if under 2 kg, under 36 weeks, over 6 hours old, coagulopathy or ma
 M Fluids 40 mL/kg for 24–48 hours; glucose 2.6–6; no feeds for 12–24 hours.
 M! Seizures: phenobarbital 20 mg/kg over 10 minutes; extra 10 mg/kg to 40 mg/kg.
 M Hypotension: saline 10 mL/kg and dopamine 5–15 mcg/kg/minute.
+M Phenobarbital maintenance 4 mg/kg a day, starting 12–24 hours after the loading dose.
+M Suspected infection: ampicillin 100 mg/kg plus gentamicin 5 mg/kg (no kidney injury).
 E Moderate HIE must reach the referral hospital before 6 hours of age.
 
 = paed-neonatal-seizures | Neonatal seizures | Emergency | 19.6.2 | em

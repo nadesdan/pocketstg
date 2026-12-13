@@ -44,6 +44,7 @@ M! Anuric with pulmonary oedema: give no fluid.
 M Anuric: insensible loss only; no potassium.
 M! Overload: furosemide 2–5 mg/kg over 5 minutes.
 M! pH 7.1 or less: sodium bicarbonate 4.2% 4 mL/kg over 2–4 hours.
+M Furosemide: not more than 8 mg/kg a day.
 A No NSAIDs or aminoglycosides.
 E! Dialysis: pulmonary oedema, anuria over 24 hours, fits, resistant potassium or acidosis.
 

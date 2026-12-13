@@ -41,6 +41,7 @@ A Dark towels; plan sedation for distressing bleeds.
 M Small mucosal bleed: tranexamic acid on gauze.
 M!@21.2.2 Cord compression: dexamethasone 1–2 mg/kg, then 0.25–0.5 mg/kg 6 hourly.
 M!@21.2.3 Panic without IV: buccal midazolam 500 mcg/kg and morphine 100 mcg/kg.
+M Bleeding wound: adrenaline 1:1000 on gauze applied directly.
 E@21.2.2 Radiotherapy.
 
 = paed-end-of-life | End of life care | Palliative care | 21.3

@@ -14,6 +14,7 @@ x adrenal-insufficiency
 M! Sodium chloride 0.9% 20 mL/kg; 10% dextrose 2–5 mL/kg.
 M! Hydrocortisone 2 mg/kg IV, then 0.5 mg/kg 6 hourly.
 M Illness on steroids: double the dose (fever over 38), treble (over 39).
+M! Treat high potassium (see acute kidney injury).
 E All after stabilising.
 
 = paed-diabetes-insipidus | Diabetes insipidus | Endocrine | 7.4
@@ -80,6 +81,7 @@ x paed-raised-icp
 M! ICU; head up; fluids two thirds maintenance, deficit over 72 hours.
 M! Exclude hypoglycaemia; no bicarbonate.
 M!@13.12 Sodium chloride 5% 2 mL/kg, or mannitol 250 mg/kg.
+M! Mannitol: not more than two doses without a specialist.
 
 = paed-diabetic-hypo | Hypoglycaemia in diabetes | Emergency | 7.5.2.3 | em
 ~ insulin reaction | sweating; confusion; seizure

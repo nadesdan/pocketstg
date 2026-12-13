@@ -43,10 +43,12 @@ E Severe or disseminated disease.
 ~ bull neck | grey membrane; stridor; sore throat
 > Notifiable; isolate; antitoxin and penicillin without waiting.
 x phc-sore-throat
+A! Do not wait for culture before treating; isolate, staff wear N95.
 M! Antitoxin for all probable respiratory cases at once; dose per product.
 M! Benzylpenicillin 50 000 units/kg 6 hourly; oral phenoxymethylpenicillin 15 mg/kg; 14 days total.
 M Penicillin allergy: azithromycin 10 mg/kg daily.
 M Contacts: swab, watch 7 days, benzylpenicillin 600 000 units (under 6) or 1.2 million units IM.
+M Phenoxymethylpenicillin: at most 500 mg a dose. Penicillin-allergic contacts: azithromycin 10 mg/kg day one, then 5 mg/kg daily for four days.
 E! All.
 
 = paed-malaria | Malaria, uncomplicated | Infections | 8.9.1
@@ -112,6 +114,7 @@ x encephalitis-neuro-infections
 M! Aciclovir IV 8 hourly: 20 mg/kg (to 12 years), 10 mg/kg (older).
 M Herpes 14 days, varicella 7 days.
 M Raised pressure: head up, mannitol 250 mg/kg over 30–60 minutes.
+M! Mannitol: do not repeat without a paediatrician. Stop aciclovir if another cause is found and CSF PCR is negative.
 A Early CSF PCR may be negative in the first 3 days.
 E Deterioration or loss of consciousness.
 
@@ -132,6 +135,8 @@ M! Flush and wash the wound; do not suture punctures.
 M! Vaccine IM thigh on days 0, 3, 7 and once between 14 and 28; never buttock.
 M! Penetrating bite, mucosa or bat: immunoglobulin 20 IU/kg (human) or 40 IU/kg (equine) into the wound.
 M Tetanus toxoid 0.5 mL; hand or extensive bite: amoxicillin/clavulanate 45 mg/kg 12 hourly.
+M Saliva on broken skin or scratch without bleeding: vaccine, no immunoglobulin.
+M! Immunoglobulin no longer indicated 7 days after the first vaccine dose.
 A Previously immunised over 3 months ago: vaccine days 0 and 3 only, no immunoglobulin.
 E Clinical rabies, or prophylaxis unavailable.
 
@@ -143,6 +148,7 @@ M! Tetanus immunoglobulin 3000 IU IM; toxoid 0.5 mL.
 M Metronidazole 7.5 mg/kg 8 hourly for 10 days.
 M! Spasms: diazepam 0.1–0.2 mg/kg 4–6 hourly (max 10 mg).
 M Prevention, penetrating wound and incomplete immunisation: immunoglobulin 75, 125 or 250 IU by age.
+M Toxoid not needed if boosted within 5 years; immunise after recovery.
 E! All.
 
 = paed-tickbite | Tick bite fever | Infections | 8.21

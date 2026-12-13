@@ -3,6 +3,7 @@
 > Unstable: cardiovert 1 then 2 J/kg. Stable SVT: vagal then adenosine.
 x phc-tachydysrhythmia svt-atrial-flutter wide-complex-tachycardia
 A! SVT usually over 200; wide QRS over 120 ms is likely ventricular.
+A! No adenosine for a broad complex unless regular and monomorphic.
 M! Heart failure or shock: synchronised cardioversion 1 J/kg, then 2 J/kg.
 M Stable narrow complex: ice to face or Valsalva; no eyeball or carotid pressure.
 M Adenosine 0.1 mg/kg rapid IV (infants start 0.2), flush; up to 0.5 mg/kg, max 12 mg (with specialist).
@@ -27,6 +28,7 @@ M! Knee-chest position on the mother's lap; oxygen 100%.
 M! Sodium chloride 0.9% 20 mL/kg over 5 minutes.
 M! Morphine 0.1–0.2 mg/kg IV once.
 M pH under 7.2: sodium bicarbonate 4.2% 2 mL/kg. Still blue: ketamine 0.5–1 mg/kg.
+M After the spell, haemoglobin under 10: packed cells 10 mL/kg over 3 hours.
 F After: propranolol 0.5–1 mg/kg 6 hourly (max 5 mg/kg a day).
 E Urgent if not settling; refer all.
 
@@ -68,6 +70,7 @@ E All for echocardiography.
 x phc-heart-failure-child
 M! Fluids 75% of requirement; furosemide 1 mg/kg 8 hourly IV.
 M Spironolactone 1–3 mg/kg daily with cardiologist.
+M! Oxygen; watch for over-diuresis and low potassium.
 A Immunoglobulin not recommended.
 E! ICU if inotropes needed; all with paediatrician.
 E@4.6 Cardiomyopathy: all for assessment.
@@ -90,6 +93,7 @@ M! Sit up; oxygen; restrict fluid.
 M! Furosemide 1 mg/kg IV 8 hourly, or infusion 0.1–1 mg/kg/hour.
 M Hypotensive: dobutamine 2–15 mcg/kg/minute, in ICU.
 M Stable: captopril 0.5–1 mg/kg a day in 3 doses, building to 3–5.
+M Still poor: hydrochlorothiazide 1 mg/kg 12 hourly (cardiologist). No response to dobutamine: consider adrenaline infusion.
 A No ACE inhibitor if obstructive lesion.
 
 = paed-heart-failure | Heart failure: maintenance | Cardiovascular | 4.9.2
@@ -111,6 +115,8 @@ M! ICU; BP every 10 minutes.
 M! Furosemide 1–2 mg/kg slowly (max 5 mg/kg if oliguric).
 M! Labetalol 0.5–3 mg/kg/hour.
 M Inadequate: add amlodipine 0.2 mg/kg.
+M! Labetalol: bolus 0.5 mg/kg, then titrate the infusion upwards.
+M Do not combine medicines of the same class.
 E! Urgent.
 
 = paed-hypertension | Hypertension in children | Cardiovascular | 4.11.2
