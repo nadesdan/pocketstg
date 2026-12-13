@@ -21,10 +21,12 @@ Severity: High (could change treatment), Medium (could confuse), Low.
 | 13 | Medium | Adult STG propofol in status epilepticus | p. 14.17 | Source states a maximum total dose of 4 mg/kg/hour over 48 hours as well as a maximum rate of 12 mg/kg/hour | Reviewer to confirm wording | Open: unclear source |
 | 14 | High | 24 paediatric emergency summaries | Cited Paediatric STG sections | Dose maximums, cautions and monitoring steps omitted in several | Added | Fixed 2026-12-13 |
 | 15 | Medium | Neonatal lidocaine toxicity | Paediatric STG 19.6.2 | Lipid emulsion bolus printed as 1.5 mg/kg; likely meant mL/kg. The app says to check the unit | Reviewer to confirm; report to guideline authors | Open: possible source error |
+| 16 | High | 18 primary care emergency summaries | Cited PHC STG sections | Gaps, most seriously no child treatment for DKA and no stop criteria for magnesium in eclampsia | Added | Fixed 2026-12-13 |
+| 17 | Medium | Intravenous diazepam speed | PHC STG sections 21.2.11 and 15.5.2 | Not above 5 mg/minute in one, not faster than 2 mg/minute in the other | Both shown; reviewer to choose | Open: source conflict |
 
 ## Source checks by AI (not clinical review)
 
-2026-12-13: paediatric burns, PHC adult hypertension, adult DKA, 20 adult emergency topics, 24 paediatric emergency topics (main steps). Records are in `data/reviews.js`.
+2026-12-13: paediatric burns, PHC adult hypertension, adult DKA, 20 adult emergency topics, 24 paediatric emergency topics (main steps), 18 primary care emergency topics (main steps). Records are in `data/reviews.js`.
 
 ## Not yet checked
 - All other topics against current chapters, errata and EML.

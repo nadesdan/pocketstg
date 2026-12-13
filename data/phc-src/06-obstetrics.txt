@@ -61,8 +61,10 @@ x preeclampsia
 M! Airway, left lateral position, oxygen, urinary catheter.
 M! Magnesium sulfate 4 g IV in 200 mL saline over 20 minutes and 5 g IM in each buttock; then 5 g every 4 hours.
 M! Fits again: magnesium 2 g in 100 mL over 10 minutes.
-M! Check reflexes, urine output and breathing; calcium gluconate 10% 10 mL for depression.
-M! Alert and BP 160/110 or more: nifedipine 10 mg by mouth.
+M! Stop magnesium if knee reflexes go, urine under 100 mL in 4 hours, or respiratory rate under 16.
+M! Respiratory depression: calcium gluconate 10% 10 mL IV slowly, not faster than 5 mL/minute.
+M Urine output hourly; BP and reflexes every 30 minutes.
+M! Alert and BP 160/110 or more: nifedipine 10 mg by mouth (not under the tongue); may repeat after 30 minutes.
 E! Urgent: all cases.
 
 = phc-anaemia-pregnancy | Anaemia in pregnancy | Pregnancy and gynaecology | 6.4.3
@@ -131,6 +133,7 @@ M! Follow each step of the algorithm in the guideline excerpt.
 M! Heart rate below 60: adrenaline 1:10 000, 0.1 mL/kg IV.
 M! Maternal opioid and apnoea: naloxone 0.1 mg/kg.
 M! Low glucose: dextrose 10% 2.5 to 5 mL/kg. Shock: saline 10 to 20 mL/kg.
+M Consider stopping: poor response for over 20 minutes (pneumothorax and diaphragmatic hernia excluded), or unresponsive asystole over 10 minutes. Get skilled help and transfer while resuscitating.
 E! Refer all who are not completely normal.
 
 = phc-sick-neonate | Sick or small newborn | Emergency | 6.6.3 | em
@@ -139,7 +142,8 @@ E! Refer all who are not completely normal.
 A! Danger: convulsions, lethargy, cannot feed, fast breathing over 60, indrawing, jaundice on day 1, abnormal temperature.
 M! Keep warm; treat glucose below 2.6 with a feed and recheck in 15 minutes.
 M! Below 1.4 or still low: dextrose 10% 2 mL/kg, then 3 mL/kg an hour.
-M! Suspected infection: ceftriaxone 80 mg/kg IM, even if jaundiced.
+M! Suspected infection: ceftriaxone 80 mg/kg IM, even if jaundiced; no more than 1 g per site.
+M! Up to 28 days old: no calcium-containing IV fluids for 48 hours after ceftriaxone. Write dose and route in the referral letter.
 M! Grunting or indrawing: oxygen 1 L a minute.
 E! Urgent: possible serious infection, early jaundice, small and not feeding.
 
@@ -150,7 +154,8 @@ x postpartum-haemorrhage
 M! Massage the uterus, empty the bladder, two wide-bore lines, compress bimanually.
 M! Oxytocin 20 units in 1000 mL saline at 250 mL an hour; saline fast in the other line.
 M! Tranexamic acid 1 g IV over 10 minutes (nurse needs a doctor's approval).
-M! No response: ergometrine 0.5 mg IM or oxytocin/ergometrine (avoid in hypertension or heart disease).
+M! No response: ergometrine 0.5 mg IM or oxytocin/ergometrine (avoid in hypertension or heart disease unless life-threatening); may repeat after 10–15 minutes.
+M Only where there is no oxytocin: misoprostol 600 mcg sublingual or rectal, once.
 M! Still bleeding: condom catheter balloon with 400 to 500 mL saline.
 E! Urgent: all cases.
 

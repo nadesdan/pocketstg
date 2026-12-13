@@ -55,7 +55,7 @@ A! Child: capillary refill over 3 seconds, weak pulse, fast heart rate, reduced 
 M! Open airway; oxygen if saturation below 94%; check glucose; consider anaphylaxis.
 M! Adult, not cardiogenic or septic: sodium chloride 0.9% 1 L rapid bolus, repeat until circulation improves.
 M! Child: sodium chloride 0.9% or Ringer's lactate 10 mL/kg over 20 minutes, repeat until improved. Stop if breathing worsens.
-M! Adult with suspected cardiogenic or septic shock: 500 mL over 30 minutes and assess; stop if breathless.
+M! Adult with suspected cardiogenic or septic shock: 500 mL over 30 minutes and assess; stop if breathless. No response: suspect septic shock and repeat.
 M! Child with shock not clearly from trauma or watery diarrhoea: ceftriaxone 80 mg/kg IM once, no more than 1 g per site.
 M Neonates up to 28 days: no calcium-containing IV fluids for 48 hours after ceftriaxone. Write dose and route in the referral letter.
 E! Urgent: all patients, after resuscitation.
@@ -81,8 +81,9 @@ x status-epilepticus
 M! Recovery position, nothing in the mouth, airway, high-flow oxygen, check glucose, IV line. Do not wait: stop seizures over 5 minutes.
 M! Adult: midazolam 10 mg IM or buccal; repeat once after 5 to 10 minutes.
 M! Adult alternative: diazepam 10 mg slow IV, not above 5mg/minute; maximum 20 mg in 1 hour. Never diazepam IM.
+A! The books differ on IV diazepam speed: section 15.5.2 says over at least 5 minutes (not faster than 2 mg/minute). The slower rate is the more cautious.
 M! Child under 12: midazolam 0.5 mg/kg buccal (not under 6 months); repeat if still fitting after 5 minutes and refer urgently.
-M! Child alternative: midazolam 5 mg IM if over 13 kg; or diazepam 0.5 mg/kg rectally, maximum 10 mg in 1 hour.
+M! Child alternative: midazolam 5 mg IM if over 13 kg (repeat once after 5 to 10 minutes); or diazepam 0.5 mg/kg rectally, maximum 10 mg in 1 hour.
 M! Child still fitting after two doses and over 20 minutes: phenobarbital 20 mg/kg crushed by nasogastric tube.
 M! Respiratory depression: bag-valve-mask ventilation (1 breath every 3 to 5 seconds) and refer urgently.
 M!@15.5.2 13 and over, still fitting at 10–30 minutes: levetiracetam 60 mg/kg (max 4500 mg) crushed by nasogastric tube.

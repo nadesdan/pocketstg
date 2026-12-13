@@ -59,7 +59,7 @@ E Myoclonic or mixed seizures, focal needing imaging, regression, secondary caus
 x bacterial-meningitis
 A! Neck stiffness may be absent in young children and the elderly.
 M! Adult: ceftriaxone 2 g IM (1 g per site); repeat at 12 hours if delayed.
-M! Child: ceftriaxone 100 mg/kg (max 2 g).
+M! Child: ceftriaxone 100 mg/kg (max 2 g); repeat at 12 hours if referral is delayed. Up to 28 days old: no calcium-containing IV fluids for 48 hours after it.
 M! Listeria outbreak: add ampicillin 3 g (child 75 mg/kg).
 E! All suspected.
 M@15.8.2 Contacts: ciprofloxacin 500 mg once (6–12 years 250 mg; under 6 ceftriaxone 125 mg IM; pregnant 250 mg IM).
