@@ -12,14 +12,22 @@ const RE = new RegExp(`(?<![A-Za-z])(${DRUGS.join('|')})(?![A-Za-z])|(${DOSE}|${
 
 // Words that join one treatment to another. Set apart so "this or that" is not read as "this and that".
 const JOIN = 'or|and|with|plus|then';
-const BEFORE_TREATMENT = new RegExp(`(?<![\\w-])(${JOIN})(?=\\s+<mark )`, 'gi');
+// "plus" always adds a treatment; the others only when a medicine or dose follows, perhaps after a word such as "IV".
+const BETWEEN = String.raw`(?:(?:IV|IM|SC|oral|nebulised|inhaled|add|give|a|an|tapering|short-acting|long acting|vaccine)\s+){0,2}`;
+const BEFORE_TREATMENT = new RegExp(`(?<![\\w-])(plus(?![\\w-])|(?:${JOIN})(?=\\s+${BETWEEN}<mark ))`, 'gi');
+// "+" joins medicines in regimens; in formulas it sits between unmarked words and stays as it is.
+const PLUS_SIGN = /\+(?=\s+<mark class="drug">)/g;
+// HIV medicine short names are matched in capitals only; ABC alone would also catch the airway-breathing check.
+const ART = /(?<![A-Za-z0-9])(TDF|3TC|DTG|FTC|EFV|AZT|TAF|TLD|ATV\/r|LPV\/r|ABC(?= \+)|(?<=TAF or )ABC)(?![A-Za-z0-9])/g;
 const TRAILING = new RegExp(`(?<![\\w-])(${JOIN})$`, 'i');
 const join = (word) => `<span class="join">${word}</span>`;
 
 export function highlight(escaped) {
   return String(escaped)
     .replace(RE, (m, drug) => (drug ? `<mark class="drug">${m}</mark>` : `<mark class="dose">${m}</mark>`))
-    .replace(BEFORE_TREATMENT, join);
+    .replace(ART, '<mark class="drug">$1</mark>')
+    .replace(BEFORE_TREATMENT, join)
+    .replace(PLUS_SIGN, join);
 }
 // For the words above a dose row, whose next word is the medicine that starts the row.
 export const markTrailingJoin = (html) => html.replace(TRAILING, join);

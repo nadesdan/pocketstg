@@ -24,3 +24,13 @@ test('words joining treatments are set apart, other uses are not', () => {
   assert.equal(out.match(/class="join"/g).length, 3);
   assert.ok(markTrailingJoin('start heparin together with').endsWith('<span class="join">with</span>'));
 });
+
+test('and, plus and + are set apart between treatments, not inside formulas', () => {
+  const count = (s) => (highlight(s).match(/class="join"/g) || []).length;
+  assert.equal(count('antiplatelets plus anticoagulant'), 1);
+  assert.equal(count('hydrocortisone 100 mg IV and nebulised adrenaline'), 1);
+  assert.equal(count('TDF + 3TC + DTG'), 2);
+  assert.equal(count('Osmolarity = 2(Na + K) + glucose + urea'), 0);
+  assert.equal(count('increase by 25 mcg and review'), 0);
+  assert.ok(!highlight('Assess ABC first').includes('mark'));
+});
