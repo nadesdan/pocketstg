@@ -66,3 +66,9 @@ test('handover: unsafe return targets are rejected', () => {
   for (const bad of ['https://evil.test/apc/index.html', '//evil.test/apc/', 'javascript:alert(1)', '../secret.html', 'index.html', '']) assert.equal(safeReturn(bad, h), null, bad);
   assert.equal(parseHandover('from=other&back=apc/index.html', h), null);
 });
+
+test('extra search names point at real topics', async () => {
+  const { FIND_ALIASES } = await import('../data/find-aliases.js');
+  const { findTopic } = await import('../data/guides.js');
+  assert.deepEqual(Object.keys(FIND_ALIASES).filter((id) => !findTopic(id)), []);
+});

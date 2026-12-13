@@ -21,6 +21,7 @@ import { CAUTIONS } from './data/cautions.js';
 import { SECTIONS, CHAPTERS } from './data/sections.js';
 import { searchSections, sectionFile } from './js/sections.js';
 import { viewMedicines, EML_PAGE } from './js/medicines-view.js';
+import { bookOrder } from './js/toc.js';
 initOffline();
 const applySize = (v) => { document.documentElement.style.fontSize = v + '%'; };
 applySize(getSize());
@@ -95,6 +96,8 @@ window.addEventListener('hashchange', (ev) => {
 
 // ---- library ----
 let libState = { q: '', specialty: null };
+// Order of the topic list: 'az' (grouped by specialty) or 'book' (guideline chapters and sections).
+let listOrder = (() => { try { return localStorage.getItem('ahc.order') === 'book' ? 'book' : 'az'; } catch { return 'az'; } })();
 // The guide in use: sets the colour band, the topic list and the edition named on every page.
 let guide = (() => { try { return GUIDES[localStorage.getItem('ahc.guide')] ? localStorage.getItem('ahc.guide') : 'adult'; } catch { return 'adult'; } })();
 function setGuide(g) {
@@ -328,12 +331,19 @@ function viewLibrary({ savedOnly = false }) {
   $app.innerHTML = `
     ${savedOnly ? '<h1>Saved topics</h1>' : `<div class="guides" role="group" aria-label="Choose guide">${Object.entries(GUIDES).map(([k, g]) => `<button data-guide-pick="${k}" aria-pressed="${k === guide}">${g.name}</button>`).join('')}</div><div class="libbar"><input class="search" type="search" id="q" placeholder="Search topic, symptom or drug" autocomplete="off" enterkeyhint="search" aria-label="Search topics" value="${esc(libState.q)}"><select id="spec" aria-label="Specialty"><option value="">All</option>${GUIDES[guide].specialties.filter((sp) => topicsIn(guide).some((t) => t.specialty === sp)).map((sp) => `<option${libState.specialty === sp ? ' selected' : ''}>${esc(sp)}</option>`).join('')}</select></div>
     <nav class="emerg" aria-label="Emergencies"><h2>Emergencies</h2>${GUIDES[guide].emergencies.filter(([id]) => byId(id)).map(([id, label]) => `<a href="#/topic/${id}">${label}</a>`).join('')}</nav>`}
+    ${savedOnly ? '' : `<div class="guides order" role="group" aria-label="List order">${[['az', 'A–Z'], ['book', 'Book order']].map(([k, label]) => `<button data-order="${k}" aria-pressed="${k === listOrder}">${label}</button>`).join('')}</div>`}
     <p class="muted" id="count" aria-live="polite"></p>
     <ul class="list" id="results"></ul>
     <div id="others"></div>
     <div id="sections"></div>
     ${(() => { const e = editionStatus(GUIDES[guide].edition.updated); return e.stale && !savedOnly ? `<p class="edition stale">${esc(e.text)}</p>` : ''; })()}`;
   $app.querySelectorAll('[data-guide-pick]').forEach((b) => (b.onclick = () => { setGuide(b.dataset.guidePick); viewLibrary({}); }));
+  $app.querySelectorAll('[data-order]').forEach((b) => (b.onclick = () => {
+    listOrder = b.dataset.order;
+    try { localStorage.setItem('ahc.order', listOrder); } catch { /* private mode */ }
+    $app.querySelectorAll('[data-order]').forEach((o) => o.setAttribute('aria-pressed', o === b));
+    paint();
+  }));
   const spec = $app.querySelector('#spec');
   if (spec) spec.onchange = () => { libState.specialty = spec.value || null; paint(); };
   const input = $app.querySelector('#q');
@@ -367,14 +377,18 @@ function viewLibrary({ savedOnly = false }) {
     $app.querySelector('#count').textContent = savedOnly
       ? (res.length ? '' : 'No saved topics yet. Tap the star on any topic or tool.')
       : libState.q || libState.specialty ? `${res.length} topic${res.length === 1 ? '' : 's'}` : '';
-    const row = (t, showSpec) => `<li class="item${isEmergency(t) ? ' is-em' : ''}">
-      <a href="#/topic/${t.id}"><span class="rt"><strong>${esc(SHORT[t.id] || t.title)}</strong>${isEmergency(t) ? '<span class="emtag" aria-label="Emergency">!</span>' : ''}${flowForTopic(t.id) ? '<svg class="flowic" viewBox="0 0 16 16" role="img" aria-label="Has a guided flow"><path d="M9 1 3 9h4l-1 6 7-9H9z"/></svg>' : ''}${showSpec ? `<span class="tag">${esc(t.specialty)}</span>` : ''}</span></a>
+    const row = (t, tag) => `<li class="item${isEmergency(t) ? ' is-em' : ''}">
+      <a href="#/topic/${t.id}"><span class="rt"><strong>${esc(SHORT[t.id] || t.title)}</strong>${isEmergency(t) ? '<span class="emtag" aria-label="Emergency">!</span>' : ''}${flowForTopic(t.id) ? '<svg class="flowic" viewBox="0 0 16 16" role="img" aria-label="Has a guided flow"><path d="M9 1 3 9h4l-1 6 7-9H9z"/></svg>' : ''}${tag ? `<span class="tag">${esc(tag)}</span>` : ''}</span></a>
       <button class="star" data-star="${t.id}" aria-pressed="${m.includes(t.id)}" aria-label="${m.includes(t.id) ? 'Remove bookmark' : 'Bookmark'} ${esc(t.title)}">${m.includes(t.id) ? '★' : '☆'}</button></li>`;
     const browsing = !libState.q && !savedOnly && !libState.specialty;
-    if (browsing) {
-      const order = GUIDES[guide].specialties;
-      list.innerHTML = order.map((sp) => { const g = res.filter((t) => (sp === 'Emergency' ? isEmergency(t) : t.specialty === sp)); return g.length ? `<li class="grp"><h2>${esc(sp)}</h2></li>${g.map((t) => row(t, sp === 'Emergency' && t.specialty !== sp)).join('')}` : ''; }).join('');
-    } else list.innerHTML = res.map((t) => row(t, true)).join('') || '<li class="muted empty">No topic matches. Try a symptom, abbreviation or drug name.</li>';
+    // Search results stay ranked by match; the order switch applies to the browsable list.
+    const order = $app.querySelector('.order'); if (order) order.hidden = Boolean(libState.q);
+    if (!libState.q && !savedOnly && listOrder === 'book') {
+      list.innerHTML = bookOrder(res).map((c) => `<li class="grp"><h2>${esc(c.title)}</h2></li>${c.topics.map((x) => row(x.topic, x.number)).join('')}`).join('');
+    } else if (browsing) {
+      const groups = GUIDES[guide].specialties;
+      list.innerHTML = groups.map((sp) => { const g = res.filter((t) => (sp === 'Emergency' ? isEmergency(t) : t.specialty === sp)); return g.length ? `<li class="grp"><h2>${esc(sp)}</h2></li>${g.map((t) => row(t, sp === 'Emergency' && t.specialty !== sp ? t.specialty : '')).join('')}` : ''; }).join('');
+    } else list.innerHTML = res.map((t) => row(t, t.specialty)).join('') || '<li class="muted empty">No topic matches. Try a symptom, abbreviation or drug name.</li>';
     const hits = savedOnly || libState.specialty || guide !== 'adult' ? [] : searchSections(SECTIONS, libState.q);
     if (hits.length && !res.length) { list.innerHTML = ''; $app.querySelector('#count').textContent = ''; }
     const others = savedOnly || libState.specialty || libState.q.trim().length < 3 ? [] : Object.keys(GUIDES).filter((g) => g !== guide).map((g) => [g, search(topicsIn(g), libState.q, {}).slice(0, 4)]).filter(([, r]) => r.length);

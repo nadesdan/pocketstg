@@ -309,6 +309,7 @@ mark.dose,.amt{white-space:nowrap}
 body[data-guide=phc],[data-guide=phc] a,a[data-guide=phc]{--brand:#5b3a8e}
 body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#8a4b00}
 .guides{display:flex;gap:.35rem;margin:.6rem 0 0}
+.guides[hidden]{display:none}
 .guides button{flex:1;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:600}
 .guides button[aria-pressed=true]{border-color:var(--brand);background:var(--brand);color:var(--brand-ink)}
 .linked{display:flex;flex-direction:column;gap:.35rem;margin:.4rem 0}

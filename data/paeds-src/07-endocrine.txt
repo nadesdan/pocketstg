@@ -35,7 +35,18 @@ M Targets: before meals 4–8, after 5–10; HbA1c 6.5–7.5%.
 F HbA1c 3 monthly; yearly thyroid; eye, kidney and lipid screens.
 E Supervision by experienced paediatrician.
 M@7.5.3 Puberty: 1–1.4 units/kg a day.
-E@7.5.4 Type 2: refer to start treatment.
+
+= paed-diabetes-type2 | Type 2 diabetes | Endocrine | 7.5.4
+~ T2DM; insulin resistance | obesity; acanthosis nigricans
+> Lifestyle change for the child who is not ill; refer for medicine therapy.
+A Obese or overweight child or adolescent, often with a strong family history; ketoacidosis is unusual.
+A Fasting glucose above 7.0 mmol/L or random above 11.0 mmol/L, with symptoms.
+A No symptoms: 2-hour glucose above 11.0 mmol/L after oral glucose 1.75 g/kg (maximum 75 g).
+A Look for high lipids, hypertension, acanthosis nigricans, hyperandrogenism and fatty liver.
+M Not ill at diagnosis: nutrition and exercise first; most will need medicine later.
+M Teach blood glucose monitoring and keep a logbook.
+M Choose initial medicine with a specialist, by symptoms, glucose level and ketosis.
+E Refer for initiation of therapy.
 
 = paed-sick-day | Diabetes sick days | Endocrine | 7.5.1.1
 ~ intercurrent illness | vomiting diabetic child

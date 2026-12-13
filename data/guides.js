@@ -5,6 +5,7 @@ import { PAEDS_TOPICS, PAEDS_EXCERPTS } from './paeds.js';
 import { EXCERPTS } from './excerpts.js';
 import { EDITION } from './sources.js';
 import { isEmergency as adultEmergency } from './emergency-ids.js';
+import { FIND_ALIASES } from './find-aliases.js';
 
 const PHC_EDITION = {
   id: 'phc',
@@ -30,7 +31,8 @@ const PAEDS_EDITION = {
 
 const specialtiesOf = (topics) => ['Emergency', ...[...new Set(topics.map((t) => t.specialty))].filter((s) => s !== 'Emergency').sort()];
 
-export const ALL_TOPICS = [...TOPICS, ...PHC_TOPICS, ...PAEDS_TOPICS];
+export const ALL_TOPICS = [...TOPICS, ...PHC_TOPICS, ...PAEDS_TOPICS]
+  .map((t) => (FIND_ALIASES[t.id] ? { ...t, aliases: [...(t.aliases || []), ...FIND_ALIASES[t.id]] } : t));
 export const ALL_EXCERPTS = { ...EXCERPTS, ...PHC_EXCERPTS, ...PAEDS_EXCERPTS };
 export const guideOf = (t) => t.guide || 'adult';
 export const findTopic = (id) => ALL_TOPICS.find((t) => t.id === id);

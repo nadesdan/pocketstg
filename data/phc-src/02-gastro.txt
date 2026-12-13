@@ -5,8 +5,17 @@ A History, pregnancy, fever, jaundice, guarding, mass.
 M Colic or surgical abdomen: morphine 5–10 mg IM (doctor prescribed).
 M Adult cramps: hyoscine butylbromide 10 mg 6 hourly, up to 3 days.
 E! Acute abdomen, severe pain, mass, or blood without diarrhoea.
-M@2.6 Appendicitis: nil by mouth, saline.
-E!@2.6 Suspected appendicitis: refer all.
+
+= phc-appendicitis | Appendicitis | Gut | 2.6
+~ inflamed appendix; acute abdomen | right iliac fossa pain; RIF pain; periumbilical pain
+> Nil by mouth, stabilise and refer every patient; surgery is usually urgent.
+A Sudden peri-umbilical pain, often migrating to the right iliac fossa.
+A Nausea and vomiting, loss of appetite, fever, constipation or sometimes diarrhoea.
+A Bloated abdomen; tenderness with guarding and rigidity on peri-umbilical percussion.
+A Right iliac fossa tenderness and rebound pain; severe persistent abdominal pain.
+M Keep nil by mouth and stabilise as appropriate.
+M If hydration is needed: sodium chloride 0.9% IV.
+E! Refer all patients with suspected appendicitis; it usually needs urgent surgery.
 
 = phc-dyspepsia | Dyspepsia and heartburn | Gut | 2.2
 ~ reflux; indigestion; gastritis | heartburn; epigastric pain
@@ -75,7 +84,18 @@ M Acute without blood: loperamide 4 mg, then 2 mg after each stool; maximum 16 m
 A@2.9.4 Over 4 weeks: HIV test and stool for ova and parasites.
 M@2.9.4 Giardiasis: metronidazole 2 g daily for 3 days.
 E Surgical abdomen or dehydration not corrected.
-M@2.7 Cholera (rice-water stool, notifiable): rehydrate; ciprofloxacin 1 g once (child 20 mg/kg).
+
+= phc-cholera | Cholera | Gut | 2.7
+~ Vibrio cholerae | rice-water stool; severe watery diarrhoea
+> Notifiable; rehydrate aggressively and give a single dose of ciprofloxacin.
+A Very acute, severe watery diarrhoea with rice-water stools: no blood, no pus, no faecal odour.
+A! Vomiting may occur; dehydration is rapid and severe.
+M Rehydrate aggressively with oral rehydration solution; oral is preferred.
+M Reduced level of consciousness: IV fluids or ORS by nasogastric tube.
+M IV: Ringer's lactate (preferred) or sodium chloride 0.9%. Never use dextrose 5%.
+M Ciprofloxacin once: child 20 mg/kg (maximum 750 mg), adult 1 g; adjust to local sensitivity.
+M Children able to take oral medicine: elemental zinc 10 mg a day for 14 days.
+E Refer severely ill patients, and according to provincial and local policy.
 
 = phc-dysentery | Dysentery | Gut | 2.10.1
 ~ shigella | bloody diarrhoea
