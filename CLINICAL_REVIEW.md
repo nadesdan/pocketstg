@@ -10,7 +10,7 @@ Severity: High (could change treatment), Medium (could confuse), Low.
 | 2 | Medium | Primary care child heart rates | PHC STG pp. 21.13 and 21.26 | Two different normal ranges | Reviewer to choose; keep both cited | Open: source conflict |
 | 3 | Low | Burn cooling time | Paediatric STG p. 1.22; PHC STG p. 21.43 | The books differ: no more than 20 minutes (children, hospital), 30 minutes (primary care). Each app guide follows its own book | Reviewer to note | Open: sources differ |
 | 4 | High | Primary care child anaphylaxis | PHC STG | No child maximum printed; app caps at the adult dose | Reviewer to confirm the cap (an app addition) | Open |
-| 5 | High | 191 chapter child doses (`data/child-doses.js`) | On each row | Matched by number only | Read each for age band, indication and route | Open |
+| 5 | High | 191 chapter child doses (`data/child-doses.js`) | On each row | Each dose compared with the cited text for indication, route and age limit. Routes and several age limits added. Charts not read; a few routes are not stated in the source and are left blank | Reviewer to confirm | Checked by AI 2026-12-13 |
 | 6 | Medium | Paediatric burns summary | Paediatric STG pp. 1.23, 1.26, 1.27 | Missing: serious other illness or injury as a major-burn criterion, when to stop resuscitation fluids, maintenance fluid type and split | Added | Fixed 2026-12-13 |
 | 7 | High | PHC adult hypertension, spironolactone | PHC STG pp. 4.16, 4.21 | Precautions and potassium monitoring were not shown beside the prescription | Added as urgent steps and six-monthly check | Fixed 2026-12-13 |
 | 8 | Medium | PHC adult hypertension, mild with risk factors and starting step | PHC STG p. 4.17 | Not stated | Added | Fixed 2026-12-13 |

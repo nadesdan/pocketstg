@@ -101,8 +101,8 @@ test('chapter doses work out and stop at the printed maximum', async () => {
   const { doseText, DOSE_LINKS } = await import('../js/kid-calc.js');
   const { PAEDS_DOSES } = await import('../data/child-doses.js');
   const cholera = PAEDS_DOSES.find((d) => d.topic === 'paed-cholera');
-  assert.match(doseText(cholera, 10, 'Paediatric STG'), /200 mg once \(20 mg\/kg\)/);
-  assert.match(doseText(cholera, 50, 'Paediatric STG'), /750 mg once[\s\S]*maximum, 750 mg/);
+  assert.match(doseText(cholera, 10, 'Paediatric STG'), /200 mg by mouth, once \(20 mg\/kg\)/);
+  assert.match(doseText(cholera, 50, 'Paediatric STG'), /750 mg by mouth, once[\s\S]*maximum, 750 mg/);
   for (const key of Object.keys(DOSE_LINKS)) assert.ok(kidCalcs[key].run({ drug: '0', kg: 12 }), key);
   assert.equal(kidCalcs.pd2.run({ drug: '', kg: 12 }), null);
 });
