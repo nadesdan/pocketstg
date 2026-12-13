@@ -23,11 +23,13 @@ Severity: High (could change treatment), Medium (could confuse), Low.
 | 15 | Medium | Neonatal lidocaine toxicity | Paediatric STG 19.6.2 | Lipid emulsion bolus printed as 1.5 mg/kg; likely meant mL/kg. The app says to check the unit | Reviewer to confirm; report to guideline authors | Open: possible source error |
 | 16 | High | 18 primary care emergency summaries | Cited PHC STG sections | Gaps, most seriously no child treatment for DKA and no stop criteria for magnesium in eclampsia | Added | Fixed 2026-12-13 |
 | 17 | Medium | Intravenous diazepam speed | PHC STG sections 21.2.11 and 15.5.2 | Not above 5 mg/minute in one, not faster than 2 mg/minute in the other | Both shown; reviewer to choose | Open: source conflict |
+| 18 | High | Remaining 62 paediatric and 34 primary care emergency summaries | Cited STG sections | Further omissions: cautions, dose maximums, monitoring and contraindication lines (73 lines added) | Added | Fixed 2026-12-13 |
+| 19 | Medium | Lipid emulsion for local anaesthetic toxicity | Paediatric STG 22.1.4 | Infusion printed as 15 mg/kg/hour and maximum 12 mg/kg; likely mL/kg. The app says to check the units | Reviewer to confirm; report to guideline authors | Open: likely source error |
 
 ## Source checks by AI (not clinical review)
 
-2026-12-13: paediatric burns, PHC adult hypertension, adult DKA, 20 adult emergency topics, 24 paediatric emergency topics (main steps), 18 primary care emergency topics (main steps). Records are in `data/reviews.js`.
+2026-12-13: paediatric burns, PHC adult hypertension, adult DKA, 20 adult emergency topics, 24 paediatric emergency topics (main steps), 18 primary care emergency topics (main steps). Later the same day: the other 62 paediatric and 34 primary care emergency topics, including the six paediatric flow charts read from page images. Every topic marked as an emergency now has a record in `data/reviews.js`; drawn charts elsewhere were not read, and long sections were not always read to the end.
 
 ## Not yet checked
-- All other topics against current chapters, errata and EML.
+- All non-emergency topics against current chapters, errata and EML.
 - Section coverage is listed in `docs/COVERAGE.md`.
