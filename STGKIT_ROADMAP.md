@@ -36,19 +36,25 @@ Bottom bar: Home, Guidelines, Tools, My Hospital, Saved. Settings, Sources and A
 - Done: search puts exact titles, abbreviations and title matches first
 - Done: excerpt cache is renewed when excerpts change
 - Done: theme switch; back keeps scroll, search and guide; recent and saved items on the home screen
-- Planned: home screen personalisation and frequent calculators; bottom bar and header menu
-- Planned: one search across topics, calculators, tables and medicines; recent searches
+- Done: bottom bar (Home, Saved, Medicines, Tools, Hospital), emergency button, About in settings
+- Planned: home screen personalisation and frequent calculators
+- Done: search shows topics, calculators, tables and medicines; recent searches with clear
 - Planned: topic layout (immediate actions separated from diagnosis; tables for conditional dosing)
 - Planned: accessibility pass; install instructions; splash screens
 ### Phase 3, clinical accuracy
-- Planned: coverage matrix; discrepancy register (started in `CLINICAL_REVIEW.md`); review status records; calculator validation with inputs, ranges, formula and boundary tests
+- Done: section coverage matrix (`docs/COVERAGE.md`); review status records (`data/reviews.js`)
+- Partial: discrepancy register (`CLINICAL_REVIEW.md`); source checks on three topics
+- Partial: calculators name the missing or unusable input; full validation audit not done
 ### Phase 4, interaction
-- Planned: temporary patient context; more guided flows; medicine preparation (needs a licensed pharmaceutical reference)
+- Done: temporary patient details, filled into calculators only on a tap
+- Planned: more guided flows; medicine preparation (needs a licensed pharmaceutical reference)
 ### Phase 5, hospital layer
 - Partial: link contract, pack validation and content id register (`js/hospital.js`)
-- Planned: Supabase project, schema, row-level security tests, hospital picker, My Hospital, admin portal, approvals, audit log
+- Done: hospital picker and My Hospital page
+- Planned: Supabase project, schema, row-level security tests, admin portal, approvals, audit log
 ### Phase 6, Edenvale General Surgery pilot
-- Planned: the 20 content templates, all marked as placeholders until real documents arrive; document import
+- Done: 20 Edenvale General Surgery templates, all marked as not supplied
+- Planned: document import
 ### Phase 7, release readiness
 - Planned: browser, offline, performance and permission tests; deployment notes
 ### Research mode

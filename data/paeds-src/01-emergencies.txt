@@ -91,14 +91,16 @@ M Painful infusion: lignocaine 0.5 mg/kg slowly.
 x phc-burns burns
 M! Cool with cold water for no more than 20 minutes; remove clothing and rings.
 M! Over 10% or smoke: oxygen 15 L a minute; intubate early for soot, hoarseness or stridor.
-A Major: partial over 10%, full thickness over 3%, face, hands, feet, perineum, inhalation, circumferential, electrical, neonate.
+A Major: partial over 10%, full thickness over 3%, face, hands, feet, perineum, inhalation, circumferential, electrical, neonate, or serious other illness or injury.
 A Palm is 1%. Under 1 year: head and neck 18%, each leg 14%.
 M Under 10%: oral fluids.
 M! Over 10% (treat shock first): saline or Ringer's 4 mL x kg x % burn in 24 hours; half in the first 8 hours from the burn.
 M Add maintenance: 100 mL/kg for first 10 kg, 50 for next 10, 20 above; 120 mL/kg if 1 year or under.
-M Urine 1–2 mL/kg/hour; if low, raise fluids 50% for the next hour.
-M Second 24 hours: 1.5 mL/kg/% burn plus maintenance.
-M Over 10%: nasogastric tube; start enteral feeds within 6 hours; warm room 26 degrees.
+M! Aim for urine 1–2 mL/kg/hour. If low, raise the rate by 50% each hour until adequate, then go back to the calculated rate.
+M! Stop resuscitation fluids if urine is above 1–2 mL/kg/hour or base excess is better than minus 4: too much fluid is harmful.
+M Maintenance is sodium chloride 0.9% with dextrose 5%: a third in the first 8 hours, two thirds in the next 16.
+M Second 24 hours, if urine is adequate: sodium chloride 0.9% 1.5 mL/kg/% burn plus maintenance.
+M Over 10%: nasogastric tube on free drainage. Start enteral feeds within 6 hours unless contraindicated. Warm room 26 degrees.
 M Povidone-iodine 0.5% under 20% burns; silver sulfadiazine 1% over 20%.
 M Tetanus toxoid 0.5 mL if none in 5 years; immunoglobulin 500 IU if deep and status unknown.
 M Antibiotics only for signs of infection, not for wound culture alone.

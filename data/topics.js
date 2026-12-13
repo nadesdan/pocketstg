@@ -402,11 +402,12 @@ export const TOPICS = [
       ],
       management: [
         u('Fluids: sodium chloride 0.9% IV 15–20 mL/kg in the first hour (under 20 years: 10–20 mL/kg); then 5–15 mL/kg/hour. First 4 hours must not exceed 50 mL/kg. Use central venous pressure monitoring if renal or cardiac disease.'),
+        s('Replace the estimated fluid deficit gradually (average 6 L). The STG gives both 24 and 48 hours for this.'),
         u('Potassium: K⁺ <3.5 mmol/L add 40 mmol to 1 L of fluid; 3.5–5.5 add 20 mmol; >5.5 add none. Maximum 40 mmol/hour. Monitor hourly, then 2-hourly.'),
         s('If K⁺ result is not available: 20 mmol potassium chloride per 1 L once urine output is adequate.'),
         s('Insulin (short-acting) IV infusion 50 units in 200 mL sodium chloride 0.9% (4 mL = 1 unit), 0.1 unit/kg/hour (usually 5–7 units/hour). If glucose does not fall by 3 mmol/L in the first hour, double the rate hourly until it falls by 3–4 mmol/L per hour. When glucose <14 mmol/L reduce to 1–2 units/hour and adjust by hourly capillary glucose.'),
         s('If an infusion cannot be given safely: 0.5 unit/kg loading (half IV, half IM), then 5–10 units IM hourly. For IM doses dilute 100 units to 10 mL with sodium chloride 0.9% (10 units/mL); do not use an insulin syringe and needle.'),
-        s('Fluid change by sodium: Na⁺ >140 use sodium chloride 0.45%; if glucose <15 mmol/L with ketones still present use dextrose 5% or 10% in sodium chloride 0.9%. Corrected Na⁺ = Na + glucose/3.'),
+        s('Fluid change by sodium corrected for glucose: Na⁺ above 140 use sodium chloride 0.45%, 140 or below use 0.9%; if glucose <15 mmol/L with ketones still present use dextrose 5% or 10% in sodium chloride 0.9%. Corrected Na⁺ = Na + glucose/3.'),
         s('Do not give bicarbonate: no proven role and possible harm.'),
         s('Potassium falls on insulin: monitor and replace it, even if the first value is normal or high.'),
         s('Heparin for all patients: enoxaparin 40 mg SC daily, or unfractionated heparin 5000 units SC 12-hourly.'),

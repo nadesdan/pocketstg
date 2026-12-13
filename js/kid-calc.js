@@ -111,7 +111,7 @@ export const kidCalcs = {
       return lo === score ? `${weeks(score)} weeks` : `Between ${weeks(lo)} and ${weeks(lo + 5)} weeks`;
     } },
   kidBurns: { group: PAEDS_GROUP, title: 'Child burns fluids', source: 'Paediatric STG 1.2.1, pages 1.25 to 1.27. Time counts from the burn, after any shock is treated.',
-    notes: ['Volumes are estimates. Aim for urine 1–2 mL/kg/hour; if low, raise fluids by 50% for the next hour.'],
+    notes: ['Volumes are estimates. Aim for urine 1–2 mL/kg/hour; if low, raise the rate by 50% each hour until adequate.', 'Stop resuscitation fluids if urine is above 1–2 mL/kg/hour or base excess is better than minus 4 (page 1.27).'],
     fields: [WEIGHT, AGE, ['pct', 'Burn area', '% of body']],
     run: ({ kg, age, pct }) => {
       kg = num(kg); age = num(age); pct = num(pct);

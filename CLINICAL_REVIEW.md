@@ -8,12 +8,20 @@ Severity: High (could change treatment), Medium (could confuse), Low.
 |---|---|---|---|---|---|---|
 | 1 | High | Paediatric burns fluids | Paediatric STG p. 1.26 | Text gives fluids above 10% burns; worked example calculates exactly 10% | Reviewer to set the threshold | Open: source ambiguous |
 | 2 | Medium | Primary care child heart rates | PHC STG pp. 21.13 and 21.26 | Two different normal ranges | Reviewer to choose; keep both cited | Open: source conflict |
-| 3 | Medium | Burn cooling time | Not yet recorded | 20 minutes in one place, 30 in another | Confirm pages and wording | Open |
+| 3 | Low | Burn cooling time | Paediatric STG p. 1.22; PHC STG p. 21.43 | The books differ: no more than 20 minutes (children, hospital), 30 minutes (primary care). Each app guide follows its own book | Reviewer to note | Open: sources differ |
 | 4 | High | Primary care child anaphylaxis | PHC STG | No child maximum printed; app caps at the adult dose | Reviewer to confirm the cap (an app addition) | Open |
 | 5 | High | 191 chapter child doses (`data/child-doses.js`) | On each row | Matched by number only | Read each for age band, indication and route | Open |
+| 6 | Medium | Paediatric burns summary | Paediatric STG pp. 1.23, 1.26, 1.27 | Missing: serious other illness or injury as a major-burn criterion, when to stop resuscitation fluids, maintenance fluid type and split | Added | Fixed 2026-12-13 |
+| 7 | High | PHC adult hypertension, spironolactone | PHC STG pp. 4.16, 4.21 | Precautions and potassium monitoring were not shown beside the prescription | Added as urgent steps and six-monthly check | Fixed 2026-12-13 |
+| 8 | Medium | PHC adult hypertension, mild with risk factors and starting step | PHC STG p. 4.17 | Not stated | Added | Fixed 2026-12-13 |
+| 9 | Medium | Adult DKA fluids | Adult STG pp. 8.15 | Sodium rule did not say 0.9% at 140 or below; deficit replacement time absent | Added | Fixed 2026-12-13 |
+| 10 | High | Adult DKA with potassium below 3.5 mmol/L | Adult STG pp. 8.15 to 8.17 | Source does not say whether to delay insulin. The guided flow now says so and advises senior help | Reviewer to set the rule | Open: source silent |
+| 11 | Low | Adult DKA fluid deficit | Adult STG p. 8.15 | Source gives both 24 and 48 hours | Reviewer to note | Open: source conflict |
 
-## Requested checks, not started
-- Paediatric burns: replacement and maintenance fluids, timing, urine output adjustment, reassessment, stopping, TBSA threshold.
-- Primary care hypertension: spironolactone requirements, potassium monitoring and renal precautions shown with the prescription.
-- Adult DKA: potassium, insulin, fluid order, monitoring and endpoints.
+## Source checks by AI (not clinical review)
+
+2026-12-13: paediatric burns, PHC adult hypertension, adult DKA. Records are in `data/reviews.js`.
+
+## Not yet checked
 - All other topics against current chapters, errata and EML.
+- Section coverage is listed in `docs/COVERAGE.md`.

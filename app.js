@@ -21,6 +21,7 @@ import { pushRecent, getRecents } from './js/recents.js';
 import { getTheme, setTheme, applyTheme } from './js/theme.js';
 import { setPatient, getPatient, clearPatient, touchPatient, fillFor } from './js/patient.js';
 import { explain } from './js/problem.js';
+import { reviewFor } from './data/reviews.js';
 import { viewHospital, localBox } from './js/hospital-view.js';
 import { buildIndex, searchMeds } from './js/eml.js';
 import { CAUTIONS } from './data/cautions.js';
@@ -643,6 +644,7 @@ function viewTopic(topic, query) {
     ${(topic.figures || []).map(figureHtml).join('')}
     ${localBox(topic.id, esc)}
     ${linkedHtml(topic)}
+    ${reviewHtml(topic.id)}
     <p class="printsrc">Source: ${esc(GUIDES[guideOf(topic)].edition.title)}, ${esc(GUIDES[guideOf(topic)].edition.edition)}, ${esc(Object.values(topic.sources)[0].section)}.</p>
     <p class="reportrow"><button class="link" id="report">Report an error</button></p><div id="reportbox"></div>`;
   const open = (key) => secKeys.forEach((k) => {
@@ -812,6 +814,13 @@ function patientBox(changed) {
   };
   paint();
   return el;
+}
+
+function reviewHtml(id) {
+  const r = reviewFor(id);
+  return `<p class="muted review">${r.sourceChecked
+    ? `Source checked by AI ${esc(r.sourceChecked.date)}: ${esc(r.sourceChecked.scope)}.${r.open ? ` Unresolved: ${esc(r.open)}` : ''}`
+    : 'Draft.'} Not reviewed by an independent clinician.</p>`;
 }
 
 function savedTools() {

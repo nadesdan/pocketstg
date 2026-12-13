@@ -78,17 +78,21 @@ E! Refer all.
 > Confirm on 3 occasions; target below 140/90; stepwise treatment unless a compelling indication.
 x hypertension
 A 140/90 or more on 3 occasions at least 2 days apart. Mild 140–159/90–99, moderate 160–179/100–109, severe 180/110 or more.
-A Baseline: creatinine and eGFR, urine protein, BMI, waist; potassium if on ACE inhibitor.
-M Mild without risk factors: lifestyle for 3 months first. Moderate: confirm within 2 weeks and treat. Severe: confirm within 1 hour.
+A Baseline: creatinine and eGFR, urine protein, BMI, waist; potassium if on ACE inhibitor or eGFR below 30.
+M Mild without risk factors: lifestyle for 3 months first. Mild with risk factors: start Step 2.
+M Moderate: confirm within 2 weeks and start Step 2. Severe: confirm within 1 hour and start Step 3.
 M Step 2: hydrochlorothiazide 12.5 mg daily.
 M Step 3: add amlodipine 5 mg or enalapril 10 mg daily.
 M Step 4: raise that to amlodipine 10 mg or enalapril 20 mg.
 M Steps 5 and 6: three drugs (hydrochlorothiazide, enalapril, amlodipine) up to enalapril 20 mg and amlodipine 10 mg.
-M Step 7: hydrochlorothiazide 25 mg and add spironolactone 25 mg (not if eGFR below 30).
+M Step 7: hydrochlorothiazide 25 mg daily and add spironolactone 25 mg daily (doctor initiated).
+M! Spironolactone can cause severe hyperkalaemia: use only if potassium and renal function can be monitored. Check potassium within one month, then as needed.
+M! No spironolactone if eGFR below 30 or with potassium supplements; avoid NSAIDs. Potassium checks are essential with an ACE inhibitor, other potassium-sparing medicines or in the elderly.
 M Over 80 or frail: consider one drug. Elderly without other disease: treat above 160/90, lower slowly.
 M Pregnancy: methyldopa; no ACE inhibitor, thiazide or spironolactone.
 E Refer: under 30 years, pregnancy, organ damage, uncontrolled on 4 medicines, eGFR below 30, serious side effects.
 F Monthly until controlled, then every 3 to 6 months. Check adherence before escalating.
+F Potassium every 6 months on spironolactone or if eGFR below 30.
 
 = phc-severe-hypertension | Severe, urgent and emergency hypertension | Emergency | 4.7.2 | em
 ~ hypertensive emergency; hypertensive urgency | very high blood pressure; severe headache
