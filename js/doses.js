@@ -6,8 +6,13 @@ const QUALIFIER = String.raw`(?:(?:soluble|activated|short-acting)\s+)?`;
 const STRENGTH = `(?:\\s+(?:\\d+(?:\\.\\d+)?%|${RATIO}))?`;
 const ROUTE = String.raw`(?:,?\s+(?:IV|IM|SC|SL|oral|orally|slow|bolus|nebulised|rectal|buccal|MDI|solution|infusion|inhalation|target))*[,:]?`;
 const PAIR = new RegExp(`(?<![A-Za-z])(${QUALIFIER}(?:${DRUGS.join('|')})${STRENGTH})(${ROUTE})\\s+(${DOSE})`, 'gi');
-const CONNECTOR = /(?:^|[\s,])(\(?(?:then|plus|or|and|followed by|with|add))\s*$/i;
+const CONNECTOR = /(?:^|[\s,])(\(?(?:(?:then|plus|or|and|followed by|with|add)\b\s*)+)$/i;
 const NEGATED = /\b(?:not|no|never|avoid|stop|without)(?:\s+[A-Za-z-]+){0,2}\s*$/i;
+
+// A medicine inside brackets is an aside: giving it its own line would cut the brackets in two.
+const inBracket = (before) => before.split('(').length > before.split(')').length;
+// The first half of a combination written with a slash, such as "budesonide/" or "sodium chloride 0.9%/".
+const FIRST_HALF = /(?:(?:sodium chloride \d+(?:\.\d+)?%)|[A-Za-z][A-Za-z-]*)\/$/;
 
 const tidy = (s) => s.replace(/^[\s,;.:]+/, '').trim();
 
@@ -26,12 +31,13 @@ function divide(gap) {
 }
 
 export function splitDoses(text) {
-  const found = [...text.matchAll(PAIR)].filter((m) => !NEGATED.test(text.slice(0, m.index)));
+  const found = [...text.matchAll(PAIR)].filter((m) => !NEGATED.test(text.slice(0, m.index)) && !inBracket(text.slice(0, m.index)));
   if (!found.length) return null;
   const rows = found.map((m) => {
     const route = m[2].replace(/\btarget\b/i, '').replace(/^[\s,:]+|[\s,:]+$/g, '');
     const d = /\btarget\b/i.test(m[2]) ? `target ${m[3]}` : m[3];
-    return { pre: '', n: m[1], d, route, start: m.index, end: m.index + m[0].length };
+    const half = text.slice(0, m.index).match(FIRST_HALF)?.[0] || '';
+    return { pre: '', n: half + m[1], d, route, start: m.index - half.length, end: m.index + m[0].length };
   });
   rows[0].pre = tidy(text.slice(0, rows[0].start));
   rows.forEach((row, i) => {

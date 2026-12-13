@@ -19,7 +19,8 @@ const BEFORE_TREATMENT = new RegExp(`(?<![\\w-])(plus(?![\\w-])|(?:${JOIN})(?=\\
 const PLUS_SIGN = /\+(?=\s+<mark class="drug">)/g;
 // HIV medicine short names are matched in capitals only; ABC alone would also catch the airway-breathing check.
 const ART = /(?<![A-Za-z0-9])(TDF|3TC|DTG|FTC|EFV|AZT|TAF|TLD|ATV\/r|LPV\/r|ABC(?= \+)|(?<=TAF or )ABC)(?![A-Za-z0-9])/g;
-const TRAILING = new RegExp(`(?<![\\w-])(${JOIN})$`, 'i');
+// The joining words a row's lead-in ends with, such as "or with" or "and add".
+const TRAILING = new RegExp(`(?<![\\w-])(?:(?:${JOIN}|add)\\b\\s*)+$`, 'i');
 const join = (word) => `<span class="join">${word}</span>`;
 
 export function highlight(escaped) {
@@ -29,7 +30,8 @@ export function highlight(escaped) {
     .replace(BEFORE_TREATMENT, join)
     .replace(PLUS_SIGN, join);
 }
-// A lead-in that is only a joining word belongs on the medicine's own line; a condition keeps a line to itself.
-export const isBareJoin = (words) => /^\(?(?:or|and|with|plus|then|add|followed by)$/i.test(words);
+// Words that close a sentence or a condition head their own line. Anything else ("Oral", "Step 2: add", "and")
+// runs on into the medicine's name, so it stays on the medicine's line.
+export const headsOwnLine = (words) => /[:.;]$/.test(words);
 // For the words above a dose row, whose next word is the medicine that starts the row.
-export const markTrailingJoin = (html) => html.replace(TRAILING, join);
+export const markTrailingJoin = (html) => html.replace(TRAILING, (tail) => tail.replace(new RegExp(`\\b(${JOIN})\\b`, 'gi'), join));

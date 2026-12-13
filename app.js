@@ -8,7 +8,7 @@ import { walk, setAnswer, visibleBlocks } from './js/flow.js';
 import { TOOL_LINKS, KID_TOOL_LINKS } from './data/tool-links.js';
 import { kidCalcs, PAEDS_GROUP, DOSE_GROUP } from './js/kid-calc.js';
 import { parseHandover } from './js/handover.js';
-import { highlight, markTrailingJoin, isBareJoin } from './js/highlight.js';
+import { highlight, markTrailingJoin, headsOwnLine } from './js/highlight.js';
 import { splitDoses } from './js/doses.js';
 import { initOffline } from './js/offline.js';
 import { calcs, CALC_GROUPS } from './js/calc.js';
@@ -444,8 +444,9 @@ function figureHtml(id) {
 function stepText(st) {
   const rows = splitDoses(st.t);
   if (!rows) return hl(st.t);
-  const cap = (s) => s[0].toUpperCase() + s.slice(1);
-  return `<span class="doses">${rows.map((r) => `<span class="rx">${r.pre ? `<span class="when${isBareJoin(r.pre) ? ' inline' : ''}">${markTrailingJoin(hl(r.pre))} </span>` : ''}<b>${esc(cap(r.n))} <span class="amt">${esc(r.d)}</span></b> ${hl(r.m).replace(/\([^()]*\)/g, '<span class="aside">$&</span>')}</span>`).join('')}</span>`;
+  // A name is capitalised where it opens a line, not where it continues one.
+  const cap = (s, pre) => (!pre || headsOwnLine(pre) || /^(or|and|with|plus|then)$/i.test(pre) ? s[0].toUpperCase() + s.slice(1) : s);
+  return `<span class="doses">${rows.map((r) => `<span class="rx">${r.pre ? `<span class="when${headsOwnLine(r.pre) ? '' : ' inline'}">${markTrailingJoin(hl(r.pre))} </span>` : ''}<b>${esc(cap(r.n, r.pre))} <span class="amt">${esc(r.d)}</span></b> ${hl(r.m).replace(/\([^()]*\)/g, '<span class="aside">$&</span>')}</span>`).join('')}</span>`;
 }
 
 function stepsHtml(topic, steps) {
