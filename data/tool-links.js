@@ -44,4 +44,16 @@ export const KID_TOOL_LINKS = {
   kidRehydration: ['paed-diarrhoea-shock'],
   kidPef: ['paed-annex-asthma-monitoring', 'paed-asthma-6to11', 'paed-chart-asthma-chronic'],
   kidPefVariability: ['paed-annex-asthma-monitoring'],
+  kidBurns: ['paed-burns'],
+  kidMaintenance: ['paed-burns'],
+  kidShock: ['paed-shock'],
+};
+
+// Child calculators, linked from primary care topics.
+export const PHC_TOOL_LINKS = {
+  phcArrest: ['phc-cardiac-arrest-child', 'phc-bradycardia', 'phc-tachydysrhythmia'],
+  phcShock: ['phc-shock'],
+  phcAnaphylaxis: ['phc-anaphylaxis'],
+  phcSeizure: ['phc-status-epilepticus'],
+  phcBurns: ['phc-burns'],
 };

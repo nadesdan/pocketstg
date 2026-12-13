@@ -2,11 +2,12 @@ import { GUIDES, ALL_TOPICS, ALL_EXCERPTS as EXCERPTS, guideOf, findTopic as byI
 import { CONTENT_CHECK, SECTION_LABELS, orderedSteps, urgentSteps } from './data/topics.js';
 import { FLOWS, flowForTopic } from './data/flows.js';
 import { FIGURES } from './data/figures.js';
+import { TOOL_TABLES } from './data/tool-tables.js';
 import { EDITION, REUSE, ERRATA } from './data/sources.js';
 import { search } from './js/search.js';
 import { walk, setAnswer, visibleBlocks } from './js/flow.js';
-import { TOOL_LINKS, KID_TOOL_LINKS } from './data/tool-links.js';
-import { kidCalcs, PAEDS_GROUP, DOSE_GROUP } from './js/kid-calc.js';
+import { TOOL_LINKS, KID_TOOL_LINKS, PHC_TOOL_LINKS } from './data/tool-links.js';
+import { kidCalcs, PAEDS_GROUP, DOSE_GROUP, PHC_GROUP, PAEDS_DOSE_GROUP, PHC_DOSE_GROUP, DOSE_LINKS } from './js/kid-calc.js';
 import { parseHandover } from './js/handover.js';
 import { highlight, markTrailingJoin, headsOwnLine } from './js/highlight.js';
 import { splitDoses } from './js/doses.js';
@@ -434,7 +435,7 @@ function viewSection(s) {
 
 // ---- topic ----
 function figureHtml(id) {
-  const f = FIGURES[id]; if (!f) return '';
+  const f = FIGURES[id] || TOOL_TABLES[id]; if (!f) return '';
   if (f.kind === 'svg') return `<figure class="fig"><strong>${esc(f.title)}</strong>${f.svg}<figcaption>${esc(f.caption)}</figcaption></figure>`;
   if (f.kind === 'table') return `<figure class="fig"><strong>${esc(f.title)}</strong><table><thead><tr>${f.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${f.rows.map((r, i) => `<tr>${r.map((c, j) => `<td>${j === r.length - 1 && f.pages?.[i] ? `<a href="${EXCERPTS[f.excerpt].file}#page=${f.pages[i]}&${NO_PANEL}" target="_blank" rel="noopener">${esc(c)} (PDF p. ${f.pages[i]})</a>` : hl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table><figcaption>${esc(f.caption)}</figcaption></figure>`;
   return `<figure class="fig placeholder"><strong>${esc(f.title)}</strong><p class="muted">${esc(f.where)}</p><figcaption>${esc(f.caption)}</figcaption></figure>`;
@@ -523,10 +524,10 @@ function cautionsHtml(id) {
 
 const allCalcs = { ...calcs, ...kidCalcs };
 // Adult tools are never listed for children, and child hospital tools never for adults.
-const CALC_GROUPS_FOR = { adult: CALC_GROUPS, phc: [DOSE_GROUP, ...CALC_GROUPS], paeds: [PAEDS_GROUP, DOSE_GROUP] };
+const CALC_GROUPS_FOR = { adult: CALC_GROUPS, phc: [PHC_GROUP, PHC_DOSE_GROUP, DOSE_GROUP, ...CALC_GROUPS], paeds: [PAEDS_GROUP, PAEDS_DOSE_GROUP, DOSE_GROUP] };
 
 function toolLinksHtml(id) {
-  const links = { ...TOOL_LINKS, ...KID_TOOL_LINKS };
+  const links = { ...TOOL_LINKS, ...KID_TOOL_LINKS, ...PHC_TOOL_LINKS, ...DOSE_LINKS };
   const keys = Object.keys(links).filter((k) => links[k].includes(id));
   return keys.length ? `<p class="toollinks">${keys.map((k) => `<a class="btn" href="#/tools?open=${k}">Calculator: ${esc(SHORT[k] || allCalcs[k].title)}</a>`).join('')}</p>` : '';
 }
@@ -622,7 +623,7 @@ function paintFlow(topic, flow) {
 // Two choices show as buttons, longer fixed lists as a drop-down, everything else as a number.
 function calcField([f, label, unit, choices]) {
   const score = f !== 'drug' && f !== 'rf';
-  if (choices?.length === 2) return `<div class="choice"><span>${esc(label)}</span><span class="seg" role="radiogroup" aria-label="${esc(label)}">${choices.map(([v, t]) => `<label><input type="radio" name="${f}" value="${v}"><span>${esc(t)}</span></label>`).join('')}</span></div>`;
+  if (choices?.length === 2 && choices.every(([, t]) => t.length < 14)) return `<div class="choice"><span>${esc(label)}</span><span class="seg" role="radiogroup" aria-label="${esc(label)}">${choices.map(([v, t]) => `<label><input type="radio" name="${f}" value="${v}"><span>${esc(t)}</span></label>`).join('')}</span></div>`;
   if (choices) return `<label class="pick">${esc(label)}<select name="${f}"><option value="">Choose</option>${choices.map(([v, t]) => `<option value="${v}">${score ? `${v} · ` : ''}${esc(t)}</option>`).join('')}</select></label>`;
   return `<label>${esc(label)} <span class="muted">${esc(unit)}</span><input name="${f}" inputmode="decimal" type="number" step="any" min="0"></label>`;
 }
@@ -633,11 +634,12 @@ const getToolFavs = () => { try { return JSON.parse(localStorage.getItem(TOOL_KE
 // Every calculator and own-work reference table, in the order Tools lists them.
 function toolItems() {
   const calcCard = (k, c) => `<details class="refcard" name="tool"><summary>${esc(SHORT[k] || c.title)}</summary><form class="calc" data-calc="${k}" autocomplete="off">
-    ${c.group === PAEDS_GROUP || c.group === DOSE_GROUP ? '<p class="kidtag">Children only</p>' : ''}${c.fields.map(calcField).join('')}
+    ${[PAEDS_GROUP, DOSE_GROUP, PHC_GROUP, PAEDS_DOSE_GROUP, PHC_DOSE_GROUP].includes(c.group) ? '<p class="kidtag">Children only</p>' : ''}${c.fields.map(calcField).join('')}
     <output class="calc-out" aria-live="polite">Enter values</output>${c.notes ? `<ul class="calc-notes">${c.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}<p class="muted src">Basis: ${esc(c.source)}${c.link ? ` <a href="${c.link[0]}" target="_blank" rel="noopener">${esc(c.link[1])}</a>` : ''}</p></form></details>`;
   return [
     ...CALC_GROUPS_FOR[guide].flatMap((g) => Object.entries(allCalcs).filter(([, c]) => c.group === g).map(([k, c]) => ({ key: `c:${k}`, group: g, title: c.title, html: calcCard(k, c) }))),
-    ...Object.entries(guide === 'paeds' ? {} : FIGURES).filter(([, f]) => f.kind !== 'placeholder' && f.permission === 'own-work').map(([id, f]) => ({ key: `r:${id}`, group: 'Reference tables', title: f.title, html: `<details class="refcard" name="tool"><summary>${esc(SHORT[id] || f.title)}</summary>${figureHtml(id)}</details>` })),
+    // Paediatric tables only in paediatrics; primary care also lists the adult ones, under a warning.
+    ...Object.entries({ ...TOOL_TABLES, ...FIGURES }).filter(([, f]) => (guide === 'paeds' ? f.guide === 'paeds' : !f.guide || f.guide === guide) && f.kind !== 'placeholder' && f.permission === 'own-work').map(([id, f]) => ({ key: `r:${id}`, group: 'Reference tables', title: f.title, html: `<details class="refcard" name="tool"><summary>${esc(SHORT[id] || f.title)}</summary>${figureHtml(id)}</details>` })),
   ];
 }
 
@@ -681,7 +683,7 @@ function viewTools(tab, openKey) {
   const items = toolItems().filter((i) => i.key.startsWith(refs ? 'r:' : 'c:'));
   const groups = [...new Set(items.map((i) => i.group))];
   $app.innerHTML = `<h1>Tools</h1>
-  ${guide === 'phc' ? '<p class="newer">The child dosing tables are primary care guidance. All other calculators and tables here are adult hospital ones: do not use them for children.</p>' : ''}${guide === 'paeds' ? '<p class="newer">Children only. Adult calculators are not shown in this guide.</p>' : ''}<nav class="tabs" role="tablist" aria-label="Tool type"><a role="tab" href="#/tools" aria-selected="${!refs}">Calculators</a><a role="tab" href="#/tools/ref" aria-selected="${refs}">Reference</a></nav>
+  ${guide === 'phc' ? '<p class="newer">Items named Child are primary care guidance. All other calculators and tables here are adult hospital ones: do not use them for children.</p>' : ''}${guide === 'paeds' ? '<p class="newer">Children only. Adult calculators are not shown in this guide.</p>' : ''}<nav class="tabs" role="tablist" aria-label="Tool type"><a role="tab" href="#/tools" aria-selected="${!refs}">Calculators</a><a role="tab" href="#/tools/ref" aria-selected="${refs}">Reference</a></nav>
   ${refs ? '' : '<p class="muted">Calculators work from the guideline figures named under each one. Check every result before prescribing. Not yet checked by a clinician.</p>'}
   <section id="favs"><h2>Favourites</h2><div></div></section>
   ${groups.map((g) => `<section data-group="${esc(g)}"><h2>${esc(g)}</h2><div></div></section>`).join('')}`;

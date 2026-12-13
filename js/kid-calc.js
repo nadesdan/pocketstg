@@ -1,5 +1,6 @@
 // Calculators for children. Kept apart from the adult ones in calc.js so neither is shown for the other.
 import { KID_DOSES, PEF } from '../data/kid-doses.js';
+import { PAEDS_DOSES, PHC_DOSES } from '../data/child-doses.js';
 
 const num = (v) => (v === '' || v === null || v === undefined ? NaN : Number(v));
 const pos = (...v) => v.every((x) => Number.isFinite(x) && x > 0);
@@ -10,6 +11,25 @@ const kidWeight = (kg) => pos(kg) && kg <= 80;
 
 export const PAEDS_GROUP = 'Child calculators: Paediatric hospital STG';
 export const DOSE_GROUP = 'Child dosing tables: Primary care STG';
+export const PHC_GROUP = 'Child calculators: Primary care STG';
+const AGE = ['age', 'Age', 'years'];
+const ml = (x) => Math.round(x);
+// Daily maintenance fluid, Paediatric STG page 1.26.
+const maintenance = (kg, age) => (age <= 1 ? 120 * kg : 100 * Math.min(kg, 10) + 50 * Math.min(Math.max(kg - 10, 0), 10) + 20 * Math.max(kg - 20, 0));
+// Primary care STG Table 21.10: mL per hour by weight band, for burns 10–20, >20–30, >30–40 and >40%.
+export const PHC_BURNS = [
+  // [over kg, up to kg, first 8 hours, next 16 hours]
+  [2, 2.5, [15, 19, 23, 28], [12, 14, 17, 19]],
+  [2.5, 3.5, [20, 25, 31, 36], [16, 19, 22, 25]],
+  [3.5, 5, [28, 36, 44, 51], [23, 27, 31, 35]],
+  [5, 7, [40, 50, 62, 73], [33, 38, 44, 49]],
+  [7, 9, [53, 70, 84, 100], [43, 50, 58, 65]],
+  [9, 11, [67, 85, 105, 120], [54, 64, 72, 82]],
+  [11, 14, [82, 105, 125, 150], [64, 76, 86, 97]],
+  [14, 17.5, [95, 125, 155, 185], [75, 91, 104, 118]],
+  [17.5, 25, [115, 155, 190, 235], [91, 110, 129, 148]],
+  [25, 35, [147, 200, 250, 310], [110, 138, 165, 190]],
+];
 
 export const bandFor = (table, kg) => table.rows.find((r) => (r.minInc ? kg >= r.min : kg > r.min) && (r.max === null || (r.maxEx ? kg < r.max : kg <= r.max)));
 
@@ -30,11 +50,15 @@ export const kidCalcs = {
       return [pos(kg) ? `Weight ${r1(w)} kg` : `Estimated weight ${r1(w)} kg`, byAge ? `ET tube ${r1(age / 4 + 4)} mm internal diameter` : '',
         `Fluid bolus ${Math.round(20 * w)} mL (20 mL/kg)`, `Adrenaline 1:10 000: ${r1(0.1 * w)} mL`, `Defibrillation ${Math.round(4 * w)} J`, `Dextrose 10%: ${Math.round(2 * w)} mL`].filter(Boolean).join('\n');
     } },
-  kidAnaphylaxis: { group: PAEDS_GROUP, title: 'Child anaphylaxis adrenaline', source: 'Paediatric STG 1.1.3, page 1.5: adrenaline 1:1000 IM 0.01 mL/kg, maximum 0.5 mL.', fields: [WEIGHT],
+  kidAnaphylaxis: { group: PAEDS_GROUP, title: 'Child anaphylaxis adrenaline', source: 'Paediatric STG 1.1.3, pages 1.5 and 1.6.', fields: [WEIGHT],
+    notes: ['The guideline prints a maximum for adrenaline only.', 'Promethazine is not for children under 2 years. Steroids are never the first or only treatment.'],
     run: ({ kg }) => {
       kg = num(kg);
       if (!kidWeight(kg)) return null;
-      return `${r2(Math.min(0.01 * kg, 0.5))} mL of 1:1000 (1 mg/mL) IM. Repeat every 5 minutes if needed`;
+      return [`${r2(Math.min(0.01 * kg, 0.5))} mL of 1:1000 (1 mg/mL) IM. Repeat every 5 minutes if needed`,
+        `Sodium chloride 0.9% or Ringer's ${ml(20 * kg)} mL fast; up to ${ml(60 * kg)} mL`,
+        `Hydrocortisone ${ml(5 * kg)} mg IV 4–6 hourly`, `Promethazine ${r1(0.25 * kg)}–${r1(0.5 * kg)} mg IV or IM`, `Chlorphenamine ${r1(0.1 * kg)} mg by mouth 6 hourly`,
+        `No response to IM doses: ${r2(0.06 * kg)} mg adrenaline in 50 mL dextrose 5%; 1 mL/hour = 0.02 mcg/kg/minute`].join('\n');
     } },
   kidAsthma: { group: PAEDS_GROUP, title: 'Child acute asthma doses', source: 'Paediatric STG 15.4.1 charts, pages 15.24 and 15.25. Ages 11 and under.', fields: [WEIGHT, ['age', 'Age', 'years']],
     notes: ['Magnesium only with a paediatrician and intensive care referral; under 6 years the chart limits it to children over 2.'],
@@ -86,6 +110,97 @@ export const kidCalcs = {
       const weeks = (s) => 24 + (s / 5) * 2;
       return lo === score ? `${weeks(score)} weeks` : `Between ${weeks(lo)} and ${weeks(lo + 5)} weeks`;
     } },
+  kidBurns: { group: PAEDS_GROUP, title: 'Child burns fluids', source: 'Paediatric STG 1.2.1, pages 1.25 to 1.27. Time counts from the burn, after any shock is treated.',
+    notes: ['Volumes are estimates. Aim for urine 1–2 mL/kg/hour; if low, raise fluids by 50% for the next hour.'],
+    fields: [WEIGHT, AGE, ['pct', 'Burn area', '% of body']],
+    run: ({ kg, age, pct }) => {
+      kg = num(kg); age = num(age); pct = num(pct);
+      if (!kidWeight(kg) || !pos(age, pct) || pct > 100) return null;
+      if (pct < 10) return 'Under 10%: oral fluids';
+      const burn = 4 * kg * pct;
+      const keep = maintenance(kg, age);
+      return [pct === 10 ? 'At 10%: page 1.25 starts IV above 10%, but the worked example uses 10%' : '',
+        `First 8 hours: sodium chloride 0.9% or Ringer's ${ml(burn / 2)} mL + dextrose saline ${ml(keep / 3)} mL (${ml((burn / 2 + keep / 3) / 8)} mL/hour in all)`,
+        `Next 16 hours: ${ml(burn / 2)} mL + ${ml((keep * 2) / 3)} mL (${ml((burn / 2 + (keep * 2) / 3) / 16)} mL/hour in all)`,
+        `Second 24 hours: sodium chloride 0.9% ${ml(1.5 * kg * pct)} mL + maintenance ${ml(keep)} mL`,
+        `Urine target ${ml(kg)}–${ml(2 * kg)} mL/hour`].filter(Boolean).join('\n');
+    } },
+  kidMaintenance: { group: PAEDS_GROUP, title: 'Child maintenance fluids', source: 'Paediatric STG page 1.26 (printed with the burns fluids).',
+    notes: ['Up to 1 year: 120 mL/kg a day. Older: 100 mL/kg for the first 10 kg, 50 for the next 10, 20 above that.'],
+    fields: [WEIGHT, AGE],
+    run: ({ kg, age }) => {
+      kg = num(kg); age = num(age);
+      if (!kidWeight(kg) || !pos(age)) return null;
+      const v = maintenance(kg, age);
+      return `${ml(v)} mL in 24 hours (${ml(v / 24)} mL/hour)`;
+    } },
+  kidShock: { group: PAEDS_GROUP, title: 'Child shock: fluids and inotropes', source: 'Paediatric STG 1.1.8, pages 1.16 to 1.18.',
+    notes: ['Review every 15 minutes and after each bolus. Watch for fluid overload.'], fields: [WEIGHT],
+    run: ({ kg }) => {
+      kg = num(kg);
+      if (!kidWeight(kg)) return null;
+      return [`Fluid loss: sodium chloride 0.9% or Ringer's ${ml(20 * kg)} mL fast (up to ${ml(40 * kg)} mL in all)`,
+        `Septic: ${ml(10 * kg)} mL fast (up to ${ml(40 * kg)} mL in all)`, `Severe malnutrition: sodium chloride 0.9% ${ml(10 * kg)} mL over 20 minutes`,
+        `Blood loss: packed cells or whole blood ${ml(10 * kg)}–${ml(20 * kg)} mL`, `Dobutamine ${ml(5 * kg)}–${ml(15 * kg)} mcg/minute`,
+        `Adrenaline infusion ${r2(0.05 * kg)}–${r1(kg)} mcg/minute`, `Septic, not responding to inotropes: hydrocortisone ${ml(kg)}–${ml(2 * kg)} mg 6 hourly`].join('\n');
+    } },
+  phcArrest: { group: PHC_GROUP, title: 'Child arrest and slow or fast pulse (clinic)', source: 'Primary care STG 21.1.2 to 21.1.4, pages 21.10 to 21.14.',
+    notes: ['Weight estimate (age + 4) × 2 is for when there is no resuscitation tape; used here for 1 to 12 years.', 'Atropine and bradycardia adrenaline are doctor prescribed.'],
+    fields: [['kg', 'Weight (if known)', 'kg'], AGE],
+    run: ({ kg, age }) => {
+      kg = num(kg); age = num(age);
+      const w = pos(kg) ? kg : pos(age) && age >= 1 && age <= 12 ? (age + 4) * 2 : NaN;
+      if (!kidWeight(w)) return null;
+      return [pos(kg) ? `Weight ${r1(w)} kg` : `Estimated weight ${r1(w)} kg`, `Arrest: adrenaline 1:10 000 ${r1(0.1 * w)} mL IV or IO`,
+        `Low glucose: dextrose 10% ${ml(2 * w)}–${ml(5 * w)} mL, then ${ml(3 * w)}–${ml(5 * w)} mL/hour`,
+        `Slow pulse from heart block or vagal tone: atropine ${r2(Math.min(0.02 * w, 0.5))} mg IV (max 0.5 mg)`,
+        `Unstable fast rhythm: synchronised shock ${r1(0.5 * w)}–${ml(w)} J (max ${ml(4 * w)} J)`].join('\n');
+    } },
+  phcShock: { group: PHC_GROUP, title: 'Child shock (clinic)', source: 'Primary care STG 21.2.9, pages 21.26 and 21.27.',
+    notes: ['Stop fluids if breathing worsens. Refer all.', 'Ceftriaxone: not more than 1 g in one injection site; neonates get no calcium fluids for 48 hours after it.'], fields: [WEIGHT],
+    run: ({ kg }) => {
+      kg = num(kg);
+      if (!kidWeight(kg)) return null;
+      const abx = ml(80 * kg);
+      return [`Sodium chloride 0.9% or Ringer's ${ml(10 * kg)} mL over 20 minutes; repeat until better`,
+        `Not from trauma or watery diarrhoea: ceftriaxone ${abx} mg IM once${abx > 1000 ? ', split over more than one site' : ''}`].join('\n');
+    } },
+  phcAnaphylaxis: { group: PHC_GROUP, title: 'Child anaphylaxis (clinic)', source: 'Primary care STG 21.2.10, pages 21.29 and 21.30.',
+    notes: ['No child maximum is printed, so results stop at the adult dose on the same pages.', 'Appendix IV gives banded doses; see Child dose by weight.'],
+    fields: [WEIGHT, AGE],
+    run: ({ kg, age }) => {
+      kg = num(kg); age = num(age);
+      if (!kidWeight(kg)) return null;
+      return [`Adrenaline 1:1000 ${r2(Math.min(0.01 * kg, 0.5))} mL IM; repeat in 5 minutes if no better`,
+        `Low blood pressure: sodium chloride 0.9% ${ml(20 * kg)} mL over 5 to 10 minutes`,
+        'Wheeze: salbutamol 2.5–5 mg with ipratropium 0.25 mg, made up to 4 mL', `Hydrocortisone ${ml(Math.min(5 * kg, 200))} mg IM or slow IV`,
+        !pos(age) ? 'Promethazine: enter the age' : age > 2 ? `Promethazine ${r1(Math.min(0.25 * kg, 50))} mg IM or slow IV` : 'Promethazine: only over 2 years'].join('\n');
+    } },
+  phcSeizure: { group: PHC_GROUP, title: 'Child seizure (clinic, under 12)', source: 'Primary care STG 21.2.11, pages 21.31 and 21.32. Stop any seizure lasting over 5 minutes.',
+    notes: ['Watch breathing: benzodiazepines can depress it.', 'Section 15.5.1 gives a different midazolam dose for under 13s. Appendix IV gives banded doses.'],
+    fields: [WEIGHT, AGE],
+    run: ({ kg, age }) => {
+      kg = num(kg); age = num(age);
+      if (!kidWeight(kg) || !Number.isFinite(age) || age < 0) return null;
+      if (age >= 12) return '12 years and older: use the adult doses in the topic';
+      const mid = Math.min(0.5 * kg, 10);
+      return [age < 0.5 ? 'Under 6 months: no buccal midazolam' : `Midazolam buccal ${r1(mid)} mg = ${r2(mid / 5)} mL of 5 mg/mL; repeat once after 5 minutes`,
+        kg > 13 ? 'Or midazolam IM 5 mg; repeat once after 5 to 10 minutes' : '',
+        `Or diazepam rectal ${r1(Math.min(0.5 * kg, 10))} mg (max 10 mg in 1 hour)`,
+        `Still fitting after 2 doses and 20 minutes: phenobarbital ${ml(20 * kg)} mg crushed, by nasogastric tube`].filter(Boolean).join('\n');
+    } },
+  phcBurns: { group: PHC_GROUP, title: 'Child burns drip rate (clinic)', source: 'Primary care STG 21.3.2, Table 21.10, pages 21.46 and 21.47.',
+    notes: ['Fluid: sodium chloride 0.9% with 100 mL of dextrose 50% added to each litre.', 'For burns over 10% while waiting for transfer.'],
+    fields: [WEIGHT, ['pct', 'Burn area', '% of body']],
+    run: ({ kg, pct }) => {
+      kg = num(kg); pct = num(pct);
+      if (!pos(kg, pct) || pct > 100) return null;
+      if (pct <= 10) return '10% or less: oral fluids';
+      const row = PHC_BURNS.find(([over, to]) => kg > over && kg <= to);
+      if (!row) return 'The table covers weights over 2 kg up to 35 kg';
+      const col = pct <= 20 ? 0 : pct <= 30 ? 1 : pct <= 40 ? 2 : 3;
+      return `First 8 hours: ${row[2][col]} mL/hour\nNext 16 hours: ${row[3][col]} mL/hour`;
+    } },
   kidDose: { group: DOSE_GROUP, title: 'Child dose by weight', source: 'Primary care STG, Appendix IV Standard Paediatric Dosing Tables, 18 August 2026. These are primary care regimens, not hospital ones.',
     notes: ['Check the indication, the route and the maximum before prescribing. Hospital doses may differ.'],
     fields: [['drug', 'Medicine', '', KID_DOSES.map((t) => [t.id, t.drug])], WEIGHT],
@@ -103,3 +218,35 @@ export const kidCalcs = {
       return `${head}\n${rowText(t, row)}${extra}`;
     } },
 };
+
+// One dose calculator for each chapter, built from data/child-doses.js.
+export const PAEDS_DOSE_GROUP = 'Child doses by chapter: Paediatric hospital STG';
+export const PHC_DOSE_GROUP = 'Child doses by chapter: Primary care STG';
+export const DOSE_LINKS = {};
+const tidy = (x) => (x >= 100 ? Math.round(x) : x >= 10 ? r1(x) : r2(x));
+
+export function doseText(d, kg, guideName) {
+  const cap = (v) => (d.max ? Math.min(v, d.max) : v);
+  const lo = tidy(cap(d.lo * kg));
+  const hi = d.hi ? tidy(cap(d.hi * kg)) : lo;
+  return [`${d.topicTitle}: ${d.label}`,
+    `${lo === hi ? lo : `${lo}–${hi}`} ${d.unit} ${d.how} (${d.lo}${d.hi ? `–${d.hi}` : ''} ${d.unit}/kg)`,
+    d.max && (d.hi ?? d.lo) * kg > d.max ? `Stopped at the printed maximum, ${d.max} ${d.unit}` : '',
+    `${guideName} ${d.sec}, page ${d.page}`].filter(Boolean).join('\n');
+}
+
+for (const [list, group, guideName, prefix] of [[PAEDS_DOSES, PAEDS_DOSE_GROUP, 'Paediatric STG', 'pd'], [PHC_DOSES, PHC_DOSE_GROUP, 'Primary care STG', 'cd']]) {
+  for (const ch of new Set(list.map((d) => d.ch))) {
+    const rows = list.filter((d) => d.ch === ch);
+    const key = `${prefix}${ch}`;
+    kidCalcs[key] = { group, title: `Child doses: ${rows[0].chapter}`, source: `${guideName} chapter ${ch}. The result names the section and page.`,
+      notes: ['Each dose is only for the use named. Check age limits and the topic before prescribing.'],
+      fields: [['drug', 'Use and medicine', '', rows.map((d, i) => [String(i), `${d.topicTitle}: ${d.label}`])], WEIGHT],
+      run: ({ drug, kg }) => {
+        const d = rows[drug === '' || drug === undefined ? -1 : Number(drug)];
+        kg = num(kg);
+        return d && kidWeight(kg) ? doseText(d, kg, guideName) : null;
+      } };
+    DOSE_LINKS[key] = [...new Set(rows.map((d) => d.topic))];
+  }
+}
