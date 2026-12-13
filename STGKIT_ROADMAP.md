@@ -35,7 +35,8 @@ Bottom bar: Home, Guidelines, Tools, My Hospital, Saved. Settings, Sources and A
 - Done: STGkit name, wordmark and icon; guide colours (green, teal, indigo); guide named in the header
 - Done: search puts exact titles, abbreviations and title matches first
 - Done: excerpt cache is renewed when excerpts change
-- Planned: theme switch; keep scroll position on back; new home screen (recent, favourites); bottom bar and header menu
+- Done: theme switch; back keeps scroll, search and guide; recent and saved items on the home screen
+- Planned: home screen personalisation and frequent calculators; bottom bar and header menu
 - Planned: one search across topics, calculators, tables and medicines; recent searches
 - Planned: topic layout (immediate actions separated from diagnosis; tables for conditional dosing)
 - Planned: accessibility pass; install instructions; splash screens

@@ -17,7 +17,8 @@ import { getSize, setSize, stepSize } from './js/prefs.js';
 import { reportText, mailtoHref, FEEDBACK_EMAIL } from './js/report.js';
 import { editionStatus } from './js/edition.js';
 import { caseSummary } from './js/summary.js';
-import { pushRecent } from './js/recents.js';
+import { pushRecent, getRecents } from './js/recents.js';
+import { getTheme, setTheme, applyTheme } from './js/theme.js';
 import { CAUTIONS } from './data/cautions.js';
 import { SECTIONS, CHAPTERS } from './data/sections.js';
 import { searchSections, sectionFile } from './js/sections.js';
@@ -26,6 +27,15 @@ import { bookOrder } from './js/toc.js';
 initOffline();
 const applySize = (v) => { document.documentElement.style.fontSize = v + '%'; };
 applySize(getSize());
+const showTheme = (t) => document.querySelectorAll('[data-theme-pick]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.themePick === t));
+const useTheme = (t) => {
+  applyTheme(t);
+  showTheme(t);
+  const meta = document.querySelector('meta[name=theme-color]');
+  if (document.body.dataset.guide) meta.content = getComputedStyle(document.body).getPropertyValue('--brand').trim();
+};
+useTheme(getTheme());
+document.querySelectorAll('[data-theme-pick]').forEach((b) => (b.onclick = () => useTheme(setTheme(b.dataset.themePick))));
 // Shown until accepted, and again when the guideline edition changes.
 const warning = document.getElementById('warning');
 const WARNING = EDITION.updated + '+phc+paeds';
@@ -91,9 +101,22 @@ function route() {
 window.addEventListener('hashchange', (ev) => {
   // Looking something up in the Guideline tab must not wipe a half-answered flow.
   keepFlow = /\/guideline(\?|$)/.test(ev.oldURL) && ev.oldURL.includes(`/topic/${location.hash.split('/')[2]?.split('?')[0]}/`) && location.hash.includes('/flow');
-  const p = location.hash.slice(2).split('?')[0].split('/');
-  route(); window.scrollTo(0, 0);
+  // Each history entry remembers where it was left, so going back returns to the same place.
+  places.set(placeKey, { y: window.scrollY, guide, q: libState.q, specialty: libState.specialty });
+  const seen = history.state?.place;
+  placeKey = seen ?? placeKey + 1;
+  if (seen === undefined) history.replaceState({ place: placeKey }, '');
+  const back = seen === undefined ? null : places.get(seen);
+  if (back && !location.hash.startsWith('#/topic/')) { setGuide(back.guide); libState = { q: back.q, specialty: back.specialty }; }
+  route();
+  window.scrollTo(0, back?.y || 0);
+  // Tool pages scroll to an opened card a frame later; put the remembered place back after that.
+  if (back) requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, back.y)));
 });
+history.scrollRestoration = 'manual';
+const places = new Map();
+let placeKey = history.state?.place ?? 0;
+history.replaceState({ place: placeKey }, '');
 
 // ---- library ----
 // Headings the user has opened in the topic list. All start closed; kept while the app is open.
@@ -330,11 +353,23 @@ const SHORT = {
   'sepsis-shock': 'Septic shock: first hour',
 };
 
+// Recently opened and saved items of the guide in use only, so a tap never lands in another guide.
+function mineHtml() {
+  const mine = (ids) => ids.map(byId).filter((t) => t && guideOf(t) === guide);
+  const chip = (href, label) => `<a href="${href}">${esc(label)}</a>`;
+  const topic = (t) => chip(`#/topic/${t.id}`, SHORT[t.id] || t.title);
+  const row = (title, links) => (links.length ? `<h2 class="sechead">${title}</h2><p class="mine">${links.join('')}</p>` : '');
+  const favs = getToolFavs();
+  const tools = favs.length ? toolItems().filter((i) => favs.includes(i.key))
+    .map((i) => chip(`#/tools${i.key.startsWith('r:') ? '/ref' : ''}?open=${i.key.slice(2)}`, SHORT[i.key.slice(2)] || i.title)) : [];
+  return row('Recent', mine(getRecents()).slice(0, 4).map(topic)) + row('Saved', [...mine(getMarks()).slice(0, 6).map(topic), ...tools.slice(0, 6)]);
+}
+
 function viewLibrary({ savedOnly = false }) {
   const marks = getMarks();
   $app.innerHTML = `
     ${savedOnly ? '<h1>Saved topics</h1>' : `<div class="guides" role="group" aria-label="Choose guide">${Object.entries(GUIDES).map(([k, g]) => `<button data-guide-pick="${k}" aria-pressed="${k === guide}">${g.name}</button>`).join('')}</div><div class="libbar"><input class="search" type="search" id="q" placeholder="Search topic, symptom or drug" autocomplete="off" enterkeyhint="search" aria-label="Search topics" value="${esc(libState.q)}"><select id="spec" aria-label="Specialty"><option value="">All</option>${GUIDES[guide].specialties.filter((sp) => topicsIn(guide).some((t) => t.specialty === sp)).map((sp) => `<option${libState.specialty === sp ? ' selected' : ''}>${esc(sp)}</option>`).join('')}</select></div>
-    <nav class="emerg" aria-label="Emergencies"><h2>Emergencies</h2>${GUIDES[guide].emergencies.filter(([id]) => byId(id)).map(([id, label]) => `<a href="#/topic/${id}">${label}</a>`).join('')}</nav>`}
+    <nav class="emerg" aria-label="Emergencies"><h2>Emergencies</h2>${GUIDES[guide].emergencies.filter(([id]) => byId(id)).map(([id, label]) => `<a href="#/topic/${id}">${label}</a>`).join('')}</nav><div id="mine">${mineHtml()}</div>`}
     ${savedOnly ? '' : `<div class="guides order" role="group" aria-label="List order">${[['az', 'A–Z'], ['book', 'Book order']].map(([k, label]) => `<button data-order="${k}" aria-pressed="${k === listOrder}">${label}</button>`).join('')}</div>`}
     <p class="muted" id="count" aria-live="polite"></p>
     <ul class="list" id="results"></ul>
@@ -384,6 +419,7 @@ function viewLibrary({ savedOnly = false }) {
   function paint() {
     const m = getMarks();
     const em = $app.querySelector('.emerg'); if (em) em.hidden = Boolean(libState.q || libState.specialty);
+    const mine = $app.querySelector('#mine'); if (mine) { mine.hidden = Boolean(libState.q || libState.specialty); mine.innerHTML = mineHtml(); }
     const wantEm = !savedOnly && libState.specialty === 'Emergency';
     const found = search(savedOnly ? ALL_TOPICS : topicsIn(guide), savedOnly ? '' : libState.q, { specialty: savedOnly || wantEm ? null : libState.specialty, ids: savedOnly ? m : null });
     const res = wantEm ? found.filter(isEmergency) : found;
@@ -696,7 +732,7 @@ function viewTools(tab, openKey) {
   };
   const rows = items.map((i) => ({ ...i, el: toolRow(i, favs, () => place()) }));
   place();
-  const card = rows.find((r) => r.key === `c:${openKey}`)?.el;
+  const card = rows.find((r) => r.key === `c:${openKey}` || r.key === `r:${openKey}`)?.el;
   if (card) { card.querySelector('details').open = true; requestAnimationFrame(() => card.scrollIntoView({ block: 'start' })); }
 }
 
