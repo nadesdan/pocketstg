@@ -1,6 +1,6 @@
 # STGkit roadmap
 
-Last updated 13 December 2026. Branch `stgkit`. Production (pocketstg.vercel.app) still runs `main`.
+Last updated 13 December 2026. Branch `stgkit`. Address: https://stgkit.vercel.app (old pocketstg.vercel.app still works). Both still serve `main` until STGkit is deployed to production.
 Status words: **Done**, **Partial**, **Planned**. Latest preview (commit 27e7ee9): https://pocketstg-2rpcq2cfp-drdan.vercel.app
 
 ## Assessment
@@ -54,7 +54,7 @@ Bottom bar: Home, Guidelines, Tools, My Hospital, Saved. Settings, Sources and A
 - Planned only. No tracking until a research plan is approved.
 
 ## Risks
-- **Name:** `pocketstg` in our address matches the separate product pocketstg.org.za. Move to an STGkit domain before promoting it.
+- **Name:** repository, hosting project and address renamed to STGkit on 13 December 2026. A custom domain (for example stgkit.co.za) is still to be chosen and bought.
 - **Clinical:** no independent review; AI-summarised content may drop conditions or exceptions.
 - **Clinical:** child dose rows were matched to the text by number, not read individually.
 - **Governance:** hospital protocols need the hospital's permission and a named approver.
@@ -65,6 +65,6 @@ Bottom bar: Home, Guidelines, Tools, My Hospital, Saved. Settings, Sources and A
 Finish Phase 2, then Phase 3 for high-risk topics, then 4, then 5 and 6 together.
 
 ## Decisions needed from the owner
-1. Domain and hosting project name.
+1. Whether to buy a custom domain.
 2. Who reviews clinical content, and who approves for Edenvale.
 3. Creating the Supabase project (region and cost), at the start of Phase 5.
