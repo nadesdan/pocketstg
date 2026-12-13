@@ -412,8 +412,6 @@ function viewSection(s) {
 }
 
 // ---- topic ----
-function citeIndex(topic, key = 'main') { return Object.keys(topic.sources).indexOf(key) + 1; }
-
 function figureHtml(id) {
   const f = FIGURES[id]; if (!f) return '';
   if (f.kind === 'svg') return `<figure class="fig"><strong>${esc(f.title)}</strong>${f.svg}<figcaption>${esc(f.caption)}</figcaption></figure>`;
@@ -430,7 +428,7 @@ function stepText(st) {
 }
 
 function stepsHtml(topic, steps) {
-  return `<ol class="steps">${orderedSteps(steps).map((st) => `<li class="${st.urgent ? 'urgent' : ''}">${st.urgent ? '<span class="u-label">Urgent</span>' : ''}${stepText(st)}<button class="cite" data-cite="${st.src || 'main'}" aria-label="Source ${citeIndex(topic, st.src || 'main')} in original guideline">↗</button></li>`).join('')}</ol>`;
+  return `<ol class="steps">${orderedSteps(steps).map((st) => `<li class="${st.urgent ? 'urgent' : ''}">${st.urgent ? '<span class="u-label">Urgent</span>' : ''}${stepText(st)}</li>`).join('')}</ol>`;
 }
 
 function origHtml(topic) {
@@ -449,10 +447,6 @@ document.addEventListener('click', (e) => {
   if (!box || !EXCERPTS[id]) return;
   box.innerHTML = box.innerHTML ? '' : `<iframe class="pdfview" title="Original STG pages" src="${EXCERPTS[id].file}#view=FitH"></iframe>`;
 });
-
-const openOrig = (key) => {
-  location.hash = `#/topic/${location.hash.split('/')[2].split('?')[0]}/guideline?src=${key}`;
-};
 
 function bindReport(topic) {
   $app.querySelector('#report').onclick = () => {
@@ -482,7 +476,6 @@ function viewGuideline(topic, q) {
     ${officialLinks()}
     <p class="reportrow"><button class="link" id="report">Report an error</button></p><div id="reportbox"></div>`;
   $app.querySelector('#mark').onclick = () => { toggleMark(topic.id); viewGuideline(topic, q); };
-  $app.querySelectorAll('#orig tr').forEach((r) => r.classList.toggle('hl', Boolean(r.dataset.src) && r.dataset.src === q.get('src')));
   bindReport(topic);
 }
 
@@ -504,12 +497,6 @@ function cautionsHtml(id) {
   const list = CAUTIONS[id];
   if (!list) return '';
   return `<div class="caution" role="note" aria-label="Cautions"><h2>⚠ Caution</h2><ul>${list.map((c) => `<li>${hl(c.text)} <span class="muted">STG p. ${c.page}</span>${c.detail ? `<details><summary>${esc(c.detail.label)}</summary>${c.detail.images.map((i) => `<a href="${i}" target="_blank" rel="noopener"><img src="${i}" alt="${esc(c.detail.from)}" loading="lazy"></a>`).join('')}<p class="muted">${esc(c.detail.from)}. Image of the guideline page; tap to enlarge.</p></details>` : ''}</li>`).join('')}</ul></div>`;
-}
-
-function urgentHtml(topic, u, i) {
-  const src = u.src || 'main';
-  const cite = `<button class="cite" data-cite="${src}" aria-label="Source ${citeIndex(topic, src)} in original guideline">↗</button>`;
-  return `<li>${stepText(u)}${cite}</li>`;
 }
 
 const allCalcs = { ...calcs, ...kidCalcs };
@@ -535,7 +522,7 @@ function viewTopic(topic, query) {
     <p class="muted lead">${hl(topic.summary)}</p>
     ${linkedHtml(topic)}
     ${cautionsHtml(topic.id)}
-    ${urgent.length ? `<div class="banner urgent" role="region" aria-label="Urgent actions"><h2>Urgent actions first</h2><ul class="todo">${urgent.map((u, i) => urgentHtml(topic, u, i)).join('')}</ul></div>` : ''}
+    ${urgent.length ? `<div class="banner urgent" role="region" aria-label="Urgent actions"><h2>Urgent actions first</h2><ul class="todo">${urgent.map((u) => `<li>${stepText(u)}</li>`).join('')}</ul></div>` : ''}
     ${toolLinksHtml(topic.id)}
     <div id="acc">${secKeys.map((k) => { const rest = topic.sections[k].filter((x) => !x.urgent); const on = k === 'management'; return `<section class="acc"><button id="b-${k}" aria-expanded="${on}" aria-controls="p-${k}" data-sec="${k}">${SECTION_LABELS[k]}</button><div class="body" id="p-${k}" role="region" aria-labelledby="b-${k}" ${on ? '' : 'hidden'}>${stepsHtml(topic, rest)}</div></section>`; }).join('')}</div>
     ${(topic.figures || []).map(figureHtml).join('')}
@@ -552,7 +539,6 @@ function viewTopic(topic, query) {
     open(isOpen ? null : b.dataset.sec); // opening one closes the others
   };
   $app.querySelector('#mark').onclick = () => { toggleMark(topic.id); viewTopic(topic, query); };
-  $app.onclick = (e) => { const c = e.target.closest('[data-cite]'); if (c) openOrig(c.dataset.cite); };
   bindReport(topic);
 }
 
@@ -608,7 +594,6 @@ function paintFlow(topic, flow) {
     $app.querySelector('#copied').textContent = done ? 'Copied. Paste into your note or message.' : 'Could not copy on this device.';
   });
   $app.querySelector('#reset')?.addEventListener('click', () => { fs.answers = {}; fs.editing = null; paintFlow(topic, flow); });
-  $app.onclick = (e) => { const c = e.target.closest('[data-cite]'); if (c) openOrig(c.dataset.cite); };
 }
 
 // ---- cases, about ----
