@@ -95,6 +95,8 @@ window.addEventListener('hashchange', (ev) => {
 });
 
 // ---- library ----
+// Headings the user has opened in the topic list. All start closed; kept while the app is open.
+const openGroups = new Set();
 let libState = { q: '', specialty: null };
 // Order of the topic list: 'az' (grouped by specialty) or 'book' (guideline chapters and sections).
 let listOrder = (() => { try { return localStorage.getItem('ahc.order') === 'book' ? 'book' : 'az'; } catch { return 'az'; } })();
@@ -353,6 +355,14 @@ function viewLibrary({ savedOnly = false }) {
   }
   const list = $app.querySelector('#results');
   list.onclick = (e) => {
+    const head = e.target.closest('[data-group]');
+    if (head) {
+      const key = head.dataset.group;
+      if (!openGroups.delete(key)) openGroups.add(key);
+      paint();
+      [...list.querySelectorAll('[data-group]')].find((h) => h.dataset.group === key)?.focus({ preventScroll: true });
+      return;
+    }
     const b = e.target.closest('[data-star]'); if (!b) return;
     toggleMark(b.dataset.star); paint();
   };
@@ -383,11 +393,17 @@ function viewLibrary({ savedOnly = false }) {
     const browsing = !libState.q && !savedOnly && !libState.specialty;
     // Search results stay ranked by match; the order switch applies to the browsable list.
     const order = $app.querySelector('.order'); if (order) order.hidden = Boolean(libState.q);
+    // A picked specialty is already a short list, so its headings start open.
+    const group = (title, rows) => {
+      const key = `${guide}|${listOrder}|${title}`;
+      const open = openGroups.has(key) !== Boolean(libState.specialty);
+      return `<li class="grp"><h2><button data-group="${esc(key)}" aria-expanded="${open}">${esc(title)}<span class="n">${rows.length}</span></button></h2></li>${open ? rows.join('') : ''}`;
+    };
     if (!libState.q && !savedOnly && listOrder === 'book') {
-      list.innerHTML = bookOrder(res).map((c) => `<li class="grp"><h2>${esc(c.title)}</h2></li>${c.topics.map((x) => row(x.topic, x.number)).join('')}`).join('');
+      list.innerHTML = bookOrder(res).map((c) => group(c.title, c.topics.map((x) => row(x.topic, x.number)))).join('');
     } else if (browsing) {
       const groups = GUIDES[guide].specialties;
-      list.innerHTML = groups.map((sp) => { const g = res.filter((t) => (sp === 'Emergency' ? isEmergency(t) : t.specialty === sp)); return g.length ? `<li class="grp"><h2>${esc(sp)}</h2></li>${g.map((t) => row(t, sp === 'Emergency' && t.specialty !== sp ? t.specialty : '')).join('')}` : ''; }).join('');
+      list.innerHTML = groups.map((sp) => { const g = res.filter((t) => (sp === 'Emergency' ? isEmergency(t) : t.specialty === sp)); return g.length ? group(sp, g.map((t) => row(t, sp === 'Emergency' && t.specialty !== sp ? t.specialty : ''))) : ''; }).join('');
     } else list.innerHTML = res.map((t) => row(t, t.specialty)).join('') || '<li class="muted empty">No topic matches. Try a symptom, abbreviation or drug name.</li>';
     const hits = savedOnly || libState.specialty || guide !== 'adult' ? [] : searchSections(SECTIONS, libState.q);
     if (hits.length && !res.length) { list.innerHTML = ''; $app.querySelector('#count').textContent = ''; }

@@ -161,7 +161,11 @@ details.orig[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.6r
 .libbar{position:sticky;top:44px;z-index:4;background:var(--bg);padding:.5rem 0 0;margin:0 -.2rem}
 .libbar .chips{padding:.5rem 0}
 .list .grp{margin-top:.4rem}
-.list .grp h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:.6rem 0 .1rem}
+.list .grp h2{font-size:.8rem;margin:0}
+.list .grp button{display:flex;align-items:center;gap:.5rem;width:100%;min-height:44px;padding:.3rem 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--mute);font:inherit;font-weight:700;text-transform:uppercase;letter-spacing:.05em;text-align:left}
+.list .grp button::before{content:'▸'}
+.list .grp button[aria-expanded=true]::before{content:'▾'}
+.list .grp .n{margin-left:auto;font-weight:400}
 .item>a{padding:.6rem .8rem}
 .rt{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .4rem}
 .rt strong{display:inline}
