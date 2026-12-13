@@ -10,6 +10,7 @@ M! Never give IM olanzapine and IM benzodiazepine together.
 M! Alcohol suspected: thiamine 300 mg daily for 14 days.
 M! Breathing below 12: ventilate and call a doctor.
 M!@16.1.3 Child 6 and over: midazolam 0.1–0.15 mg/kg IM; under 6 consult a specialist.
+M Olanzapine not tolerated before: midazolam 7.5–15 mg IM, repeat after 30–60 minutes if needed. Monitor vital signs after sedation.
 E! All cases.
 
 = phc-antipsychotic-reactions | Antipsychotic side effects | Mental health | 16.2.1

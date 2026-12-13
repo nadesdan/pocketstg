@@ -20,6 +20,7 @@ M!@3.2.1.1 Keep warm; feed 30–50 mL F-75, breastmilk or sugar water 2 hourly.
 M!@3.2.1.1 Glucose below 3: 10% glucose 10 mL/kg by tube or 2 mL/kg IV.
 M!@3.2.1.1 No danger signs: amoxicillin 45 mg/kg. With danger signs: ceftriaxone 80 mg/kg IM.
 M!@3.2.1.1 Shock: sodium chloride 0.9% 10 mL/kg an hour, watching for overload.
+M! Ceftriaxone: at most 1 g per injection site; avoid calcium-containing IV fluids with it.
 E! Urgent: all complicated SAM.
 
 = phc-malnutrition | Uncomplicated and moderate malnutrition, poor growth | Nutrition and blood | 3.2.2

@@ -11,6 +11,8 @@ M! Emergency contraception within 5 days: copper IUCD, or levonorgestrel 1.5 mg 
 M On enzyme inducers, over 80 kg or BMI 30 or more: prefer copper IUCD, otherwise double the levonorgestrel dose.
 M Adult STI prophylaxis: ceftriaxone 250 mg IM, azithromycin 1 g and metronidazole 2 g, all once.
 M Child under 45 kg: azithromycin 20 mg/kg once and refer.
+M! Also prevent hepatitis B, managed as for occupational exposure.
+M Ongoing high HIV risk: start PrEP after PEP. Child emergency contraception from breast Tanner stage III.
 E! Refer severe injuries, all children after starting PEP, pregnancy, bleeding, multiple injuries, abdominal pain or foreign object use.
 F Follow up with the same blood tests as occupational exposure; condoms for 4 months; psychosocial support; police and J88 as required.
 

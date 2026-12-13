@@ -34,6 +34,7 @@ A! Test by smear or rapid test; one negative does not exclude it.
 A!@10.7.2 Severe: prostration, confusion, breathing difficulty, jaundice, shock, vomiting, low glucose, Hb below 7, dark urine.
 M Uncomplicated: artemether/lumefantrine 20/120 mg with fatty food; over 35 kg 4 tablets, 8 hours later, then 12 hourly (6 doses).
 M!@10.7.2 Severe: artesunate 2.4 mg/kg IM (under 20 kg: 3 mg/kg), correct glucose, transfer within 6 hours.
+M! Transfer delayed: repeat artesunate at 12 and 24 hours.
 E After first dose: under 2 years, pregnant, over 65, comorbidity; no response in 48 hours.
 E!@10.7.2 All severe malaria.
 
@@ -89,6 +90,7 @@ A! Ask about travel, outbreak areas and contacts in the last 21 days.
 M! Isolate with full contact precautions.
 M! NICD 011 386 6000, outbreak hotline 082 883 9920.
 M! Ceftriaxone 2 g IV (child 80 mg/kg IM).
+M Ceftriaxone: at most 1 g per injection site; no calcium-containing IV fluids with it.
 E! All, after discussion; list contacts.
 
 = phc-covid | COVID-19 | Infections | 10.19.1

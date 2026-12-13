@@ -33,6 +33,7 @@ M! Aspirin 150 mg chewed, as soon as possible.
 M! Isosorbide dinitrate 5 mg under the tongue, repeat every 5 minutes for 3 or 4 doses.
 M! Oxygen 40% only if saturation below 94% or distressed; not if 96% or higher.
 M Morphine slow IV (doctor prescribed): 10 mg diluted to 10 mL, start 5 mg, then 1 mg a minute up to 10 mg. Watch for hypotension.
+M Angioedema on an ACE inhibitor: stop and never restart.
 E! Urgent: all suspected or diagnosed cases.
 F After hospital: aspirin 150 mg daily; atenolol 50 mg daily if stable (no heart failure, hypotension, bradycardia or asthma).
 F Rosuvastatin 10 mg daily. Heart failure or poor LV: enalapril from 2.5 mg to 10 mg 12 hourly.

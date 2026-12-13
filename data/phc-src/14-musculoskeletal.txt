@@ -23,6 +23,7 @@ x septic-arthritis
 A! Hot, swollen, very painful joint with restricted movement.
 M! Infant 2 months or under with serious infection signs: ceftriaxone 80 mg/kg IM.
 M! Child: treat septic shock while waiting.
+M! Ceftriaxone: at most 1 g per injection site; avoid calcium-containing IV fluids with it.
 E! All patients.
 
 = phc-gout | Gout | Joints | 14.4.1

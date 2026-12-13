@@ -26,6 +26,7 @@ A! Complex: 15 minutes or more, recurrent in the illness, or focal.
 A! Meningitis must be excluded; signs unreliable under 18 months.
 M! Fitting over 5 minutes: treat as status epilepticus.
 M Paracetamol 15 mg/kg for comfort; it does not prevent seizures. No daily medicine.
+M Do not use tepid sponging or fans.
 E All, unless a previously investigated simple seizure with full recovery and no meningitis.
 
 = phc-epilepsy | Epilepsy in adolescents and adults | Nervous system | 15.7.2

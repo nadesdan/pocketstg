@@ -10,6 +10,8 @@ M Previously immunised more than 3 months ago: days 0 and 3 only, no immunoglobu
 M Tetanus toxoid 0.5 mL IM if not immunised within 5 years.
 M Broken skin or hand wound: amoxicillin/clavulanic acid 875/125 mg 12 hourly for 5 days; child up to 35 kg 45 mg/kg amoxicillin component 12 hourly.
 M Severe penicillin allergy: azithromycin 500 mg daily for 3 days plus metronidazole 400 mg 8 hourly for 5 days (child 10 mg/kg and 7.5 mg/kg).
+M! Immunocompromised: immunoglobulin for any direct contact, and four vaccine doses.
+M! No immunoglobulin once 7 days have passed since the first vaccine dose. Equine only where anaphylaxis can be managed.
 E! Refer: possible rabies if vaccine or immunoglobulin not at hand (urgent), deep or large wounds, shock, hand bites, infection not responding.
 A Rabies advice (NICD): 082 883 9920. Rabies and tetanus are notifiable.
 
@@ -46,6 +48,8 @@ M! Neurotoxic bite only: wide crepe bandage from below the bite to 10 to 15 cm a
 A! Neurotoxic: ptosis, drooling, weak swallow or breathing. Cytotoxic: pain and swelling. Haemotoxic: bleeding, sometimes days later.
 M Venom in the eye: irrigate for 15 to 20 minutes and refer.
 M Pain: non-opioid analgesics, not NSAIDs. Tetanus toxoid 0.5 mL IM if not immunised within 5 years.
+M! Unidentified snake: observe for 24 hours with repeated examination.
+M! Most bites do not need antivenom, and reactions to it are common.
 A Antivenom criteria include neurotoxicity, or severe progressive swelling (faster than 2.5 cm an hour, whole limb within 12 hours).
 E! Refer all bites or likely bites, even without puncture marks.
 A Poisons Information Helpline 0861 555 777.
@@ -64,3 +68,5 @@ M Child over 10%: sodium chloride 0.9% with 100 mL of 50% dextrose per litre, ra
 M Paracetamol 500 mg to 1 g 4 to 6 hourly, maximum 4 g a day (child 10 to 15 mg/kg 6 hourly).
 M Transfer within 12 hours: wrap in a clean dry sheet and blankets. Longer delay: paraffin gauze and dry gauze.
 M Treated at home: paraffin gauze; if infected, povidone-iodine 5% cream daily.
+M! Enclosed fire with drowsiness or confusion: consider carbon monoxide poisoning.
+M Tetanus toxoid 0.5 mL IM if not immunised within 5 years.
