@@ -1,6 +1,8 @@
 // Extra names a condition is searched by, where it sits inside a topic with a broader title.
 // Names only, taken from the NDoH section headings; no clinical content.
 export const FIND_ALIASES = {
+  // Adult hospital
+  'status-epilepticus': ['seizure', 'seizures'],
   // Primary care
   'phc-anaemia': ['macrocytic anaemia', 'megaloblastic anaemia'],
   'phc-heart-failure': ['congestive cardiac failure', 'CCF'],

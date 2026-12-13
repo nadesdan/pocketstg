@@ -6,6 +6,7 @@ import { EXCERPTS } from './excerpts.js';
 import { EDITION } from './sources.js';
 import { isEmergency as adultEmergency } from './emergency-ids.js';
 import { FIND_ALIASES } from './find-aliases.js';
+import { resolveId } from '../js/hospital.js';
 
 const PHC_EDITION = {
   id: 'phc',
@@ -35,14 +36,15 @@ export const ALL_TOPICS = [...TOPICS, ...PHC_TOPICS, ...PAEDS_TOPICS]
   .map((t) => (FIND_ALIASES[t.id] ? { ...t, aliases: [...(t.aliases || []), ...FIND_ALIASES[t.id]] } : t));
 export const ALL_EXCERPTS = { ...EXCERPTS, ...PHC_EXCERPTS, ...PAEDS_EXCERPTS };
 export const guideOf = (t) => t.guide || 'adult';
-export const findTopic = (id) => ALL_TOPICS.find((t) => t.id === id);
+export const findTopic = (id) => { const want = resolveId(id); return ALL_TOPICS.find((t) => t.id === want); };
 export const topicsIn = (g) => ALL_TOPICS.filter((t) => guideOf(t) === g);
 export const isEmergency = (t) => (guideOf(t) === 'adult' ? adultEmergency(t) : Boolean(t.emergency) || t.specialty === 'Emergency');
 
 export const GUIDES = {
   phc: {
     name: 'Primary care',
-    brand: 'Wardza',
+    short: 'Primary care',
+    brand: 'STGkit',
     basis: 'Based on SA Primary Healthcare STG/EML, 2024',
     edition: PHC_EDITION,
     specialties: specialtiesOf(PHC_TOPICS),
@@ -51,7 +53,8 @@ export const GUIDES = {
   },
   adult: {
     name: 'Adult hospital',
-    brand: 'Wardza',
+    short: 'Adult',
+    brand: 'STGkit',
     basis: 'Based on SA Adult Hospital STG/EML, 2024',
     edition: EDITION,
     specialties: SPECIALTIES,
@@ -60,7 +63,8 @@ export const GUIDES = {
   },
   paeds: {
     name: 'Paediatric hospital',
-    brand: 'Wardza',
+    short: 'Paediatric',
+    brand: 'STGkit',
     basis: 'Based on SA Paediatric Hospital STG/EML, 2026',
     edition: PAEDS_EDITION,
     specialties: specialtiesOf(PAEDS_TOPICS),

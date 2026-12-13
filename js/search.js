@@ -72,13 +72,25 @@ export function scoreTopic(t, qTokens) {
   return total;
 }
 
+// How directly a topic is about the query. Higher wins before the word score is looked at.
+const same = (a, b) => a === b || a === `${b}s` || b === `${a}s` || (a.length >= 5 && b.length >= 5 && lev1(a, b));
+const sameName = (words, q) => words.length === q.length && q.every((qt, i) => same(qt, words[i]));
+export function tier(t, q) {
+  const title = toks(String(t.title).replace(/\(.*?\)/g, ' '));
+  if (sameName(title, q)) return 4;
+  if ((t.abbreviations || []).some((a) => sameName(toks(a), q))) return 3;
+  if (q.every((qt) => title.some((w) => same(qt, w) || (qt.length >= 3 && w.startsWith(qt))))) return same(q[0], title[0]) ? 2.5 : 2;
+  if ((t.aliases || []).some((a) => sameName(toks(a), q))) return 1;
+  return 0;
+}
+
 export function search(topics, query, { specialty = null, ids = null } = {}) {
   const pool = topics.filter((t) => (!specialty || t.specialty === specialty) && (!ids || ids.includes(t.id)));
   const q = toks(expand(query));
   if (!q.length) return pool.slice().sort((a, b) => a.title.localeCompare(b.title));
   return pool
-    .map((t) => ({ t, s: scoreTopic(t, q) }))
+    .map((t) => ({ t, s: scoreTopic(t, q), r: tier(t, q) }))
     .filter((x) => x.s > 0)
-    .sort((a, b) => b.s - a.s || a.t.title.localeCompare(b.t.title))
+    .sort((a, b) => b.r - a.r || b.s - a.s || a.t.title.localeCompare(b.t.title))
     .map((x) => x.t);
 }

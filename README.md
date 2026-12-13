@@ -1,11 +1,13 @@
-# Wardza (draft)
+# STGkit (draft)
+
+South African clinical guidelines and bedside tools. Plan: `STGKIT_ROADMAP.md`. Clinical issues: `CLINICAL_REVIEW.md`.
 
 Mobile-first clinical reference built from the South African National Department of Health Standard Treatment Guidelines (STG) and Essential Medicines List (EML). Every line cites a guideline page or a spreadsheet row. No dependencies, no build step.
 
 **Not for patient care.** Draft, not reviewed by a clinician. Always check the original guideline.
 
 ## What is in it
-- Three guides: Primary care (208 topics), Adult hospital (218), Paediatric hospital (250). Each topic has a summary, a guided flow where the STG supports one, and the original guideline pages.
+- Three guides: Primary care (216 topics), Adult hospital (226), Paediatric hospital (254). Each topic has a summary, a guided flow where the STG supports one, and the original guideline pages.
 - Calculators and reference tables. Adult hospital tables are not shown in the paediatric guide, and child dosing tables are never shown in the adult guide.
 - Medicines: every medicine in the consolidated EML spreadsheet (V3.0, 30 September 2026), with each listed use, dose, route and prescriber level. See below.
 - `apc/` is an older separate Adult Primary Care demo app, kept for reference.

@@ -108,7 +108,9 @@ function setGuide(g) {
   guide = g;
   try { localStorage.setItem('ahc.guide', g); } catch { /* private mode */ }
   document.body.dataset.guide = g;
-  document.querySelector('.brand').textContent = GUIDES[g].brand;
+  // The guide in use is always named in the header, so it is never told apart by colour alone.
+  document.getElementById('guide-now').textContent = GUIDES[g].short;
+  document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--brand').trim();
   document.title = `${GUIDES[g].brand}: ${GUIDES[g].name}`;
 }
 // Short names so list rows fit one line on a phone; the opened page keeps the full title.
@@ -703,6 +705,7 @@ function viewAbout() {
   const rows = TOPICS.flatMap((t) => Object.entries(t.sources).map(([k, s]) => ({ t, k, s })));
   const unver = rows.filter((r) => !r.s.verified).length;
   $app.innerHTML = `<h1>Sources and review</h1>
+    <p><strong>STGkit</strong>: South African clinical guidelines and bedside tools. Not endorsed by the National Department of Health or any hospital.</p>
     <div class="banner urgent"><h2>Review status</h2><ul><li>All ${TOPICS.length} topics are drafts. None has been reviewed by an independent clinician.</li><li>Wording of all ${TOPICS.length} topics was reconciled by the app authors with the ${esc(EDITION.edition)}. ${unver} of ${rows.length} source rows are author notes not found in the STG text (shown as unverified).</li></ul></div>
     <h2>Official guideline</h2>${officialLinks(EDITION)}<h2>Guideline edition</h2><p>${esc(editionStatus(EDITION.updated).text)}</p><p>${esc(EDITION.title)}<br>${esc(EDITION.edition)}<br>Updates / errata recorded: ${EDITION.updates.length || 'none yet'}</p>
     <h2>Medicines list</h2><p>The Medicines section comes from the Department of Health consolidated EML spreadsheet (V3.0, 30 September 2026): <a href="${EML_PAGE}" target="_blank" rel="noopener">${EML_PAGE.replace('https://', '')}</a>. It lists which medicines are approved in the public sector, not how to use them. Each line shows its spreadsheet row number.</p><h2>Reuse permissions</h2><ul>${REUSE.filter((r) => !r.item.includes("APC")).map((r) => `<li><strong>${esc(r.item)}</strong>: ${esc(r.status)}. ${esc(r.note)}</li>`).join('')}</ul>`;
