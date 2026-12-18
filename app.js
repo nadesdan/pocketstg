@@ -150,7 +150,7 @@ let listOrder = (() => { try { return localStorage.getItem('ahc.order') === 'boo
 // The guide in use: sets the colour band, the topic list and the edition named on every page.
 let guide = (() => { try { return GUIDES[localStorage.getItem('ahc.guide')] ? localStorage.getItem('ahc.guide') : 'adult'; } catch { return 'adult'; } })();
 const guideSelect = document.getElementById('guide-now');
-guideSelect.innerHTML = Object.entries(GUIDES).map(([k, g]) => `<option value="${k}">${g.name}</option>`).join('');
+guideSelect.innerHTML = ['adult', 'phc', 'paeds'].map((k) => [k, GUIDES[k]]).map(([k, g]) => `<option value="${k}">${g.name}</option>`).join('');
 guideSelect.onchange = () => {
   setGuide(guideSelect.value);
   // A topic belongs to one guide, so changing guide from a topic goes home.
