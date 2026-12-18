@@ -867,6 +867,26 @@ function reviewHtml(id) {
     : 'Draft.'} Not reviewed by an independent clinician.</p>`;
 }
 
+// Calculators and tables open over the page being read, so the reader keeps their place.
+const toolPop = document.getElementById('toolpop');
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href^="#/tools"][href*="?open="]');
+  if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const [path, key] = link.getAttribute('href').split('?open=');
+  const item = toolItems().find((i) => i.key === `${path.endsWith('/ref') ? 'r' : 'c'}:${key}`);
+  if (!item) return;
+  e.preventDefault();
+  const row = toolRow(item, new Set(getToolFavs()), () => {});
+  const card = row.querySelector('details');
+  card.open = true;
+  // The heading is a title here, not a fold.
+  card.querySelector('summary').onclick = (ev) => ev.preventDefault();
+  toolPop.querySelector('div').replaceChildren(row);
+  toolPop.showModal();
+  toolPop.scrollTop = 0;
+});
+window.addEventListener('hashchange', () => toolPop.close());
+
 function savedTools() {
   const favs = new Set(getToolFavs());
   const section = document.createElement('section');

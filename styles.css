@@ -394,3 +394,10 @@ main:focus{outline:none}
 /* long medicine names wrap instead of widening the page */
 .list{grid-template-columns:minmax(0,1fr)}
 .item,.item>a{min-width:0;overflow-wrap:anywhere}
+
+/* calculator popup */
+#toolpop{width:min(30rem,calc(100vw - 1rem));max-height:92vh;border:1px solid var(--line);border-radius:var(--r);padding:.6rem;background:var(--bg);color:var(--ink)}
+#toolpop::backdrop{background:rgba(0,0,0,.5)}
+#toolpop form button{width:100%;min-height:48px;margin-top:.6rem}
+.toolrow{scroll-margin-top:8rem}
+#toolpop .calc label{grid-template-columns:minmax(0,1fr) auto 6rem}
