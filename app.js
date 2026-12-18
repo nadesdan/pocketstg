@@ -445,7 +445,7 @@ function viewLibrary({ savedOnly = false }) {
   const marks = getMarks();
   $app.innerHTML = `
     ${savedOnly ? '<h1>Saved topics</h1>' : `<div class="libbar"><select id="spec" aria-label="Specialty"><option value="">All</option>${GUIDES[guide].specialties.filter((sp) => topicsIn(guide).some((t) => t.specialty === sp)).map((sp) => `<option${libState.specialty === sp ? ' selected' : ''}>${esc(sp)}</option>`).join('')}</select></div>
-    <nav class="emerg" aria-label="Emergencies"><h2>Emergencies</h2>${GUIDES[guide].emergencies.filter(([id]) => byId(id)).map(([id, label]) => `<a href="#/topic/${id}">${label}</a>`).join('')}</nav><div id="mine">${mineHtml()}</div>`}
+    <div id="mine">${mineHtml()}</div>`}
     ${savedOnly ? '' : `<div class="guides order" role="group" aria-label="List order">${[['az', 'A–Z'], ['book', 'Book order']].map(([k, label]) => `<button data-order="${k}" aria-pressed="${k === listOrder}">${label}</button>`).join('')}</div>`}
     <p class="muted" id="count" aria-live="polite"></p>
     <ul class="list" id="results"></ul>
@@ -490,7 +490,6 @@ function viewLibrary({ savedOnly = false }) {
   });
   function paint() {
     const m = getMarks();
-    const em = $app.querySelector('.emerg'); if (em) em.hidden = Boolean(libState.q || libState.specialty);
     const mine = $app.querySelector('#mine');
     if (mine) {
       mine.hidden = Boolean(libState.q || libState.specialty);
