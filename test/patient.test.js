@@ -27,6 +27,12 @@ test('child and adult calculators are never filled from the wrong patient', () =
   clearPatient();
 });
 
+test('patient sex reaches the sex field', () => {
+  setPatient({ age: 30, kg: 70, cr: 90, sex: 'f' }, 0);
+  assert.equal(fillFor(calcs.crcl.fields, false, getPatient(0)).values.sex, 'f');
+  clearPatient();
+});
+
 test('a calculator says which input is missing or unusable', () => {
   const c = calcs.weightDose;
   assert.equal(explain(c.fields, { dose: '', kg: '', conc: '' }), 'Still needed: Dose per kg, Weight');

@@ -28,7 +28,7 @@ export function fillFor(fields, forChild, patient) {
   if (!patient) return { values: {}, blocked: '' };
   const isChild = patient.years < CHILD_UNDER_YEARS;
   if (forChild !== isChild) return { values: {}, blocked: isChild ? 'Patient is a child: not used in adult calculators.' : 'Patient is 13 or older: not used in child calculators.' };
-  const has = { kg: patient.kg, wt: patient.kg, age: Math.round(patient.years * 100) / 100, cr: patient.cr, s: patient.sex };
+  const has = { kg: patient.kg, wt: patient.kg, age: Math.round(patient.years * 100) / 100, cr: patient.cr, sex: patient.sex };
   const values = {};
   for (const [name] of fields) if (has[name] !== undefined && has[name] !== null && has[name] !== '') values[name] = has[name];
   return { values, blocked: '' };

@@ -195,7 +195,7 @@ details.orig[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.6r
 
 /* header draft pill and nav icons */
 .brandrow{display:flex;align-items:center;gap:.5rem}
-.draft{font-size:.7rem;font-weight:700;background:var(--warn-bg);color:var(--warn);border-radius:99px;padding:.1rem .55rem}
+.topsearch{order:5;flex:1 0 100%;width:100%;padding:.5rem .8rem;margin-bottom:.4rem;border:0;background:var(--surface);color:var(--ink)}
 .top nav a{gap:.35rem}
 .top nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:639px){
@@ -207,9 +207,8 @@ details.orig[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.6r
 }
 @media (max-width:639px) and (prefers-color-scheme:dark){.top nav a[aria-current=page] svg{background:rgba(79,179,198,.2)}}
 /* library top */
-.libbar{display:flex;gap:.5rem;margin:0;padding:.5rem 0;top:46px}
-.libbar .search{flex:1;min-width:0}
-#spec{max-width:7.5rem;border:1.5px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);padding:0 .4rem}
+.libbar{display:flex;justify-content:flex-end;position:static;margin:0;padding:0 0 .5rem}
+#spec{min-height:44px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);padding:0 .4rem}
 .emerg{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:.1rem 0 .4rem}
 .emerg[hidden]{display:none}
 .emerg a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:.2rem .3rem;border-radius:10px;background:var(--urgent-bg);color:var(--urgent);font-weight:700;font-size:.85rem;line-height:1.2;text-decoration:none}
@@ -217,7 +216,6 @@ details.orig[open]>summary{border-bottom:1px solid var(--line);margin-bottom:.6r
 .reportrow .link{font-size:.85rem;color:var(--mute)}
 .calc{padding-bottom:.6rem}
 .src{font-size:.8rem;margin:.4rem 0 0}
-@media print{.draft{display:none}}
 
 /* bedside topic page */
 .lead{margin:.2rem 0 .6rem;font-size:.95rem}
@@ -266,7 +264,10 @@ mark.dose,.amt{white-space:nowrap}
 .calc label .muted{font-size:.9rem;line-height:1.25}
 .gear{margin-left:auto;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;background:none;color:inherit;cursor:pointer;flex:none}
 .gear svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
-.top{flex-wrap:nowrap}
+.top{row-gap:.1rem;padding-bottom:.5rem}
+.titles{flex:1;min-width:0}
+.top{column-gap:.4rem}
+.guidechip{min-width:0;flex:0 1 auto}
 #settings{width:min(22rem,calc(100vw - 2rem));border:1px solid var(--line);border-radius:var(--r);padding:1rem;background:var(--card);color:var(--ink)}
 #settings::backdrop{background:rgba(0,0,0,.4)}
 #settings h2{margin-top:0}
@@ -341,7 +342,7 @@ body[data-guide=paeds],[data-guide=paeds] a,a[data-guide=paeds]{--brand:#3b4cb8}
 /* STGkit wordmark and the guide named beside it */
 .brand{font-weight:800;font-size:1.15rem;white-space:nowrap}
 .brand .kit{font-weight:500;color:#ffd58a}
-.guidechip{font-size:.75rem;font-weight:700;border:1.5px solid currentColor;border-radius:6px;padding:0 .4rem;white-space:nowrap}
+.guidechip{font:inherit;font-size:.8rem;font-weight:700;border:1.5px solid currentColor;border-radius:8px;padding:0 .3rem;min-height:36px;max-width:11rem;background:var(--brand);color:inherit;cursor:pointer}
 @media (prefers-color-scheme:dark){.brand .kit{color:#4a2c00}}
 @media print{.guidechip{display:none}}
 
